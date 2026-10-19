@@ -83,6 +83,8 @@ class Mitochondrion:
     def step(self, ports: Ports, dt: float) -> Outputs:
         self._apply(ports)
         sol = solve_ivp(self._rhs, (0, dt), np.array(self._states), method="BDF", rtol=1e-8, atol=1e-12)
+        if not sol.success:
+            raise RuntimeError(f"ODE solve failed: {sol.message}")
         self._states[:] = sol.y[:, -1]
         self._time += dt
         return self._outputs()

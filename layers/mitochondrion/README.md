@@ -12,7 +12,7 @@ complex III (the paper's 16-parameter version).
 - **Model import, not hand-typed:** `model/beard_2005.cellml` is the Physiome Model Repository file
   (workspace `beard_2005`), converted CellML 1.0 -> 2.0 -> Python by libCellML (`scripts/generate_model.py`).
 - **Corrected parameters:** all adjustable parameters in the CellML were checked against the corrected
-  "with phosphate control" column of the 2006 correction (x_C1, x_C3, x_C4, x_F1, x_ANT, x_KH, x_Hle, r, k_Pi1-4, k_PiH). They match; no override needed.
+  "with phosphate control" column of the 2006 correction (x_C1, x_C3, x_C4, x_F1, x_ANT, x_KH, x_Hle, r, k_Pi1-4, k_PiH). They match; `tests/test_parameters.py` asserts it.
 - **Ports** (`Mitochondrion`): in = cytosolic ADP, ATP, Pi, pH (H+), K+, O2; out = ATP export flux (ANT),
   O2 consumption (J_C4/2), membrane potential, matrix NADH. Extra read-only probes (NADH fraction, cyt c
   reduced fraction, matrix pH, F1 flux) exist because experiments report them.
@@ -49,4 +49,6 @@ Regenerate with `uv run python scripts/scoreboard.py`; tests with `uv run pytest
 - MVO2 is compared **normalized** to the model/data value at ADP 1.3 mM, Pi 10 mM, since the paper's units (per mol cyt a) need a conversion we do not have.
 - Tier 2 Pi was not stated in the paper text; 10 mM assumed. Tier 2 cyt c at 50 uM O2: the paper quotes 14% for its model, we get 14.9%; P50 is 0.36 uM here vs 0.373 quoted. Small differences, source unknown (assumed Pi, our P50 reference level of 26 uM).
 - `fig5_dpsi_adp1.3` is a strict xfail: the paper itself says the model fails as Pi -> 0 at 1.3 mM ADP. Only the Pi = 0 point misses (24.8 mV). That note was refined after the first run; the tolerance was not.
+- Tier 2 cyt c passes largely because the model reproduces the paper's own 14% (pass band 0.14-0.19 has the paper's value at its edge); it is weak evidence against data.
+- P1's executable check (band 2.2-2.8, the reference range) differs from the prediction's own band (2.1-2.5) and `tests/test_predictions.py` was written after the comparison. The result (2.25) is inside both.
 - Predictions: see `PREDICTIONS.md`.
