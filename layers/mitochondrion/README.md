@@ -50,5 +50,5 @@ Regenerate with `uv run python scripts/scoreboard.py`; tests with `uv run pytest
 - Tier 2 Pi was not stated in the paper text; 10 mM assumed. Tier 2 cyt c at 50 uM O2: the paper quotes 14% for its model, we get 14.9%; P50 is 0.36 uM here vs 0.373 quoted. Small differences, source unknown (assumed Pi, our P50 reference level of 26 uM).
 - `fig5_dpsi_adp1.3` is a strict xfail: the paper itself says the model fails as Pi -> 0 at 1.3 mM ADP. Only the Pi = 0 point misses (24.8 mV). That note was refined after the first run; the tolerance was not.
 - Tier 2 cyt c passes largely because the model reproduces the paper's own 14% (pass band 0.14-0.19 has the paper's value at its edge); it is weak evidence against data.
-- P1's executable check (band 2.2-2.8, the reference range) differs from the prediction's own band (2.1-2.5) and `tests/test_predictions.py` was written after the comparison. The result (2.25) is inside both.
-- Predictions: see `PREDICTIONS.md`.
+- P1's executable check (band 2.2-2.8, the reference range) differs from the prediction's own band (2.1-2.5) and `tests/test_predictions.py` was written after the comparison. The result (2.25) is inside both bands.
+- Predictions: see `PREDICTIONS.md`. P1 (P/O 2.25) is rated "plausible, low end"; the NADH-vs-O2 check (S1) is a sanity check, not a prediction.
