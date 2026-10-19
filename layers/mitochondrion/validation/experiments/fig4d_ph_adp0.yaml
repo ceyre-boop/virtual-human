@@ -1,0 +1,27 @@
+id: fig4d_ph_adp0
+tier: 1
+source: Beard 2005 PLoS Comput Biol 1:e36, corrected params (doi 10.1371/journal.pcbi.0020008);
+  data = Bose et al. 2003 isolated rat cardiac mitochondria as replotted in the paper
+figure: Fig 4D (dashed/circles)
+digitization: "digitized by eye from the paper's figure raster; read uncertainty ~\xB1\
+  1 minor gridline; tolerance is chosen to cover this plus the paper's own stated\
+  \ misfit"
+quantity: matrix_ph
+conditions:
+  ADP_mM: 0.0
+  ATP_mM: 0.0
+  pH: 7.1
+  K_mM: 150.0
+  Mg_mM: 5.0
+  O2_uM: 26.0
+sweep:
+  variable: Pi_mM
+  values:
+  - 0
+  - 3
+measured:
+  values:
+  - 7.15
+  - 7.13
+  unit: pH
+tolerance_abs: 0.06

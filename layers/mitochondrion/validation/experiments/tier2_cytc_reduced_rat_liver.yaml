@@ -1,0 +1,22 @@
+id: tier2_cytc_reduced_rat_liver
+tier: 2
+source: Beard 2005 Fig 6 and Results 'Behavior of Model at Low Oxygen Concentration'
+figure: Fig 6 right; data Wilson et al. 1988 Figs 4B/5A (isolated rat liver)
+digitization: 'none: range quoted in text (15-18% at 40-50 uM O2)'
+quantity: cytc_reduced_fraction
+conditions:
+  ADP_mM: 0.5
+  ATP_mM: 0.87
+  pH: 7.1
+  K_mM: 150.0
+  Mg_mM: 5.0
+  Pi_mM: 10.0
+  O2_uM: 50.0
+measured:
+  value: 0.165
+  range:
+  - 0.15
+  - 0.18
+  unit: fraction
+tolerance_abs: 0.025
+assumptions: Pi_e not stated in the paper text for this experiment; 10 mM assumed (buffer Pi range of the fit data). O2 clamp per paper.

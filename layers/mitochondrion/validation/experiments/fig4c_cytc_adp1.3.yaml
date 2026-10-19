@@ -1,0 +1,27 @@
+id: fig4c_cytc_adp1.3
+tier: 1
+source: Beard 2005 PLoS Comput Biol 1:e36, corrected params (doi 10.1371/journal.pcbi.0020008);
+  data = Bose et al. 2003 isolated rat cardiac mitochondria as replotted in the paper
+figure: Fig 4C (solid/triangles)
+digitization: "digitized by eye from the paper's figure raster; read uncertainty ~\xB1\
+  1 minor gridline; tolerance is chosen to cover this plus the paper's own stated\
+  \ misfit"
+quantity: cytc_reduced_fraction
+conditions:
+  ADP_mM: 1.3
+  ATP_mM: 0.0
+  pH: 7.1
+  K_mM: 150.0
+  Mg_mM: 5.0
+  O2_uM: 26.0
+sweep:
+  variable: Pi_mM
+  values:
+  - 0
+  - 3
+measured:
+  values:
+  - 0.085
+  - 0.172
+  unit: fraction
+tolerance_abs: 0.03

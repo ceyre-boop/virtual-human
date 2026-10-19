@@ -1,0 +1,20 @@
+id: tier2_p50_mvo2_rat_heart
+tier: 2
+source: Beard 2005 Fig 6 and Results 'Behavior of Model at Low Oxygen Concentration'
+figure: Fig 6 left; data Gnaiger 2001 Fig 7A, Gnaiger & Kuznetsov 2002 Fig 2A (isolated
+  rat heart)
+digitization: 'none: value quoted in text'
+quantity: p50_o2_uM
+conditions:
+  ADP_mM: 1.0
+  ATP_mM: 0.0
+  pH: 7.1
+  K_mM: 150.0
+  Mg_mM: 5.0
+  Pi_mM: 10.0
+measured:
+  value: 0.35
+  sd: 0.07
+  unit: uM
+tolerance_abs: 0.07
+assumptions: Pi_e not stated in the paper text for this experiment; 10 mM assumed (buffer Pi range of the fit data). O2 clamp per paper.
