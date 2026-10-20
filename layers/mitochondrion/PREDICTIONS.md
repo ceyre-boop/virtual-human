@@ -27,4 +27,4 @@ Control JO2 = 1.69 mmol s⁻¹ (L mito)⁻¹ (200 µM). At 90% inhibition of eit
 
 **Pass criterion (fixed now):** for each of C I and C IV, the predicted threshold, computed with the *measured study's own threshold definition* applied to my committed curves, lies within 10 percentage points of the measured mean for isolated rat cardiac mitochondria. Otherwise FAIL. Condition mismatches (substrate, temperature, state, O2) are recorded as caveats, not used to change the verdict.
 
-Committed: pending (hash recorded in the next commit).
+Committed: 2026-10-20, `5fdfa5e`. Outcome: pending.
