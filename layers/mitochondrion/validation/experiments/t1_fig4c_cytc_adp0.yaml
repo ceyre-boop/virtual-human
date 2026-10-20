@@ -1,0 +1,37 @@
+id: t1_fig4c_cytc_adp0
+tier: 1
+quantity: cytc_reduced_fraction
+unit: fraction
+source: Beard 2005 Fig 4C (corrected params); Bose et al. 2003 data points replotted
+  in the paper
+figure: Fig 4C (dashed, circles)
+digitization: 'programmatic: tools/digitize.py on the native 200-ppi figure raster;
+  see validation/data/digitized_beard2005_figs4_5.json. Bose 2003 itself is paywalled.'
+conditions:
+  ADP_mM: 0.0
+  ATP_mM: 0.0
+  pH: 7.1
+  K_mM: 150.0
+  Mg_mM: 5.0
+  O2_uM: 26.0
+tolerance_rule: tol_code = 3*sigma_paper_curve; tol_data = |paper_model - data| +
+  3*sigma_data (tolerances fixed from digitization alone, before the model was compared)
+points:
+- x: 0.0
+  sx: 0.0309
+  merged_markers: false
+  marker_area_px: 21
+  data: 0.09267
+  sigma_data: 0.00119
+  paper_model: null
+  note: paper curve not traceable here (curves converge/overlap); point skipped
+- x: 2.9819
+  sx: 0.0169
+  merged_markers: false
+  marker_area_px: 26
+  data: 0.10519
+  sigma_data: 0.00065
+  paper_model: 0.10844
+  sigma_paper_model: 0.00076
+  tol_code: 0.00228
+  tol_data: 0.0052

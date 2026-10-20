@@ -1,0 +1,37 @@
+id: t1_fig4d_ph_adp0
+tier: 1
+quantity: matrix_ph
+unit: pH
+source: Beard 2005 Fig 4D (corrected params); Bose et al. 2003 data points replotted
+  in the paper
+figure: Fig 4D (dashed, circles)
+digitization: 'programmatic: tools/digitize.py on the native 200-ppi figure raster;
+  see validation/data/digitized_beard2005_figs4_5.json. Bose 2003 itself is paywalled.'
+conditions:
+  ADP_mM: 0.0
+  ATP_mM: 0.0
+  pH: 7.1
+  K_mM: 150.0
+  Mg_mM: 5.0
+  O2_uM: 26.0
+tolerance_rule: tol_code = 3*sigma_paper_curve; tol_data = |paper_model - data| +
+  3*sigma_data (tolerances fixed from digitization alone, before the model was compared)
+points:
+- x: 0.0
+  sx: 0.0309
+  merged_markers: false
+  marker_area_px: 13
+  data: 7.13788
+  sigma_data: 0.00396
+  paper_model: null
+  note: paper curve not traceable here (curves converge/overlap); point skipped
+- x: 2.9695
+  sx: 0.0169
+  merged_markers: false
+  marker_area_px: 19
+  data: 7.13406
+  sigma_data: 0.00217
+  paper_model: 7.09879
+  sigma_paper_model: 0.00273
+  tol_code: 0.0082
+  tol_data: 0.04178

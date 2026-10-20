@@ -30,6 +30,7 @@ class Result:
     tolerance: float
     ok: list[bool]
     expected_failure: str | None = None
+    tols: list[float] | None = None  # per-point tolerances (Tier 1)
 
     @property
     def passed(self) -> bool:
@@ -61,6 +62,30 @@ def _p50_uM(c: dict) -> float:
         else:
             hi = mid
     return float(np.sqrt(lo * hi))
+
+
+def run_points(exp: dict) -> tuple[Result, Result]:
+    """Tier-1 digitized-points schema. Returns (code-matches-paper, vs-data) results over the traceable points."""
+    c, q = exp["conditions"], exp["quantity"]
+    pts = [p for p in exp["points"] if p.get("paper_model") is not None]
+    norm = exp.get("normalize")
+    ref = _steady(norm["anchor_adp_mM"], c["ATP_mM"], norm["anchor_Pi_mM"], c["pH"], c["K_mM"], c["O2_uM"]).o2_consumption if norm else 1.0
+
+    def model_at(x):
+        o = _run(c, round(x, 3))
+        return o.o2_consumption / ref if q == "mvo2_norm" else getattr(o, _FIELD[q])
+
+    xs = [p["x"] for p in pts]
+    model = [model_at(x) for x in xs]
+    code_ok = [abs(m - p["paper_model"]) <= p["tol_code"] for m, p in zip(model, pts)]
+    code = Result(exp["id"] + ":code", 1, xs, [p["paper_model"] for p in pts], model, float("nan"), code_ok)
+    dpts = [(m, p) for m, p in zip(model, pts) if p.get("data") is not None and not p.get("is_scale_anchor")]
+    data_ok = [abs(m - p["data"]) <= p["tol_data"] for m, p in dpts]
+    data = Result(exp["id"] + ":data", 1, [p["x"] for _, p in dpts], [p["data"] for _, p in dpts],
+                  [m for m, _ in dpts], float("nan"), data_ok)
+    code.tols = [p["tol_code"] for p in pts]
+    data.tols = [p["tol_data"] for _, p in dpts]
+    return code, data
 
 
 def run(exp: dict) -> Result:
@@ -100,6 +125,29 @@ def plot(exp: dict, res: Result) -> Path:
     ax.legend(fontsize=7)
     fig.tight_layout()
     path = PLOTS / f"{res.id}.png"
+    fig.savefig(path, dpi=110)
+    plt.close(fig)
+    return path
+
+
+def plot_points(exp: dict, code: Result, data: Result) -> Path:
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    PLOTS.mkdir(exist_ok=True)
+    fig, ax = plt.subplots(figsize=(4.5, 3.2))
+    if data.x:
+        ax.errorbar(data.x, data.measured, yerr=data.tols, fmt="o", color="k", capsize=3, label="data ± tol_data")
+    ax.errorbar(code.x, code.measured, yerr=code.tols, fmt="^", color="tab:blue", capsize=2, label="paper model ± tol_code")
+    ax.plot(code.x, code.model, "s", color="tab:red", label="this model")
+    ax.set_title(f"{exp['id']}  code:{'PASS' if code.passed else 'FAIL'} data:{'PASS' if data.passed else 'FAIL'}", fontsize=8)
+    ax.set_xlabel("Buffer [Pi] (mM)")
+    ax.set_ylabel(exp["unit"])
+    ax.legend(fontsize=6)
+    fig.tight_layout()
+    path = PLOTS / f"{exp['id']}.png"
     fig.savefig(path, dpi=110)
     plt.close(fig)
     return path

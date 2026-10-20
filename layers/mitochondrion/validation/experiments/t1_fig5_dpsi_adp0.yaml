@@ -1,0 +1,113 @@
+id: t1_fig5_dpsi_adp0
+tier: 1
+quantity: membrane_potential
+unit: mV
+source: Beard 2005 Fig 5 (corrected params); Bose et al. 2003 data points replotted
+  in the paper
+figure: Fig 5 (dashed, circles)
+digitization: 'programmatic: tools/digitize.py on the native 200-ppi figure raster;
+  see validation/data/digitized_beard2005_figs4_5.json. Bose 2003 itself is paywalled.'
+conditions:
+  ADP_mM: 0.0
+  ATP_mM: 0.0
+  pH: 7.1
+  K_mM: 150.0
+  Mg_mM: 5.0
+  O2_uM: 26.0
+tolerance_rule: tol_code = 3*sigma_paper_curve; tol_data = |paper_model - data| +
+  3*sigma_data (tolerances fixed from digitization alone, before the model was compared)
+points:
+- x: 0.0
+  sx: 0.0208
+  merged_markers: false
+  marker_area_px: 65
+  data: 171.90675
+  sigma_data: 0.15931
+  paper_model: null
+  note: paper curve not traceable here (curves converge/overlap); point skipped
+- x: 0.1034
+  sx: 0.0208
+  merged_markers: false
+  marker_area_px: 68
+  data: 175.45939
+  sigma_data: 0.15931
+  paper_model: null
+  note: paper curve not traceable here (curves converge/overlap); point skipped
+- x: 0.2147
+  sx: 0.0113
+  merged_markers: false
+  marker_area_px: 65
+  data: 180.58417
+  sigma_data: 0.17462
+  paper_model: 177.97646
+  sigma_paper_model: 0.20601
+  tol_code: 0.61802
+  tol_data: 3.13157
+- x: 0.3521
+  sx: 0.0113
+  merged_markers: false
+  marker_area_px: 69
+  data: 182.34636
+  sigma_data: 0.17455
+  paper_model: 179.8106
+  sigma_paper_model: 0.18507
+  tol_code: 0.5552
+  tol_data: 3.05941
+- x: 0.4722
+  sx: 0.0113
+  merged_markers: false
+  marker_area_px: 69
+  data: 189.42953
+  sigma_data: 0.1337
+  paper_model: 181.19115
+  sigma_paper_model: 0.20101
+  tol_code: 0.60302
+  tol_data: 8.63948
+- x: 0.9785
+  sx: 0.0113
+  merged_markers: false
+  marker_area_px: 71
+  data: 192.95481
+  sigma_data: 0.10832
+  paper_model: 184.91379
+  sigma_paper_model: 0.23393
+  tol_code: 0.70178
+  tol_data: 8.36598
+- x: 1.9713
+  sx: 0.0113
+  merged_markers: false
+  marker_area_px: 70
+  data: 196.32559
+  sigma_data: 0.09184
+  paper_model: 188.85392
+  sigma_paper_model: 0.10953
+  tol_code: 0.32859
+  tol_data: 7.74719
+- x: 2.9856
+  sx: 0.0113
+  merged_markers: false
+  marker_area_px: 69
+  data: 194.53538
+  sigma_data: 0.08864
+  paper_model: 190.89028
+  sigma_paper_model: 0.11298
+  tol_code: 0.33893
+  tol_data: 3.91102
+- x: 4.992
+  sx: 0.0113
+  merged_markers: false
+  marker_area_px: 67
+  data: 198.09324
+  sigma_data: 0.08747
+  paper_model: 192.8982
+  sigma_paper_model: 0.1072
+  tol_code: 0.32161
+  tol_data: 5.45745
+- x: 9.9994
+  sx: 0.0208
+  merged_markers: false
+  marker_area_px: 69
+  data: 199.8347
+  sigma_data: 0.15931
+  paper_model: null
+  note: paper curve not traceable here (curves converge/overlap); point skipped

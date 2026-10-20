@@ -1,0 +1,73 @@
+id: t1_fig4b_mvo2_adp0
+tier: 1
+quantity: mvo2_norm
+unit: MVO2 / MVO2(anchor)
+source: Beard 2005 Fig 4B (corrected params); Bose et al. 2003 data points replotted
+  in the paper
+figure: Fig 4B (dashed, circles)
+digitization: 'programmatic: tools/digitize.py on the native 200-ppi figure raster;
+  see validation/data/digitized_beard2005_figs4_5.json. Bose 2003 itself is paywalled.'
+conditions:
+  ADP_mM: 0.0
+  ATP_mM: 0.0
+  pH: 7.1
+  K_mM: 150.0
+  Mg_mM: 5.0
+  O2_uM: 26.0
+tolerance_rule: tol_code = 3*sigma_paper_curve; tol_data = |paper_model - data| +
+  3*sigma_data (tolerances fixed from digitization alone, before the model was compared)
+points:
+- x: 0.5
+  sx: null
+  merged_markers: false
+  marker_area_px: null
+  paper_model: 0.10993
+  sigma_paper_model: 0.01642
+  tol_code: 0.04927
+- x: 1.0
+  sx: null
+  merged_markers: false
+  marker_area_px: null
+  paper_model: 0.11239
+  sigma_paper_model: 0.00283
+  tol_code: 0.0085
+- x: 2.0
+  sx: null
+  merged_markers: false
+  marker_area_px: null
+  paper_model: 0.1161
+  sigma_paper_model: 0.00284
+  tol_code: 0.00852
+- x: 3.0
+  sx: null
+  merged_markers: false
+  marker_area_px: null
+  paper_model: 0.1161
+  sigma_paper_model: 0.00283
+  tol_code: 0.0085
+- x: 5.0
+  sx: null
+  merged_markers: false
+  marker_area_px: null
+  paper_model: 0.11708
+  sigma_paper_model: 0.00294
+  tol_code: 0.00882
+- x: 8.0
+  sx: null
+  merged_markers: false
+  marker_area_px: null
+  paper_model: 0.11795
+  sigma_paper_model: 0.00283
+  tol_code: 0.0085
+- x: 10.0
+  sx: null
+  merged_markers: false
+  marker_area_px: null
+  paper_model: null
+  note: paper curve not traceable here (curves converge/overlap); point skipped
+normalize:
+  anchor_adp_mM: 1.3
+  anchor_Pi_mM: 4.9845
+  note: data and model both divided by their own value at the anchor Pi; anchor excluded
+    from pass/fail
+note: No resting-state MVO2 data exist in the source; paper-model-curve check only.

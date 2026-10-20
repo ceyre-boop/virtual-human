@@ -1,0 +1,97 @@
+id: t1_fig4a_nadh_adp0
+tier: 1
+quantity: nadh_fraction
+unit: NADH/NADtot
+source: Beard 2005 Fig 4A (corrected params); Bose et al. 2003 data points replotted
+  in the paper
+figure: Fig 4A (dashed, circles)
+digitization: 'programmatic: tools/digitize.py on the native 200-ppi figure raster;
+  see validation/data/digitized_beard2005_figs4_5.json. Bose 2003 itself is paywalled.'
+conditions:
+  ADP_mM: 0.0
+  ATP_mM: 0.0
+  pH: 7.1
+  K_mM: 150.0
+  Mg_mM: 5.0
+  O2_uM: 26.0
+tolerance_rule: tol_code = 3*sigma_paper_curve; tol_data = |paper_model - data| +
+  3*sigma_data (tolerances fixed from digitization alone, before the model was compared)
+points:
+- x: 0.0956
+  sx: 0.0309
+  merged_markers: false
+  marker_area_px: 28
+  data: 0.6582
+  sigma_data: 0.00396
+  paper_model: null
+  note: paper curve not traceable here (curves converge/overlap); point skipped
+- x: 0.2065
+  sx: 0.0309
+  merged_markers: false
+  marker_area_px: 30
+  data: 0.68752
+  sigma_data: 0.00396
+  paper_model: null
+  note: paper curve not traceable here (curves converge/overlap); point skipped
+- x: 0.2874
+  sx: 0.0299
+  merged_markers: false
+  marker_area_px: 8
+  data: 0.72292
+  sigma_data: 0.00383
+  paper_model: null
+  note: paper curve not traceable here (curves converge/overlap); point skipped
+- x: 0.514
+  sx: 0.0299
+  merged_markers: false
+  marker_area_px: 8
+  data: 0.72292
+  sigma_data: 0.00383
+  paper_model: null
+  note: paper curve not traceable here (curves converge/overlap); point skipped
+- x: 0.9663
+  sx: 0.0169
+  merged_markers: false
+  marker_area_px: 26
+  data: 0.73747
+  sigma_data: 0.00216
+  paper_model: null
+  note: paper curve not traceable here (curves converge/overlap); point skipped
+- x: 1.9613
+  sx: 0.0169
+  merged_markers: false
+  marker_area_px: 29
+  data: 0.76744
+  sigma_data: 0.00217
+  paper_model: 0.76032
+  sigma_paper_model: 0.00258
+  tol_code: 0.00774
+  tol_data: 0.01363
+- x: 2.9831
+  sx: 0.0169
+  merged_markers: false
+  marker_area_px: 27
+  data: 0.76078
+  sigma_data: 0.00216
+  paper_model: 0.76618
+  sigma_paper_model: 0.00254
+  tol_code: 0.00762
+  tol_data: 0.01188
+- x: 4.9902
+  sx: 0.0169
+  merged_markers: false
+  marker_area_px: 27
+  data: 0.78463
+  sigma_data: 0.00216
+  paper_model: 0.76773
+  sigma_paper_model: 0.00254
+  tol_code: 0.00761
+  tol_data: 0.02338
+- x: 10.011
+  sx: 0.0309
+  merged_markers: false
+  marker_area_px: 28
+  data: 0.7906
+  sigma_data: 0.00396
+  paper_model: null
+  note: paper curve not traceable here (curves converge/overlap); point skipped
