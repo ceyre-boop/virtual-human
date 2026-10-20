@@ -16,6 +16,7 @@ complex III (the paper's 16-parameter version).
 - **Ports** (`Mitochondrion`): in = cytosolic ADP, ATP, Pi, pH (H+), K+, O2; out = ATP export flux (ANT),
   O2 consumption (J_C4/2), membrane potential, matrix NADH. Extra read-only probes (NADH fraction, cyt c
   reduced fraction, matrix pH, F1 flux) exist because experiments report them.
+- `Mitochondrion.set_activity("x_C4", 50)` scales an enzyme activity (partial inhibition, used for the P3 titrations).
 - O2 is a clamped input (the CellML sets dO2/dt = 0). Mg2+ is fixed at 5 mM and AMP at 0, as in the paper's buffer.
 
 ## What is NOT modeled yet
