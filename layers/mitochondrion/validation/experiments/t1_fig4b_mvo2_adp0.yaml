@@ -21,44 +21,44 @@ points:
   sx: null
   merged_markers: false
   marker_area_px: null
-  paper_model: 0.10993
-  sigma_paper_model: 0.01642
-  tol_code: 0.04927
+  paper_model: 0.11174
+  sigma_paper_model: 0.01669
+  tol_code: 0.05008
 - x: 1.0
   sx: null
   merged_markers: false
   marker_area_px: null
-  paper_model: 0.11239
-  sigma_paper_model: 0.00283
-  tol_code: 0.0085
+  paper_model: 0.11423
+  sigma_paper_model: 0.00288
+  tol_code: 0.00864
 - x: 2.0
   sx: null
   merged_markers: false
   marker_area_px: null
-  paper_model: 0.1161
-  sigma_paper_model: 0.00284
-  tol_code: 0.00852
+  paper_model: 0.118
+  sigma_paper_model: 0.00289
+  tol_code: 0.00866
 - x: 3.0
   sx: null
   merged_markers: false
   marker_area_px: null
-  paper_model: 0.1161
-  sigma_paper_model: 0.00283
-  tol_code: 0.0085
+  paper_model: 0.118
+  sigma_paper_model: 0.00288
+  tol_code: 0.00864
 - x: 5.0
   sx: null
   merged_markers: false
   marker_area_px: null
-  paper_model: 0.11708
-  sigma_paper_model: 0.00294
-  tol_code: 0.00882
+  paper_model: 0.11901
+  sigma_paper_model: 0.00299
+  tol_code: 0.00896
 - x: 8.0
   sx: null
   merged_markers: false
   marker_area_px: null
-  paper_model: 0.11795
-  sigma_paper_model: 0.00283
-  tol_code: 0.0085
+  paper_model: 0.11989
+  sigma_paper_model: 0.00288
+  tol_code: 0.00864
 - x: 10.0
   sx: null
   merged_markers: false

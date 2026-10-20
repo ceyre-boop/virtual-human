@@ -42,9 +42,9 @@ points:
   data: 0.45863
   sigma_data: 0.00656
   is_scale_anchor: false
-  paper_model: 0.37076
-  sigma_paper_model: 0.07508
-  tol_code: 0.22523
+  paper_model: 0.37684
+  sigma_paper_model: 0.07631
+  tol_code: 0.22893
   tol_data: 0.10755
 - x: 0.9682
   sx: 0.0312
@@ -53,9 +53,9 @@ points:
   data: 0.59714
   sigma_data: 0.00557
   is_scale_anchor: false
-  paper_model: 0.64849
-  sigma_paper_model: 0.00678
-  tol_code: 0.02035
+  paper_model: 0.65913
+  sigma_paper_model: 0.00689
+  tol_code: 0.02068
   tol_data: 0.06806
 - x: 2.9726
   sx: 0.0312
@@ -64,9 +64,9 @@ points:
   data: 0.88637
   sigma_data: 0.0068
   is_scale_anchor: false
-  paper_model: 0.91501
-  sigma_paper_model: 0.00494
-  tol_code: 0.01481
+  paper_model: 0.93002
+  sigma_paper_model: 0.00502
+  tol_code: 0.01505
   tol_data: 0.04904
 - x: 4.9845
   sx: 0.0434
@@ -75,9 +75,9 @@ points:
   data: 1.0
   sigma_data: 0.00843
   is_scale_anchor: true
-  paper_model: 0.98386
-  sigma_paper_model: 0.00375
-  tol_code: 0.01126
+  paper_model: 1.0
+  sigma_paper_model: 0.00382
+  tol_code: 0.01145
   tol_data: 0.04143
 normalize:
   anchor_adp_mM: 1.3

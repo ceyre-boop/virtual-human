@@ -61,9 +61,11 @@ def main():
     for name, (qty, curves, unit, fig) in PANELS.items():
         p = DIG[name]
         anchor = None
+        pscale = 1.0  # scale for the paper curve (normalised by the curve's own value at the anchor Pi)
         if qty == "mvo2_norm":  # scale anchor: the largest-Pi ADP 1.3 marker (units need a conversion we lack)
             tri = sorted((m for m in p["markers"] if m["kind"] == "triangle"), key=lambda m: m["x"])
             anchor = tri[-1]
+            pscale = 1.0 / curve_at(p, "curve_upper", anchor["x"])[0]  # fix after first run: see README
         for adp, ckey in curves.items():
             pts = []
             marks = sorted((m for m in p["markers"] if m["kind"] == SERIES_MARKER[adp]), key=lambda m: m["x"]) \
@@ -92,10 +94,10 @@ def main():
                 if yc is None:
                     pt.update(paper_model=None, note="paper curve not traceable here (curves converge/overlap); point skipped")
                 else:
-                    pt.update(paper_model=round(yc * scale, 5), sigma_paper_model=round(float(sig_curve) * scale, 5))
-                    pt["tol_code"] = round(K * float(sig_curve) * scale, 5)
+                    pt.update(paper_model=round(yc * pscale, 5), sigma_paper_model=round(float(sig_curve) * pscale, 5))
+                    pt["tol_code"] = round(K * float(sig_curve) * pscale, 5)
                     if m:
-                        pt["tol_data"] = round(abs(pt["paper_model"] - pt["data"]) + K * pt["sigma_data"], 5)
+                        pt["tol_data"] = round(abs(yc * scale - pt["data"]) + K * pt["sigma_data"], 5)  # residual on the data scale
                 pts.append(pt)
             exp = dict(
                 id=f"t1_{name}_adp{adp:g}", tier=1, quantity=qty, unit=unit,
