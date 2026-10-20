@@ -44,6 +44,7 @@ class Mitochondrion:
 
     def __post_init__(self) -> None:
         self._time = 0.0
+        self._base: dict[str, float] = {}
         self._states = _g.create_states_array()
         self._rates = _g.create_states_array()
         self._const = _g.create_constants_array()
@@ -64,7 +65,10 @@ class Mitochondrion:
     def _rhs(self, t: float, y: np.ndarray) -> np.ndarray:
         states = list(y)
         rates = [0.0] * len(states)
-        _g.compute_rates(t, states, rates, self._const, self._comp, self._alg)
+        try:
+            _g.compute_rates(t, states, rates, self._const, self._comp, self._alg)
+        except (ValueError, OverflowError):  # trial step left the model's domain: make the solver shrink the step
+            return np.full(len(states), np.nan)
         return np.array(rates)
 
     def _outputs(self) -> Outputs:
@@ -79,6 +83,14 @@ class Mitochondrion:
             matrix_ph=-float(np.log10(self._states[_STATE["H_x"]])),
             atp_synthesis_flux=self._alg[_ALG["J_F1"]],
         )
+
+    def set_activity(self, enzyme: str, percent: float) -> None:
+        """Scale an enzyme/transporter activity (x_C1, x_C3, x_C4, x_F1, x_ANT, ...) to `percent` of its parameter value.
+        Models partial inhibition; state is kept so a titration can be run as a continuation."""
+        if not enzyme.startswith("x_"):
+            raise ValueError("only activity parameters (x_*) can be scaled")
+        base = self._base.setdefault(enzyme, self._const[_CONST[enzyme]])
+        self._const[_CONST[enzyme]] = base * percent / 100.0
 
     def step(self, ports: Ports, dt: float) -> Outputs:
         self._apply(ports)

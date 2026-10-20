@@ -1,0 +1,5 @@
+case,JO2_control,T10_inhibition_pct,TBRK_inhibition_pct
+ComplexIV_O2_200uM,0.00169333,99.4,99.1
+ComplexI_O2_200uM,0.00169333,99.5,99.1
+ComplexIV_O2_26uM,0.00168508,97.0,98.0
+ComplexI_O2_26uM,0.00168508,99.2,99.1
