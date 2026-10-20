@@ -27,4 +27,25 @@ Control JO2 = 1.69 mmol s⁻¹ (L mito)⁻¹ (200 µM). At 90% inhibition of eit
 
 **Pass criterion (fixed now):** for each of C I and C IV, the predicted threshold, computed with the *measured study's own threshold definition* applied to my committed curves, lies within 10 percentage points of the measured mean for isolated rat cardiac mitochondria. Otherwise FAIL. Condition mismatches (substrate, temperature, state, O2) are recorded as caveats, not used to change the verdict.
 
-Committed: 2026-10-20, `5fdfa5e`. Outcome: pending.
+Committed: 2026-10-20, `5fdfa5e`.
+
+### P3 outcome (compared 2026-10-20, no parameter changes)
+
+**Complex IV: FAIL.** Committed prediction 99.4% (T10) / 99.1% (two-line); measured rat cardiac thresholds are far lower under any reading of the definition:
+
+| Source | Complex IV threshold | Note |
+|---|---|---|
+| Spagnolo, Heyne, Doenst, Schwarzer, Clin Res Cardiol 2023 (DGK abstract, aP973), isolated interfibrillar cardiac mitochondria, HCR/LCR rats | 58 ± 7% (adult LCR), 39 ± 4% (old LCR), 65 ± 7% (old HCR); adult HCR "comparable", no number | Threshold = inhibition above which respiration drops sharply. Abstract gives no substrates, temperature, state, or computation method. |
+| Rossignol et al. 1999 JBC 274:33426, rat heart | ~80% | **Secondary**: quoted via the Rossignol 2003 Biochem J review as seen in a search snippet. Full text returned 403; not verified. |
+
+Gap to nearest measurement (80%): 19 points; criterion was ≤ 10. The result does not depend on the threshold definition (T10 and two-line agree within 0.3 points).
+
+**Complex I: NOT SCORED.** No numeric rat-heart Complex I threshold was retrievable. The 2023 abstract says only that it was unaffected by phenotype and age; the Rossignol 1999 full text is behind a 403. I did not guess a value. Needs the 1999 paper (or its tissue table) to score.
+
+**Which part of the model could explain the C IV failure** (hypotheses, not tested as fixes):
+1. *Near-equilibrium C IV (and C I) kinetics.* J_C4 ∝ x_C4 · (cyt c red / Ctot) · (e^(−(ΔG+2ΔG_H)/2RT)·[cyt c red] − [cyt c ox]·e^(FΔΨ/RT)). Lowering x_C4 lets the force term and the reduced cyt c fraction rise, so flux is almost unchanged until the pool saturates. The model gives C IV essentially zero flux control; real tissue evidently has a larger share.
+2. *Cytochrome c pool size.* Table 1 note e: cyt c_tot (2.7 mM) is ten times the cited literature value. **Post-hoc diagnostic (not a prediction, not scored; `scripts/threshold_diagnostic_ctot.py`):** with Ctot = 0.27 mM the C IV threshold moves only from 99.4% to 93.2% (T10) / 99.1% to 97.0% (two-line). So the pool size is a minor contributor; the near-equilibrium structure is the main one.
+3. *Rate-limiting step elsewhere.* State-3 flux in the model is held by the dehydrogenase / F1F0 / ANT side (phenomenological dehydrogenase flux), so nothing upstream of it or at C IV controls flux; real preparations with specific substrates may be limited differently.
+4. *Steady-state-only parameterization*: the 16 parameters were fit to steady-state data, none sensitive to C I / C IV flux control (Table 1 sensitivities: x_C1 0.033, x_C4 0.33). The fit did not constrain these activities, so their values (and thus the thresholds) are weakly identified.
+
+**Condition mismatches (caveats, not used to change the verdict):** the 2023 abstract does not state substrates, temperature or respiratory state; the animals are HCR/LCR rats, with aged groups; our model is a generic NADH-linked dehydrogenase flux at 1.3 mM ADP, 10 mM Pi, 200 µM O2 and the paper's buffer ions. Measured thresholds are from inhibitor titration against enzyme activity; ours scale x_C4 directly. None of these plausibly closes a 19–60 point gap.

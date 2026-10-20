@@ -44,6 +44,15 @@ Regenerate with `uv run python scripts/scoreboard.py`; tests with `uv run pytest
 | 2 | `tier2_p50_mvo2_rat_heart` | Fig 6 left; data Gnaiger 2001 Fig 7A, Gnaiger & Kuznetsov 2002 Fig 2A (isolated rat heart) | 1/1 within ±0.07 | 0 | PASS | ![](validation/plots/tier2_p50_mvo2_rat_heart.png) |
 <!-- SCOREBOARD:END -->
 
+## Prediction scoreboard
+| ID | What | Result |
+|---|---|---|
+| P1 | State-3 P/O 2.3 ± 0.2 (Hinkle 2005: ~2.5 NADH-linked) | Plausible, low end (2.25) |
+| S1 | NADH rises when O2 falls | Sanity check passed (not a prediction) |
+| P3 | Complex I / IV thresholds, rat heart state 3 (committed `5fdfa5e`) | **Complex IV: FAIL** (predicted 99%, measured 39–80%). **Complex I: not scored** (no heart number retrievable) |
+
+Model finding behind P3: C I and C IV have almost no flux control in this model (90% inhibition leaves ≥ 99% of state-3 flux). Details and hypotheses in `PREDICTIONS.md`.
+
 ## Honest caveats
 - **Tier 1 data is now digitized programmatically** (`tools/digitize.py`) from the native rasters of Beard's Figs 4-5, which replot Bose et al. 2003. Bose 2003 itself is paywalled and the original MATLAB is not public (details: `validation/data/README.md`). Every value carries a digitization error; tolerances come from it:
   - *code-matches-paper*: |model - digitized paper curve| <= 3 sigma_curve.
@@ -55,4 +64,4 @@ Regenerate with `uv run python scripts/scoreboard.py`; tests with `uv run pytest
 - **Retracted earlier claim**: the first Tier 1 set had an `fig4b_mvo2_adp0` "data" series (flat 0.125). The source has no resting-state MVO2 data (Fig 4 caption); I had read those values off the model curve. That series is now a curve-only check.
 - MVO2 is compared **normalized** to the ADP 1.3 mM marker at the largest detected Pi (anchor, excluded from pass/fail), since the paper's units need a conversion we lack.
 - Tier 2 Pi was not stated in the paper text; 10 mM assumed. Tier 2 cyt c passes largely because the model reproduces the paper's own 14% (band 0.14-0.19 has it at the edge); weak evidence against data.
-- Predictions: see `PREDICTIONS.md`. P1 (P/O 2.25) is rated "plausible, low end"; the NADH-vs-O2 check (S1) is a sanity check, not a prediction.
+- P3 comparison: the measured thresholds come from a 2023 conference abstract (numbers only, no methods) and a secondary quote of Rossignol 1999 (80%, unverified); the full papers were not accessible. Predictions: see `PREDICTIONS.md`. P1 (P/O 2.25) is rated "plausible, low end"; the NADH-vs-O2 check (S1) is a sanity check, not a prediction.
