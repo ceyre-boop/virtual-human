@@ -28,27 +28,31 @@ Regenerate with `uv run python scripts/scoreboard.py`; tests with `uv run pytest
 - **Tier 2** = held-out low-O2 data (paper Fig 6). The paper plots only model curves there, so Tier 2 tests the numbers the paper quotes for the experiments.
 
 <!-- SCOREBOARD:START -->
-| Tier | Experiment | Source | Tol | Worst err | Result | Plot |
+| Tier | Experiment | Source | Points passed | Skipped | Result | Plot |
 |---|---|---|---|---|---|---|
-| 1 | `fig4a_nadh_adp0` | Fig 4A (dashed/circles) | ±0.08 | 0.0243 | **PASS** | ![](validation/plots/fig4a_nadh_adp0.png) |
-| 1 | `fig4a_nadh_adp1.3` | Fig 4A (solid/triangles) | ±0.08 | 0.0267 | **PASS** | ![](validation/plots/fig4a_nadh_adp1.3.png) |
-| 1 | `fig4b_mvo2_adp0` | Fig 4B (dashed) | ±0.1 | 0.0249 | **PASS** | ![](validation/plots/fig4b_mvo2_adp0.png) |
-| 1 | `fig4b_mvo2_adp1.3` | Fig 4B (solid/triangles) | ±0.1 | 0.0455 | **PASS** | ![](validation/plots/fig4b_mvo2_adp1.3.png) |
-| 1 | `fig4c_cytc_adp0` | Fig 4C (dashed/circles) | ±0.03 | 0.0156 | **PASS** | ![](validation/plots/fig4c_cytc_adp0.png) |
-| 1 | `fig4c_cytc_adp1.3` | Fig 4C (solid/triangles) | ±0.03 | 0.0106 | **PASS** | ![](validation/plots/fig4c_cytc_adp1.3.png) |
-| 1 | `fig4d_ph_adp0` | Fig 4D (dashed/circles) | ±0.06 | 0.034 | **PASS** | ![](validation/plots/fig4d_ph_adp0.png) |
-| 1 | `fig4d_ph_adp1.3` | Fig 4D (solid/triangles) | ±0.06 | 0.0107 | **PASS** | ![](validation/plots/fig4d_ph_adp1.3.png) |
-| 1 | `fig5_dpsi_adp0` | Fig 5 (dashed/circles) | ±10 | 7.64 | **PASS** | ![](validation/plots/fig5_dpsi_adp0.png) |
-| 1 | `fig5_dpsi_adp1.3` | Fig 5 (solid/triangles) | ±10 | 24.8 | **XFAIL (documented in paper)** | ![](validation/plots/fig5_dpsi_adp1.3.png) |
-| 2 | `tier2_cytc_reduced_rat_liver` | Fig 6 right; data Wilson et al. 1988 Figs 4B/5A (isolated rat liver) | ±0.025 | 0.0158 | **PASS** | ![](validation/plots/tier2_cytc_reduced_rat_liver.png) |
-| 2 | `tier2_p50_mvo2_rat_heart` | Fig 6 left; data Gnaiger 2001 Fig 7A, Gnaiger & Kuznetsov 2002 Fig 2A (isolated rat heart) | ±0.07 | 0.00941 | **PASS** | ![](validation/plots/tier2_p50_mvo2_rat_heart.png) |
+| 1 | `t1_fig4a_nadh_adp0` | Fig 4A (dashed, circles) | code 3/3, data 3/3 | 6 of 9 | PASS | ![](validation/plots/t1_fig4a_nadh_adp0.png) |
+| 1 | `t1_fig4a_nadh_adp1.3` | Fig 4A (solid, triangles) | code 2/2, data 2/2 | 4 of 6 | PASS | ![](validation/plots/t1_fig4a_nadh_adp1.3.png) |
+| 1 | `t1_fig4b_mvo2_adp0` | Fig 4B (dashed, circles) | code 6/6, data n/a | 1 of 7 | PASS | ![](validation/plots/t1_fig4b_mvo2_adp0.png) |
+| 1 | `t1_fig4b_mvo2_adp1.3` | Fig 4B (solid, triangles) | code 4/4, data 3/3 | 2 of 6 | PASS | ![](validation/plots/t1_fig4b_mvo2_adp1.3.png) |
+| 1 | `t1_fig4c_cytc_adp0` | Fig 4C (dashed, circles) | code 1/1, data 1/1 | 1 of 2 | PASS | ![](validation/plots/t1_fig4c_cytc_adp0.png) |
+| 1 | `t1_fig4c_cytc_adp1.3` | Fig 4C (solid, triangles) | code 1/1, data 1/1 | 1 of 2 | PASS | ![](validation/plots/t1_fig4c_cytc_adp1.3.png) |
+| 1 | `t1_fig4d_ph_adp0` | Fig 4D (dashed, circles) | code 1/1, data 1/1 | 1 of 2 | PASS | ![](validation/plots/t1_fig4d_ph_adp0.png) |
+| 1 | `t1_fig4d_ph_adp1.3` | Fig 4D (solid, triangles) | code n/a, data n/a | 1 of 1 | no testable points | ![](validation/plots/t1_fig4d_ph_adp1.3.png) |
+| 1 | `t1_fig5_dpsi_adp0` | Fig 5 (dashed, circles) | code 6/7, data 6/7 | 3 of 10 | **FAIL** | ![](validation/plots/t1_fig5_dpsi_adp0.png) |
+| 1 | `t1_fig5_dpsi_adp1.3` | Fig 5 (solid, triangles) | code 5/5, data 5/5 | 3 of 8 | PASS | ![](validation/plots/t1_fig5_dpsi_adp1.3.png) |
+| 2 | `tier2_cytc_reduced_rat_liver` | Fig 6 right; data Wilson et al. 1988 Figs 4B/5A (isolated rat liver) | 1/1 within ±0.025 | 0 | PASS | ![](validation/plots/tier2_cytc_reduced_rat_liver.png) |
+| 2 | `tier2_p50_mvo2_rat_heart` | Fig 6 left; data Gnaiger 2001 Fig 7A, Gnaiger & Kuznetsov 2002 Fig 2A (isolated rat heart) | 1/1 within ±0.07 | 0 | PASS | ![](validation/plots/tier2_p50_mvo2_rat_heart.png) |
 <!-- SCOREBOARD:END -->
 
 ## Honest caveats
-- Tier 1 "data" points were **digitized by eye** from the paper's raster figures (about ±1 gridline). Tolerances were committed before the first comparison (commit `1ff8242`) and cover that plus the paper's stated misfit. They are not tight. A tighter test needs the original Bose data.
-- MVO2 is compared **normalized** to the model/data value at ADP 1.3 mM, Pi 10 mM, since the paper's units (per mol cyt a) need a conversion we do not have.
-- Tier 2 Pi was not stated in the paper text; 10 mM assumed. Tier 2 cyt c at 50 uM O2: the paper quotes 14% for its model, we get 14.9%; P50 is 0.36 uM here vs 0.373 quoted. Small differences, source unknown (assumed Pi, our P50 reference level of 26 uM).
-- `fig5_dpsi_adp1.3` is a strict xfail: the paper itself says the model fails as Pi -> 0 at 1.3 mM ADP. Only the Pi = 0 point misses (24.8 mV). That note was refined after the first run; the tolerance was not.
-- Tier 2 cyt c passes largely because the model reproduces the paper's own 14% (pass band 0.14-0.19 has the paper's value at its edge); it is weak evidence against data.
-- P1's executable check (band 2.2-2.8, the reference range) differs from the prediction's own band (2.1-2.5) and `tests/test_predictions.py` was written after the comparison. The result (2.25) is inside both bands.
+- **Tier 1 data is now digitized programmatically** (`tools/digitize.py`) from the native rasters of Beard's Figs 4-5, which replot Bose et al. 2003. Bose 2003 itself is paywalled and the original MATLAB is not public (details: `validation/data/README.md`). Every value carries a digitization error; tolerances come from it:
+  - *code-matches-paper*: |model - digitized paper curve| <= 3 sigma_curve.
+  - *vs-data*: |model - data| <= |paper curve - data| + 3 sigma_data, i.e. the model must be at least as close to the data as the paper's own model, within digitization error.
+  - Rules and tolerances were committed (`af34c56`) before the model was compared. No parameter was changed.
+- **Coverage is partial**: 23 of 53 points were skipped (paper curve not traceable at that x, or a marker the detector could not isolate). Nothing was filled in by eye. Points at Pi ~ 0 are mostly skipped, so the documented misfit there (paper: model cannot match dPsi as Pi -> 0 at 1.3 mM ADP) is no longer tested at all; the old xfail is gone.
+- **First-run result on the new data**: 1 failing series, `t1_fig5_dpsi_adp0` (Pi 0.215 mM: model 177.2 mV vs paper curve 178.0, tol 0.62; vs data 180.6, tol 3.13). Steep region (~30 mV/mM): 0.8 mV is ~1.5 px horizontally, so likely digitization/rounding, but it is recorded as a finding (strict xfail), not tuned away.
+- **Two apparent 4B failures were my scaling error**: I normalized the paper's MVO2 curve by the data anchor instead of the curve's own value there. Fixed in `d049e4b` after seeing the failure; tolerance rule unchanged.
+- **Retracted earlier claim**: the first Tier 1 set had an `fig4b_mvo2_adp0` "data" series (flat 0.125). The source has no resting-state MVO2 data (Fig 4 caption); I had read those values off the model curve. That series is now a curve-only check.
+- MVO2 is compared **normalized** to the ADP 1.3 mM marker at the largest detected Pi (anchor, excluded from pass/fail), since the paper's units need a conversion we lack.
+- Tier 2 Pi was not stated in the paper text; 10 mM assumed. Tier 2 cyt c passes largely because the model reproduces the paper's own 14% (band 0.14-0.19 has it at the edge); weak evidence against data.
 - Predictions: see `PREDICTIONS.md`. P1 (P/O 2.25) is rated "plausible, low end"; the NADH-vs-O2 check (S1) is a sanity check, not a prediction.

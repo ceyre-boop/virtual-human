@@ -14,13 +14,18 @@ START, END = "<!-- SCOREBOARD:START -->", "<!-- SCOREBOARD:END -->"
 def main() -> None:
     rows = []
     for exp in runner.load_all():
-        r = runner.run(exp)
-        runner.plot(exp, r)
-        worst = max(abs(m - d) for m, d in zip(r.model, r.measured))
-        status = ("XFAIL (documented in paper)" if r.expected_failure and not r.passed
-                  else "PASS" if r.passed else "FAIL")
-        rows.append(f"| {r.tier} | `{r.id}` | {exp['figure']} | ±{r.tolerance:g} | {worst:.3g} | **{status}** | ![](validation/plots/{r.id}.png) |")
-    table = "\n".join(["| Tier | Experiment | Source | Tol | Worst err | Result | Plot |", "|---|---|---|---|---|---|---|", *rows])
+        if "points" in exp:
+            code, data = runner.run_points(exp)
+            runner.plot_points(exp, code, data)
+            fmt = lambda r: "n/a" if not r.ok else f"{sum(r.ok)}/{len(r.ok)}"
+            res = "no testable points" if not code.ok and not data.ok else ("PASS" if code.passed and data.passed else "**FAIL**")
+            skipped = sum(1 for p in exp["points"] if p.get("paper_model") is None)
+            rows.append(f"| 1 | `{exp['id']}` | {exp['figure']} | code {fmt(code)}, data {fmt(data)} | {skipped} of {len(exp['points'])} | {res} | ![](validation/plots/{exp['id']}.png) |")
+        else:
+            r = runner.run(exp)
+            runner.plot(exp, r)
+            rows.append(f"| {r.tier} | `{r.id}` | {exp['figure']} | {sum(r.ok)}/{len(r.ok)} within ±{r.tolerance:g} | 0 | {'PASS' if r.passed else '**FAIL**'} | ![](validation/plots/{r.id}.png) |")
+    table = "\n".join(["| Tier | Experiment | Source | Points passed | Skipped | Result | Plot |", "|---|---|---|---|---|---|---|", *rows])
     text = README.read_text()
     block = f"{START}\n{table}\n{END}"
     README.write_text(re.sub(f"{START}.*{END}", lambda _: block, text, flags=re.S))
