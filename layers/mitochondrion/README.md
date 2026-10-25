@@ -52,7 +52,12 @@ Regenerate with `uv run python scripts/scoreboard.py`; tests with `uv run pytest
 | S1 | NADH rises when O2 falls | Sanity check passed (not a prediction) |
 | P3 | Complex I / IV thresholds, rat heart state 3 (committed `5fdfa5e`) | **Complex IV: FAIL** (predicted 99%, measured 39–80%). **Complex I: not scored** (no heart number retrievable) |
 
+| P0 | Phase 0 gate (prediction committed and scored) | **Met for Complex IV only**: scored FAIL; Complex I still unscored (retried 2026-10-24, no numeric rat-heart value reachable) |
+
 Model finding behind P3: C I and C IV have almost no flux control in this model (90% inhibition leaves ≥ 99% of state-3 flux). Details and hypotheses in `PREDICTIONS.md`.
+
+## Disease pipeline
+Plan and gates: `ROADMAP.md`. Phase 1 (disease catalog, `catalog/mito_disease_genes.csv`, rebuilt by `uv run python scripts/build_catalog.py`): of the 413 genes in the Schlieben & Prokisch 2020 lists, 107 (26%) map to a parameter the model already has, 17 (4%) need the Wu 2007 port, 250 (61%) need a new module, 39 (9%) are out of scope. Details and module ranking: `catalog/COVERAGE.md`.
 
 ## Honest caveats
 - **Tier 1 data is now digitized programmatically** (`tools/digitize.py`) from the native rasters of Beard's Figs 4-5, which replot Bose et al. 2003. Bose 2003 itself is paywalled and the original MATLAB is not public (details: `validation/data/README.md`). Every value carries a digitization error; tolerances come from it:

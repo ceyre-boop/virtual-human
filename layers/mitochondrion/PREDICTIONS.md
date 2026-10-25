@@ -42,6 +42,8 @@ Gap to nearest measurement (80%): 19 points; criterion was ≤ 10. The result do
 
 **Complex I: NOT SCORED.** No numeric rat-heart Complex I threshold was retrievable. The 2023 abstract says only that it was unaffected by phenotype and age; the Rossignol 1999 full text is behind a 403. I did not guess a value. Needs the 1999 paper (or its tissue table) to score.
 
+**Retry 2026-10-24 (Phase 0 close-out): Complex I still NOT SCORED.** Rossignol 1999 (PMID 10559224) is not in PMC; its Europe PMC abstract gives no per-complex numbers, and PMC full texts of the 2003 review returned a browser check / HTTP 500. No curve or prediction was changed. P0 gate ("prediction committed and scored") is met for Complex IV (FAIL); Complex I scoring needs the 1999 paper's tissue table, which must come from the owner or a library copy.
+
 **Which part of the model could explain the C IV failure** (hypotheses, not tested as fixes):
 1. *Near-equilibrium C IV (and C I) kinetics.* J_C4 ∝ x_C4 · (cyt c red / Ctot) · (e^(−(ΔG+2ΔG_H)/2RT)·[cyt c red] − [cyt c ox]·e^(FΔΨ/RT)). Lowering x_C4 lets the force term and the reduced cyt c fraction rise, so flux is almost unchanged until the pool saturates. The model gives C IV essentially zero flux control; real tissue evidently has a larger share.
 2. *Cytochrome c pool size.* Table 1 note e: cyt c_tot (2.7 mM) is ten times the cited literature value. **Post-hoc diagnostic (not a prediction, not scored; `scripts/threshold_diagnostic_ctot.py`):** with Ctot = 0.27 mM the C IV threshold moves only from 99.4% to 93.2% (T10) / 99.1% to 97.0% (two-line). So the pool size is a minor contributor; the near-equilibrium structure is the main one.

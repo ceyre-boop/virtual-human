@@ -1,0 +1,118 @@
+# Maps a gene's function to the part of the model it breaks, and whether that part exists.
+#
+# status values:
+#   simulatable_now       the model has a parameter that this defect can scale (see `parameter`)
+#   after_Wu2007          needs the TCA cycle / Complex II from the Wu et al. 2007 port (P3).
+#                         Re-check against the ported model's actual reaction list in P3.
+#   needs_module:<name>   needs a module that does not exist yet
+#   out_of_scope          no single-mitochondrion energetics mechanism, or mechanism unknown
+#
+# Model parameters in src/cell/organelles/mitochondrion/model/generated.py: x_C1, x_C3, x_C4, x_F1,
+# x_ANT, x_Pi1, x_AK, Qtot, Ctot. `Mitochondrion.set_activity` only exposes x_C1 and x_C4 today.
+# A gene that touches several functions gets the best-ranked status among its functions
+# (simulatable_now < after_Wu2007 < needs_module < out_of_scope).
+# Anything unmapped falls to needs_module:unclassified, never to simulatable_now.
+
+# Exact match on the Schlieben & Prokisch 2020 Table 2 "Function" column (parts split on " / ").
+function_rules:
+  "CI subunits":       {cls: "Complex I",   component: "Complex I (x_C1)",  status: simulatable_now, parameter: x_C1}
+  "CI assembly factors": {cls: "Complex I assembly", component: "Complex I (x_C1); assembly intermediates not modeled", status: simulatable_now, parameter: x_C1}
+  "CII subunits":      {cls: "Complex II",  component: "Complex II (succinate dehydrogenase)", status: after_Wu2007}
+  "CII assembly factors": {cls: "Complex II assembly", component: "Complex II (succinate dehydrogenase)", status: after_Wu2007}
+  "CIII subunits":     {cls: "Complex III", component: "Complex III (x_C3)", status: simulatable_now, parameter: x_C3}
+  "CIII assembly factors": {cls: "Complex III assembly", component: "Complex III (x_C3); assembly intermediates not modeled", status: simulatable_now, parameter: x_C3}
+  "CIV subunits":      {cls: "Complex IV",  component: "Complex IV (x_C4)", status: simulatable_now, parameter: x_C4}
+  "CIV assembly factors": {cls: "Complex IV assembly", component: "Complex IV (x_C4); assembly intermediates not modeled", status: simulatable_now, parameter: x_C4}
+  "CV subunits":       {cls: "Complex V",   component: "F1F0 ATP synthase (x_F1)", status: simulatable_now, parameter: x_F1}
+  "CV assembly factors": {cls: "Complex V assembly", component: "F1F0 ATP synthase (x_F1); assembly intermediates not modeled", status: simulatable_now, parameter: x_F1}
+  "Coenzyme Q10":      {cls: "CoQ biosynthesis", component: "Ubiquinone pool (Qtot)", status: simulatable_now, parameter: Qtot}
+  "Cytochrome C":      {cls: "Cytochrome c", component: "Cytochrome c pool (Ctot)", status: simulatable_now, parameter: Ctot}
+  "Other":             {cls: "OXPHOS, other", component: "unclassified", status: "needs_module:unclassified"}
+  "Tricarboxylic acid cycle enzymes": {cls: "TCA cycle", component: "TCA cycle enzymes", status: after_Wu2007}
+  "Anaplerosis":       {cls: "Anaplerosis", component: "pyruvate carboxylase / anaplerotic flux", status: "needs_module:anaplerosis"}
+  "Pyruvate metabolism": {cls: "Pyruvate metabolism", component: "pyruvate dehydrogenase / pyruvate entry", status: "needs_module:pyruvate_entry"}
+  "Mitochondrial carriers": {cls: "Metabolite carriers", component: "SLC25 carriers", status: "needs_module:metabolite_carriers"}
+  "Fatty acid oxidation": {cls: "Fatty acid oxidation", component: "beta-oxidation", status: "needs_module:fatty_acid_oxidation"}
+  "Ketone bodies":     {cls: "Ketone metabolism", component: "ketone body metabolism", status: "needs_module:ketone_body_metabolism"}
+  "Redox carriers":    {cls: "Redox carriers", component: "electron-transferring flavoprotein / transhydrogenase", status: "needs_module:redox_carriers"}
+  "Iron–sulphur cluster protein biosynthesis": {cls: "Fe-S cluster biogenesis", component: "Fe-S cofactors of Complexes I-III and aconitase", status: "needs_module:iron_sulfur_cluster_biogenesis"}
+  "NADPH metabolism":  {cls: "NADPH metabolism", component: "NADPH pool", status: "needs_module:NADPH_metabolism"}
+  "Haem biosynthesis": {cls: "Heme biosynthesis", component: "heme cofactors of Complexes II-IV", status: "needs_module:heme_biosynthesis"}
+  "CoA metabolism and transport": {cls: "CoA metabolism", component: "coenzyme A pool", status: "needs_module:CoA_metabolism"}
+  "Riboflavin metabolism and transport": {cls: "Flavin cofactors", component: "FMN/FAD cofactors", status: "needs_module:flavin_cofactors"}
+  "Lipoic acid biosynthesis": {cls: "Lipoate cofactor", component: "lipoylated PDH/OGDH", status: "needs_module:lipoate_cofactor"}
+  "Thiamine metabolism and transport": {cls: "Thiamine cofactor", component: "thiamine pyrophosphate", status: "needs_module:thiamine_cofactor"}
+  "Biotin metabolism": {cls: "Biotin cofactor", component: "biotin-dependent carboxylases", status: "needs_module:biotin_cofactor"}
+  "Selenocysteine Metabolism": {cls: "Selenoproteins", component: "selenoprotein synthesis", status: "needs_module:selenoproteins"}
+  "Copper transport":  {cls: "Copper homeostasis", component: "copper supply to Complex IV", status: "needs_module:copper_homeostasis"}
+  "Metabolism of toxic compounds": {cls: "Detoxification", component: "toxin handling", status: out_of_scope}
+  "Mitochondrial tRNA synthetases": {cls: "mtDNA expression", component: "mitochondrial translation", status: "needs_module:mtDNA_expression"}
+  "Mitochondrial tRNAs": {cls: "mtDNA expression", component: "mitochondrial translation", status: "needs_module:mtDNA_expression"}
+  "RNA processing":    {cls: "mtDNA expression", component: "mitochondrial RNA processing", status: "needs_module:mtDNA_expression"}
+  "Mitochondrial ribosomes": {cls: "mtDNA expression", component: "mitochondrial translation", status: "needs_module:mtDNA_expression"}
+  "Translation regulation": {cls: "mtDNA expression", component: "mitochondrial translation", status: "needs_module:mtDNA_expression"}
+  "Replication, maintenance, and transcription": {cls: "mtDNA maintenance", component: "mtDNA copy number / integrity", status: "needs_module:mtDNA_maintenance"}
+  "Nucleotide pool maintenance": {cls: "mtDNA maintenance", component: "mtDNA copy number / integrity", status: "needs_module:mtDNA_maintenance"}
+  "DNA repair":        {cls: "mtDNA maintenance", component: "mtDNA copy number / integrity", status: "needs_module:mtDNA_maintenance"}
+  "Mitochondrial protein quality control": {cls: "Protein quality control", component: "proteases / chaperones", status: "needs_module:protein_quality_control"}
+  "Mitochondrial membrane phospholipid and import machinery": {cls: "Import and phospholipid", component: "protein import / membrane lipids", status: "needs_module:protein_import_and_phospholipid"}
+  "Fission":           {cls: "Mitochondrial dynamics", component: "fission/fusion", status: "needs_module:mitochondrial_dynamics"}
+  "Fusion":            {cls: "Mitochondrial dynamics", component: "fission/fusion", status: "needs_module:mitochondrial_dynamics"}
+  "Morphology":        {cls: "Mitochondrial dynamics", component: "morphology", status: "needs_module:mitochondrial_dynamics"}
+  "MICOS complex":     {cls: "Cristae", component: "cristae structure", status: "needs_module:cristae_MICOS"}
+  "Ca2+ homoeostasis": {cls: "Calcium", component: "mitochondrial Ca2+", status: "needs_module:calcium_homeostasis"}
+  "Apoptosis defect":  {cls: "Apoptosis", component: "cell death signalling", status: out_of_scope}
+  "Others / Unknown function": {cls: "Unknown function", component: "mechanism unknown", status: out_of_scope}
+
+# Substring match on MitoCarta3.0 MitoPathways strings, first match wins per pathway.
+# Used only for genes that are not in the Schlieben & Prokisch table.
+pathway_rules:
+  - {match: "OXPHOS > Complex I >",   cls: "Complex I",   component: "Complex I (x_C1)", status: simulatable_now, parameter: x_C1}
+  - {match: "OXPHOS > Complex II >",  cls: "Complex II",  component: "Complex II (succinate dehydrogenase)", status: after_Wu2007}
+  - {match: "OXPHOS > Complex III >", cls: "Complex III", component: "Complex III (x_C3)", status: simulatable_now, parameter: x_C3}
+  - {match: "OXPHOS > Complex IV >",  cls: "Complex IV",  component: "Complex IV (x_C4)", status: simulatable_now, parameter: x_C4}
+  - {match: "OXPHOS > Complex V >",   cls: "Complex V",   component: "F1F0 ATP synthase (x_F1)", status: simulatable_now, parameter: x_F1}
+  - {match: "OXPHOS > Cytochrome C",  cls: "Cytochrome c", component: "Cytochrome c pool (Ctot)", status: simulatable_now, parameter: Ctot}
+  - {match: "Coenzyme Q metabolism",  cls: "CoQ biosynthesis", component: "Ubiquinone pool (Qtot)", status: simulatable_now, parameter: Qtot}
+  - {match: "OXPHOS > Respirasome",   cls: "Respirasome", component: "supercomplex assembly", status: "needs_module:respirasome_supercomplex"}
+  - {match: "OXPHOS",                 cls: "OXPHOS, other", component: "unclassified", status: "needs_module:unclassified"}
+  - {match: "TCA cycle",              cls: "TCA cycle", component: "TCA cycle enzymes", status: after_Wu2007}
+  - {match: "Pyruvate metabolism",    cls: "Pyruvate metabolism", component: "pyruvate dehydrogenase / pyruvate entry", status: "needs_module:pyruvate_entry"}
+  - {match: "Fatty acid oxidation",   cls: "Fatty acid oxidation", component: "beta-oxidation", status: "needs_module:fatty_acid_oxidation"}
+  - {match: "Carnitine",              cls: "Fatty acid oxidation", component: "carnitine shuttle", status: "needs_module:fatty_acid_oxidation"}
+  - {match: "Ketone metabolism",      cls: "Ketone metabolism", component: "ketone body metabolism", status: "needs_module:ketone_body_metabolism"}
+  - {match: "Lipoate insertion",      cls: "Lipoate cofactor", component: "lipoylated PDH/OGDH", status: "needs_module:lipoate_cofactor"}
+  - {match: "Cardiolipin",            cls: "Import and phospholipid", component: "membrane lipids", status: "needs_module:protein_import_and_phospholipid"}
+  - {match: "Phospholipid metabolism", cls: "Import and phospholipid", component: "membrane lipids", status: "needs_module:protein_import_and_phospholipid"}
+  - {match: "mtDNA maintenance",      cls: "mtDNA maintenance", component: "mtDNA copy number / integrity", status: "needs_module:mtDNA_maintenance"}
+  - {match: "Mitochondrial central dogma", cls: "mtDNA expression", component: "mitochondrial transcription / translation", status: "needs_module:mtDNA_expression"}
+  - {match: "Protein import",         cls: "Import and phospholipid", component: "protein import", status: "needs_module:protein_import_and_phospholipid"}
+  - {match: "Protein homeostasis",    cls: "Protein quality control", component: "proteases / chaperones", status: "needs_module:protein_quality_control"}
+  - {match: "> Fusion",               cls: "Mitochondrial dynamics", component: "fission/fusion", status: "needs_module:mitochondrial_dynamics"}
+  - {match: "> Fission",              cls: "Mitochondrial dynamics", component: "fission/fusion", status: "needs_module:mitochondrial_dynamics"}
+  - {match: "Cristae formation",      cls: "Cristae", component: "cristae structure", status: "needs_module:cristae_MICOS"}
+  - {match: "Calcium",                cls: "Calcium", component: "mitochondrial Ca2+", status: "needs_module:calcium_homeostasis"}
+  - {match: "Mitophagy",              cls: "Quality control signalling", component: "mitophagy", status: out_of_scope}
+  - {match: "Autophagy",              cls: "Quality control signalling", component: "autophagy", status: out_of_scope}
+  - {match: "Apoptosis",              cls: "Apoptosis", component: "cell death signalling", status: out_of_scope}
+  - {match: "Immune response",        cls: "Signalling", component: "immune signalling", status: out_of_scope}
+  - {match: "cAMP-PKA",               cls: "Signalling", component: "cAMP-PKA signalling", status: out_of_scope}
+  - {match: "SLC25A family",          cls: "Metabolite carriers", component: "SLC25 carriers", status: "needs_module:metabolite_carriers"}
+  - {match: "Fe-S cluster biosynthesis", cls: "Fe-S cluster biogenesis", component: "Fe-S cofactors", status: "needs_module:iron_sulfur_cluster_biogenesis"}
+  - {match: "Heme synthesis",         cls: "Heme biosynthesis", component: "heme cofactors", status: "needs_module:heme_biosynthesis"}
+  - {match: "Coenzyme A metabolism",  cls: "CoA metabolism", component: "coenzyme A pool", status: "needs_module:CoA_metabolism"}
+  - {match: "Vitamin B2",             cls: "Flavin cofactors", component: "FMN/FAD cofactors", status: "needs_module:flavin_cofactors"}
+  - {match: "Vitamin B1",             cls: "Thiamine cofactor", component: "thiamine pyrophosphate", status: "needs_module:thiamine_cofactor"}
+  - {match: "Biotin",                 cls: "Biotin cofactor", component: "biotin-dependent carboxylases", status: "needs_module:biotin_cofactor"}
+  - {match: "Copper metabolism",      cls: "Copper homeostasis", component: "copper supply", status: "needs_module:copper_homeostasis"}
+  - {match: "Selenoproteins",         cls: "Selenoproteins", component: "selenoprotein synthesis", status: "needs_module:selenoproteins"}
+  - {match: "Detoxification",         cls: "Detoxification", component: "toxin handling", status: out_of_scope}
+  - {match: "Electron carriers",      cls: "Redox carriers", component: "electron carriers", status: "needs_module:redox_carriers"}
+  - {match: "Amino acid metabolism",  cls: "Amino acid metabolism", component: "amino acid catabolism", status: "needs_module:amino_acid_metabolism"}
+  - {match: "Nucleotide metabolism",  cls: "Nucleotide metabolism", component: "nucleotide supply", status: "needs_module:nucleotide_metabolism"}
+
+# Per-gene overrides (win over both rule sets). Each names the model parameter it scales.
+gene_overrides:
+  SLC25A4: {cls: "Adenine nucleotide translocase", component: "ANT (x_ANT)", status: simulatable_now, parameter: x_ANT}
+  SLC25A3: {cls: "Phosphate carrier", component: "Phosphate carrier (x_Pi1)", status: simulatable_now, parameter: x_Pi1}
+  AK2:     {cls: "Adenylate kinase", component: "Adenylate kinase (x_AK)", status: simulatable_now, parameter: x_AK}
