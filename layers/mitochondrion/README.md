@@ -54,6 +54,9 @@ Regenerate with `uv run python scripts/scoreboard.py`; tests with `uv run pytest
 
 | P0 | Phase 0 gate (prediction committed and scored) | **Met for Complex IV only**: scored FAIL; Complex I still unscored (retried 2026-10-24, no numeric rat-heart value reachable) |
 
+| M1 | Model selection (`MODEL_SELECTION.md`): Wu 2007 vs Beard 2005; Wu's source CellML has a J_ANT exponent defect, patched | Wu patched: Complex IV T10 99.4 -> 87%, two-line still 99%; control still ANT-led (0.43). Collins/Bazil not run (sandbox) |
+| F1 | Wu 2007 refit, held-out P50 (`FIT_PLAN.md`, `FIT_RESULTS.md`) | **FAIL**: fit not accepted (RMS z 5.2, 3 params at bounds); P50 1.23 vs 0.35 uM |
+
 Model finding behind P3: C I and C IV have almost no flux control in this model (90% inhibition leaves ≥ 99% of state-3 flux). Details and hypotheses in `PREDICTIONS.md`.
 
 ## Disease pipeline

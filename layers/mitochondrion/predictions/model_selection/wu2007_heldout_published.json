@@ -1,0 +1,46 @@
+{
+ "which": "published",
+ "mult": {},
+ "P50_uM": 0.7561553113310207,
+ "H2_pass": false,
+ "H2_near": false,
+ "H3_cytc_liver": 0.06369326162401377,
+ "ComplexIV_O2_200": {
+  "T10": 87.81458167419022,
+  "two_line": 98.84969783969537,
+  "gap_T10": 7.814581674190222,
+  "gap_two_line": 18.849697839695366,
+  "pass_both": false
+ },
+ "ComplexI_O2_200_unscored": {
+  "T10": 82.31185592271993,
+  "two_line": 95.76223655793616
+ },
+ "ComplexIV_O2_26": {
+  "T10": 71.0443729267086,
+  "two_line": 94.68812574145011,
+  "gap_T10": 6.044372926708604,
+  "gap_two_line": 14.688125741450108,
+  "pass_both": false
+ },
+ "ComplexI_O2_26_unscored": {
+  "T10": 86.62793283527066,
+  "two_line": 98.75208487979508
+ },
+ "control": {
+  "X_isod": 0.00722,
+  "X_akgd": 0.00793,
+  "X_mdh": 0.08015,
+  "X_C1": 0.02525,
+  "X_C3": 0.16389,
+  "X_C4": 0.02954,
+  "X_ANT": 0.44365,
+  "X_Hle": 0.19115,
+  "J0": 0.00083
+ },
+ "summation": 0.9476303279312218,
+ "summation_ok": false,
+ "chain_share": 0.2186848002561944,
+ "phos_share": 0.44478692098259276,
+ "control_check_pass": false
+}

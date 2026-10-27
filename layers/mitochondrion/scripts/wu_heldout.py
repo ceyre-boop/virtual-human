@@ -110,8 +110,8 @@ def main(which: str) -> None:
     res["summation"] = sum(v for k, v in tab.items() if k != "J0")
     res["summation_ok"] = abs(res["summation"] - 1) <= 0.05
     res["chain_share"], res["phos_share"], res["control_check_pass"] = chain, phos, chain > phos
-    (OUT / f"wu2007_heldout_{which}.json").write_text(json.dumps(res, indent=1))
-    print(json.dumps(res, indent=1))
+    (OUT / f"wu2007_heldout_{which}.json").write_text(json.dumps(res, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o)))
+    print(json.dumps(res, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o)))
 
 
 if __name__ == "__main__":

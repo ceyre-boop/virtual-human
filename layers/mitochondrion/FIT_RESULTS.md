@@ -1,0 +1,42 @@
+# FIT_RESULTS: refit of Wu 2007 (ANT-patched), per FIT_PLAN.md
+
+Plan committed at `fec24dd` before any fitting. Fit run 2026-10-27 with `scripts/wu_fit.py`; held-out scoring with `scripts/wu_heldout.py`; raw output in `predictions/model_selection/wu2007_fit.json` and `wu2007_heldout_{fitted,published}.json`.
+
+## Verdict: fit NOT accepted; model NOT validated on held-out data
+
+### Fit (45 points, 5 free parameters)
+| Start | Result RMS z | Notes |
+|---|---|---|
+| published values | **5.25** | multipliers X_Hle 0.83, X_C4 1.22, **X_ANT 5.0 (bound)**, **X_mdh 0.2 (bound)**, **X_C3 5.0 (bound)** |
+| random 1 | 21.5 | stuck, same three at bounds |
+| random 2 | 5.25 | same optimum |
+| random 3 | 5.25 | same optimum |
+
+Acceptance rule was RMS z <= 3.0 and no parameter at a bound: **failed on both**. Three independent starts converge to the same bound-limited optimum, so this is the model's structural limit under these bounds, not an optimiser failure. Baseline (published) was 11.17 point-RMS.
+Worst remaining misfits: state-3 NADH fraction (+0.13, z 12.8) and state-3 dPsi (**+28 mV**, unchanged from baseline). Everything the fit improved was in the other datasets.
+
+### Held-out
+| Item | Criterion | Published | Fitted | Result |
+|---|---|---|---|---|
+| H2 P50, rat heart (Gnaiger, clean) | 0.35 +/- 0.07 uM | 0.756 | **1.226** | **FAIL** (fit made it worse) |
+| H1 Complex IV threshold, 200 uM O2 (contaminated) | both T10 and two-line within 10 of nearest measurement | T10 87.8 (gap 7.8), two-line 98.8 (gap 18.8) | T10 78.4 (gap 1.6), two-line 97.8 (gap 17.8) | **FAIL** (T10 passes, two-line fails) |
+| H1 at 26 uM | same | 71.0 / 94.7 | 58.7 / 94.3 | **FAIL** (same pattern) |
+| H3 liver cyt c reduced (reported only) | 0.15-0.18 | 0.064 | 0.034 | miss (different tissue) |
+| Summation theorem | 1 +/- 0.05 | 0.948 | 0.828 | published borderline fail, fitted **fail** |
+| Chain share > phosphorylation share | | 0.219 vs 0.445 | 0.218 vs 0.377 | **FAIL** |
+
+Complex I thresholds (unscored): fitted T10 63.1 / 75.7 (200 / 26 uM), two-line 94.3 / 94.5.
+
+### What this means
+- The Wu 2007 model, with the ANT exponent repaired, is a large step above Beard 2005 for the T10 threshold (99.4 -> 78-88%) and has a TCA cycle and Complex II. It still does not reproduce state-3 dPsi in the Bose data, still puts the largest control on the ANT (0.37-0.44), and fails the clean held-out P50.
+- Refitting five identifiable parameters cannot fix it. Complex I and F1F0 could not be identified from these data, and the fit pushed three others to their bounds.
+- The two-line breakpoint stays at 94-99% in every variant (published, patched, fitted): the sharp cliff near total inhibition is a structural property of the model, not of its parameters.
+- No claim of biological accuracy follows. Disease simulations on this model would rest on its published Complex I constant and on a state-3 potential 28 mV too high.
+
+### Which model now
+Neither candidate is acceptable on its own. Beard 2005 passes every Tier 1 / Tier 2 steady-state test it was fitted to, including the clean P50 (0.35 uM, README scoreboard), but puts 87% of state-3 control on the ANT and fails the blind Complex IV threshold. Wu 2007 (patched) has a more plausible control spread and a better threshold, but misses the fit data (dPsi +28 mV) and fails the clean P50 (0.76 published, 1.23 fitted vs 0.35). The steady-state data in hand cannot tell the two control structures apart; what would is measured flux control coefficients (Rossignol 2000, numbers not retrievable here) or a second source model (Collins/Bazil MATLAB, blocked).
+
+### Process notes
+- `scripts/wu_heldout.py` crashed once after computing (numpy bool not JSON-serialisable), before saving or printing anything. The serialisation was fixed and the scorer rerun with no other change; the numbers above come from that rerun.
+- Candidate C (Collins, Beard-lab MATLAB) still unscored: the sandbox blocked executing third-party code.
+- The P0 thresholds were already used for model selection, so H1 is contaminated; H2 is the clean test and it fails.
