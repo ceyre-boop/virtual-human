@@ -1,0 +1,17 @@
+variant,substrate,complex,O2_uM,JO2_control,T10_inhibition_pct,TBRK_inhibition_pct,failed_points
+patched,pyr_mal,ComplexIV,200.0,0.000755155,86.9,98.8,0
+patched,pyr_mal,ComplexI,200.0,0.000755155,80.9,94.6,0
+patched,pyr_mal,ComplexIV,26.0,0.000694178,69.7,94.6,0
+patched,pyr_mal,ComplexI,26.0,0.000694178,85.5,96.8,0
+patched,glu_mal,ComplexIV,200.0,0.000584296,86.7,98.9,0
+patched,glu_mal,ComplexI,200.0,0.000584296,86.0,98.8,0
+patched,glu_mal,ComplexIV,26.0,0.000536066,71.0,96.8,0
+patched,glu_mal,ComplexI,26.0,0.000536066,90.5,98.8,0
+published,pyr_mal,ComplexIV,200.0,7.85301e-05,99.7,99.2,0
+published,pyr_mal,ComplexI,200.0,7.85301e-05,99.7,99.3,0
+published,pyr_mal,ComplexIV,26.0,8.7348e-05,99.6,99.2,0
+published,pyr_mal,ComplexI,26.0,8.7348e-05,99.7,99.3,0
+published,glu_mal,ComplexIV,200.0,0.000112033,99.6,99.2,0
+published,glu_mal,ComplexI,200.0,0.000112033,99.6,99.2,0
+published,glu_mal,ComplexIV,26.0,0.000117718,99.6,99.2,0
+published,glu_mal,ComplexI,26.0,0.000117718,99.6,99.2,0
