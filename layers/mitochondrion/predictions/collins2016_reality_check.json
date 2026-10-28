@@ -1,0 +1,14 @@
+{
+  "name": "Collins 2016 (Beard lab)",
+  "score": 3,
+  "rows": [
+    {"target": "Complex I", "reagent": "rotenone", "change_pct": -56.4, "agrees": true},
+    {"target": "Complex III", "reagent": "antimycin A", "change_pct": -98.4, "agrees": true},
+    {"target": "Complex IV", "reagent": "cyanide", "change_pct": -93.7, "agrees": true},
+    {"target": "ATP synthase", "reagent": "oligomycin", "change_pct": -49.5, "agrees": false},
+    {"target": "ADP/ATP carrier", "reagent": "carboxyatractyloside", "change_pct": -28.9, "agrees": false},
+    {"target": "Proton leak x20", "reagent": "FCCP", "change_pct": 3.6, "agrees": false}
+  ],
+  "excess_capacity_t10_inhibition_pct": null,
+  "notes": "Octave lsode, not MATLAB ode15s (IDA fails). O2 26 uM clamped in buffer, IM and matrix; pyruvate 5 mM + malate 2 mM; ADP 1.3 mM, ATP 10 uM, Pi 10 mM. Settled to within 1% over the last 300 s. ATP synthase misses the -50% rule by 0.5 points. Excess capacity not run (about 25 min per model)."
+}

@@ -24,6 +24,9 @@ def main() -> None:
             "excess_capacity_t10_inhibition_pct": {k: ("never" if v == float("inf") else round(v, 1)) for k, v in cap.items()},
         }
         print(f"{cls.name}: {score(rows)}/6  excess capacity {out[key]['excess_capacity_t10_inhibition_pct']}", flush=True)
+    extra = ROOT / "predictions" / "collins2016_reality_check.json"  # run by hand in Octave, see scripts/collins/README.md
+    if extra.exists():
+        out["collins2016"] = json.loads(extra.read_text())
     path = ROOT / "predictions" / "reality_check.json"
     path.write_text(json.dumps(out, indent=2) + "\n")
     print("wrote", path)

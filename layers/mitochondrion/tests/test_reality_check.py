@@ -35,3 +35,11 @@ def test_six_rows():
 @pytest.mark.xfail(strict=True, reason="not ready for disease work: respiration barely responds to complex I/III/IV/ATP synthase")
 def test_ready_for_disease_work(model):
     assert ready_for_disease_work(model)
+
+
+def test_collins_recorded_score():
+    """Collins 2016 runs in Octave (scripts/collins), too slow for CI; its recorded result is pinned here."""
+    import json
+    from pathlib import Path
+    d = json.loads((Path(__file__).resolve().parents[1] / "predictions" / "collins2016_reality_check.json").read_text())
+    assert d["score"] == sum(r["agrees"] for r in d["rows"]) == 3

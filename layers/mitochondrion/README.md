@@ -66,7 +66,7 @@ Six reagent rows in state 3 (`validation/reality_check.py`, test `tests/test_rea
 |---|---|---|
 | Beard 2005 | **2/6** | 99.2 / 92.2 / 97.0 / never / 11.5 % |
 | Wu 2007 (ANT patched) | **3/6** | 85.5 / 45.6 / 69.7 / never / 22.6 % |
-| Collins/Bazil 2016 (Beard lab, MATLAB) | not scored | code downloaded and instrumented, run blocked by the sandbox |
+| Collins 2016 (Beard lab, MATLAB via Octave) | **3/6** | not run (about 25 min per model); see `scripts/collins/README.md` |
 
 Measured Complex IV thresholds in rat heart are 39-80% (see `PREDICTIONS.md` P3), so both models carry too much excess capacity there; other complexes have no retrievable measured value here. Conditions: O2 26 uM, pyruvate 5 mM + malate 2 mM for Wu, no parameter tuned.
 
