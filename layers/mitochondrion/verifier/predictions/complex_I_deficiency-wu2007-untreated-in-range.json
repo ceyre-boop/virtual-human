@@ -1,0 +1,7 @@
+{
+  "id": "mito-solve-2026-10-28-untreated",
+  "engine": "wu2007",
+  "observable": "complex_I_deficiency.untreated_fraction_in_healthy_range",
+  "predicted": 0.776,
+  "made_by": "mito solve complex_I_deficiency --research (UNCALIBRATED model, assumed severity and variability)"
+}

@@ -13,8 +13,8 @@ import numpy as np
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-DIG = json.loads((ROOT / "validation/data/digitized_beard2005_figs4_5.json").read_text())
-OUT = ROOT / "validation/experiments"
+DIG = json.loads((ROOT / "model/gates/data/digitized_beard2005_figs4_5.json").read_text())
+OUT = ROOT / "model/gates/experiments"
 K = 3.0
 MAX_GAP_PX = 25  # curves are masked around markers and dashed lines have gaps; bridged by interpolation
 
@@ -104,7 +104,7 @@ def main():
                 source=f"Beard 2005 {fig} (corrected params); Bose et al. 2003 data points replotted in the paper",
                 figure=f"{fig} ({'dashed, circles' if adp == 0 else 'solid, triangles'})",
                 digitization=("programmatic: tools/digitize.py on the native 200-ppi figure raster; see "
-                              "validation/data/digitized_beard2005_figs4_5.json. Bose 2003 itself is paywalled."),
+                              "model/gates/data/digitized_beard2005_figs4_5.json. Bose 2003 itself is paywalled."),
                 conditions=dict(ADP_mM=adp, ATP_mM=0.0, pH=7.1, K_mM=150.0, Mg_mM=5.0, O2_uM=26.0),
                 tolerance_rule=("tol_code = 3*sigma_paper_curve; tol_data = |paper_model - data| + 3*sigma_data "
                                 "(tolerances fixed from digitization alone, before the model was compared)"),

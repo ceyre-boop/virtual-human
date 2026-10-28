@@ -1,4 +1,4 @@
-"""Reality check (validation/reality_check.py): does each candidate respond to reagents the way real mitochondria do?
+"""Reality check (model/gates/reality_check.py): does each candidate respond to reagents the way real mitochondria do?
 
 Same six rows and numbers as the viewer's "Reality check" table. A model is ready for disease work only when all
 six agree. Current scores are pinned so a change is noticed; the readiness tests are strict xfails that flip the
@@ -6,7 +6,7 @@ day a model reaches 6/6.
 """
 import pytest
 
-from validation.reality_check import ROWS, MODELS, ready_for_disease_work, reality_check, score
+from model.gates.reality_check import ROWS, MODELS, ready_for_disease_work, reality_check, score
 
 # Expected change in state-3 respiration (%), same numbers the viewer prints for Beard 2005.
 BEARD_VIEWER = [-3.9, -13.1, -5.4, -0.2, -84.1, 76.7]

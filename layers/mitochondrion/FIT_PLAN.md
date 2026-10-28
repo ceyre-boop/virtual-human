@@ -10,10 +10,10 @@ Kept model: Wu 2007 with the J_ANT exponent patched (`MODEL_SELECTION.md`). It f
 ## Model and conditions (fixed)
 - `Wu2007(patched=True)`, cytosol clamped, substrates pyruvate 5 mM + malate 2 mM. Chosen because glutamate + malate gave a failed steady state at one point in every titration; the substrate used by Bose 2003 is not known (recorded mismatch).
 - ADP = 0 and ATP = 0 are set to the model's 1e-9 M floor. Mg 5 mM, pH, K+, Pi, O2 as in each YAML.
-- Observables: NADH fraction = NADH_x / NAD_tot; cytochrome c reduced = Cred_i / cytC_tot; matrix pH = -log10(H_x); dPsi; MVO2 = J_C4/2, normalised to its own value at the YAML anchor, as in `validation/runner.py`.
+- Observables: NADH fraction = NADH_x / NAD_tot; cytochrome c reduced = Cred_i / cytC_tot; matrix pH = -log10(H_x); dPsi; MVO2 = J_C4/2, normalised to its own value at the YAML anchor, as in `model/gates/runner.py`.
 
 ## Fit datasets (45 points)
-All points with `data` not null and not `is_scale_anchor` in `validation/experiments/t1_*.yaml`: digitized Bose et al. 2003 (J Biol Chem 278:39155) isolated rat cardiac mitochondria, replotted in Beard 2005 Figs 4-5, O2 26 uM, ADP 0 and 1.3 mM, Pi titration. NADH 15, MVO2 5, cytochrome c 4, pH 3, dPsi 18. Digitization provenance: `validation/data/README.md`.
+All points with `data` not null and not `is_scale_anchor` in `model/gates/experiments/t1_*.yaml`: digitized Bose et al. 2003 (J Biol Chem 278:39155) isolated rat cardiac mitochondria, replotted in Beard 2005 Figs 4-5, O2 26 uM, ADP 0 and 1.3 mM, Pi titration. NADH 15, MVO2 5, cytochrome c 4, pH 3, dPsi 18. Digitization provenance: `model/gates/data/README.md`.
 
 Zero-tuning baseline on this set (pyr + mal, patched, computed before this plan; `scripts/wu_eval.py`): total RMS z = 10.35. Largest misfits: NADH fraction at ADP 1.3 mM (model 0.45 too high, z 28), dPsi at ADP 1.3 mM (model 27.6 mV too high), MVO2 shape (z 8.7).
 
@@ -21,8 +21,8 @@ Zero-tuning baseline on this set (pyr + mal, patched, computed before this plan;
 | ID | Data | Source | Lab / caveat |
 |---|---|---|---|
 | H1 | State-3 respiration vs Complex IV (and Complex I) activity, threshold | Spagnolo et al. 2023 rat cardiac (58 +/- 7, 39 +/- 4, 65 +/- 7%); Rossignol 1999 (~80%, secondary) | **Not clean**: these values were used to choose between Beard 2005 and Wu 2007 in `MODEL_SELECTION.md`. Scored anyway, flagged as contaminated. Complex I stays unscored (no retrievable value). |
-| H2 | P50 for state-3 respiration, isolated rat heart, ADP 1 mM: 0.35 +/- 0.07 uM | Gnaiger 2001 Fig 7A; Gnaiger and Kuznetsov 2002 Fig 2A, quoted in Beard 2005 | **Different laboratory** from Bose/Balaban (fit) and from the threshold studies. Clean. `validation/experiments/tier2_p50_mvo2_rat_heart.yaml` |
-| H3 | Cytochrome c reduced fraction 0.15-0.18 at 50 uM O2, ADP 0.5 mM, ATP 0.87 mM | Wilson et al. 1988 Figs 4B/5A, rat **liver**, quoted in Beard 2005 | Different lab and tissue. Reported, not part of the verdict. `validation/experiments/tier2_cytc_reduced_rat_liver.yaml` |
+| H2 | P50 for state-3 respiration, isolated rat heart, ADP 1 mM: 0.35 +/- 0.07 uM | Gnaiger 2001 Fig 7A; Gnaiger and Kuznetsov 2002 Fig 2A, quoted in Beard 2005 | **Different laboratory** from Bose/Balaban (fit) and from the threshold studies. Clean. `model/gates/experiments/tier2_p50_mvo2_rat_heart.yaml` |
+| H3 | Cytochrome c reduced fraction 0.15-0.18 at 50 uM O2, ADP 0.5 mM, ATP 0.87 mM | Wilson et al. 1988 Figs 4B/5A, rat **liver**, quoted in Beard 2005 | Different lab and tissue. Reported, not part of the verdict. `model/gates/experiments/tier2_cytc_reduced_rat_liver.yaml` |
 
 ## Identifiability check (done on the fit data only; `scripts/wu_identifiability.py`, `predictions/model_selection/wu2007_identifiability.json`)
 14 candidates, sensitivity of the 45 weighted residuals to ln(parameter) at the published values, column-pivoted QR, keep while the pivot is at least 5% of the first. Order and |R_ii|: X_Hle 43.4, X_C4 14.9, X_ANT 13.3, X_mdh 9.1, X_C3 5.4, then X_isod 0.79, Q_tot 0.44, cytC_tot 0.10, X_sdh 0.07, X_C1 0.02, X_pdh 0.01, X_PiHt 0.01, X_F1 0, X_KH 0.

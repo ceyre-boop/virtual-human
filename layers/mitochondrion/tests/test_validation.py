@@ -2,7 +2,7 @@
 code-matches-paper (vs the paper's digitized model curve) and vs-data (vs the digitized Bose 2003 points)."""
 import pytest
 
-from validation import runner
+from model.gates import runner
 
 EXPS = runner.load_all()
 T1 = [e for e in EXPS if "points" in e]

@@ -1,7 +1,7 @@
 # Predictions
 
 Rule: each prediction is committed here **before** the model is compared to data. Outcome is appended afterwards.
-Tier-1 tolerances in `validation/experiments/*.yaml` were committed under the same rule.
+Tier-1 tolerances in `model/gates/experiments/*.yaml` were committed under the same rule.
 
 | ID | Prediction (written before looking) | Test | Experimental reference | Committed (date, hash) | Outcome |
 |----|-------------------------------------|------|------------------------|------------------------|---------|

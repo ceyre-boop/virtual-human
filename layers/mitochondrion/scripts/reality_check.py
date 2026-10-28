@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
-from validation.reality_check import MODELS, excess_capacity, reality_check, score
+from model.gates.reality_check import MODELS, excess_capacity, reality_check, score
 
 
 def main() -> None:

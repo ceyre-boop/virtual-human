@@ -9,3 +9,8 @@ verified: false   # ASSUMPTION: patient residual-activity ranges are not yet tak
 positive_control:
   intervention: succinate_bypass   # must appear among the top-ranked profiles, or the run reports a failure
   source: Ehinger JK et al. 2016, Nat Commun 7:12317
+goal:
+  metric: fraction of patients inside the healthy range (all four outputs, central 99% of healthy)
+  lower95_at_least: 0.95
+  scenarios: [state3_standard, resting_state4, low_oxygen, high_energy_demand]
+# test_path: not set. No lab or assay is named yet; mito ready reports it missing.

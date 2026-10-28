@@ -1,0 +1,35 @@
+"""System 1, the model: engines plus reality-check gates. A model is usable only when its gates pass.
+
+Gates are the six reagent rows in `model/gates/reality_check.py` (results recorded in predictions/reality_check.json).
+Nothing here reads the verifier or its data.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+# disease/intervention parameter -> the gate row that tests it. Parts with no row are unvalidated.
+PART_TO_ROW = {"C1": "Complex I", "C3": "Complex III", "C4": "Complex IV", "F1": "ATP synthase", "ANT": "ADP/ATP carrier", "Hle": "Proton leak x20"}
+
+
+def gates(engine: str) -> dict | None:
+    rc = json.loads((ROOT / "predictions" / "reality_check.json").read_text())
+    return rc.get(engine)
+
+
+def usable(engine: str) -> bool:
+    g = gates(engine)
+    return bool(g) and g["score"] == len(g["rows"]) == 6
+
+
+def part_status(engine: str, part: str) -> tuple[bool, str]:
+    """Is this model part validated? Returns (ok, reason)."""
+    g = gates(engine)
+    if not g:
+        return False, f"{engine} has no recorded gate results"
+    row = PART_TO_ROW.get(part)
+    if row is None:
+        return False, f"no gate row tests {part}"
+    r = next(r for r in g["rows"] if r["target"] == row)
+    return r["agrees"], f"{row} row {'agrees' if r['agrees'] else 'disagrees'} ({r['change_pct']:+.1f}%)"

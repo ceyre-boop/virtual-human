@@ -6,7 +6,7 @@ source: Beard 2005 Fig 4C (corrected params); Bose et al. 2003 data points replo
   in the paper
 figure: Fig 4C (solid, triangles)
 digitization: 'programmatic: tools/digitize.py on the native 200-ppi figure raster;
-  see validation/data/digitized_beard2005_figs4_5.json. Bose 2003 itself is paywalled.'
+  see model/gates/data/digitized_beard2005_figs4_5.json. Bose 2003 itself is paywalled.'
 conditions:
   ADP_mM: 1.3
   ATP_mM: 0.0

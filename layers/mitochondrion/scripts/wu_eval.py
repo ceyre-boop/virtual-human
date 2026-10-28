@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from cell.organelles.mitochondrion.wu2007 import Conditions, Wu2007, _CONST
 
-EXP = ROOT / "validation" / "experiments"
+EXP = ROOT / "model" / "gates" / "experiments"
 SUBSTRATES = {"pyr_mal": {"PYR_c": 5e-3, "MAL_c": 2e-3}, "glu_mal": {"GLU_c": 1e-2, "MAL_c": 2e-3}}
 FLOOR = 1e-9
 OBS = {"nadh_fraction", "cytc_reduced_fraction", "matrix_ph", "membrane_potential", "mvo2_norm"}

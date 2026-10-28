@@ -1,0 +1,22 @@
+# Locked held-out data. Only verifier/ reads this file. status: clean = usable for PASS/FAIL; anything else gives CANNOT_VERIFY.
+# already_scored_for: models that have already been scored on it (a repeat is not held-out).
+observables:
+  p50_rat_heart_mvo2_uM:
+    value: 0.35
+    tolerance: 0.07
+    status: clean
+    already_scored_for: [beard2005, wu2007]
+    source: Gnaiger 2001 Fig 7A; Gnaiger & Kuznetsov 2002 Fig 2A (isolated rat heart), as used in FIT_PLAN.md
+    note: P50 for O2 in state 3
+  cytc_reduced_fraction_rat_liver:
+    value: 0.165
+    tolerance: 0.015
+    status: reference_only
+    source: Wilson et al. 1988 Figs 4B/5A (isolated rat liver)
+    note: different tissue from the heart model, reported only (FIT_RESULTS.md H3)
+  complexIV_threshold_rat_heart_pct:
+    value: 58
+    tolerance: 10
+    status: contaminated
+    source: Spagnolo et al. 2023 (DGK abstract); Rossignol 1999 (unverified)
+    note: already used to choose between Beard 2005 and Wu 2007, so it is no longer held-out (MODEL_SELECTION.md)

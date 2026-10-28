@@ -1,8 +1,8 @@
 """mito solve: guards that keep the pipeline honest."""
 import pytest
 
-import population as P
-import solver
+from experiments import population as P
+from experiments import solver
 
 
 def test_wilson_lower_bound():
@@ -33,6 +33,12 @@ def test_population_is_reproducible_and_disease_lowers_c1():
 def test_solve_end_to_end_is_stamped_uncalibrated(tmp_path):
     import mito_cli
     out = tmp_path / "r.html"
-    assert mito_cli.cmd_solve("complex_I_deficiency", "wu2007", out) == 0
+    assert mito_cli.cmd_solve("complex_I_deficiency", "wu2007", out, research=True) == 0
     html = out.read_text()
     assert "UNCALIBRATED" in html and "What this run cannot claim" in html and "Positive control" in html
+
+
+def test_solve_refuses_an_unusable_model_without_research_flag(tmp_path):
+    import mito_cli
+    assert mito_cli.cmd_solve("complex_I_deficiency", "wu2007", tmp_path / "x.html") == 2
+    assert not (tmp_path / "x.html").exists()

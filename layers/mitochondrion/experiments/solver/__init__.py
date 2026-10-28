@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-import population as P
+from experiments import population as P
 
 ROOT = Path(__file__).resolve().parents[1]
 LEVELS = (0.02, 0.05, 0.1, 0.2, 0.4, 0.7, 1.0)  # doses tried per intervention, as a fraction of its bound range (off = not in the combination); fine at the low end because overshoot is the risk

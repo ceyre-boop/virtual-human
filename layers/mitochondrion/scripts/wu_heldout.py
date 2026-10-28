@@ -32,7 +32,7 @@ def cond(adp=1.3, atp=0.0, pi=10.0, o2=200.0) -> Conditions:
 
 
 def p50(mult: dict) -> float:
-    """O2 at half the state-3 consumption at 26 uM (same definition as validation/runner.py), ADP 1 mM, ATP floor, Pi 10 mM."""
+    """O2 at half the state-3 consumption at 26 uM (same definition as model/gates/runner.py), ADP 1 mM, ATP floor, Pi 10 mM."""
     w = make(mult)
     vmax = w.steady_state(cond(adp=1.0, o2=26.0))
     lo, hi = 1e-3, 26.0

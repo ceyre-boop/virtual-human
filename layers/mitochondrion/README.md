@@ -31,18 +31,18 @@ Regenerate with `uv run python scripts/scoreboard.py`; tests with `uv run pytest
 <!-- SCOREBOARD:START -->
 | Tier | Experiment | Source | Points passed | Skipped | Result | Plot |
 |---|---|---|---|---|---|---|
-| 1 | `t1_fig4a_nadh_adp0` | Fig 4A (dashed, circles) | code 3/3, data 3/3 | 6 of 9 | PASS | ![](validation/plots/t1_fig4a_nadh_adp0.png) |
-| 1 | `t1_fig4a_nadh_adp1.3` | Fig 4A (solid, triangles) | code 2/2, data 2/2 | 4 of 6 | PASS | ![](validation/plots/t1_fig4a_nadh_adp1.3.png) |
-| 1 | `t1_fig4b_mvo2_adp0` | Fig 4B (dashed, circles) | code 6/6, data n/a | 1 of 7 | PASS | ![](validation/plots/t1_fig4b_mvo2_adp0.png) |
-| 1 | `t1_fig4b_mvo2_adp1.3` | Fig 4B (solid, triangles) | code 4/4, data 3/3 | 2 of 6 | PASS | ![](validation/plots/t1_fig4b_mvo2_adp1.3.png) |
-| 1 | `t1_fig4c_cytc_adp0` | Fig 4C (dashed, circles) | code 1/1, data 1/1 | 1 of 2 | PASS | ![](validation/plots/t1_fig4c_cytc_adp0.png) |
-| 1 | `t1_fig4c_cytc_adp1.3` | Fig 4C (solid, triangles) | code 1/1, data 1/1 | 1 of 2 | PASS | ![](validation/plots/t1_fig4c_cytc_adp1.3.png) |
-| 1 | `t1_fig4d_ph_adp0` | Fig 4D (dashed, circles) | code 1/1, data 1/1 | 1 of 2 | PASS | ![](validation/plots/t1_fig4d_ph_adp0.png) |
-| 1 | `t1_fig4d_ph_adp1.3` | Fig 4D (solid, triangles) | code n/a, data n/a | 1 of 1 | no testable points | ![](validation/plots/t1_fig4d_ph_adp1.3.png) |
-| 1 | `t1_fig5_dpsi_adp0` | Fig 5 (dashed, circles) | code 6/7, data 6/7 | 3 of 10 | **FAIL** | ![](validation/plots/t1_fig5_dpsi_adp0.png) |
-| 1 | `t1_fig5_dpsi_adp1.3` | Fig 5 (solid, triangles) | code 5/5, data 5/5 | 3 of 8 | PASS | ![](validation/plots/t1_fig5_dpsi_adp1.3.png) |
-| 2 | `tier2_cytc_reduced_rat_liver` | Fig 6 right; data Wilson et al. 1988 Figs 4B/5A (isolated rat liver) | 1/1 within ±0.025 | 0 | PASS | ![](validation/plots/tier2_cytc_reduced_rat_liver.png) |
-| 2 | `tier2_p50_mvo2_rat_heart` | Fig 6 left; data Gnaiger 2001 Fig 7A, Gnaiger & Kuznetsov 2002 Fig 2A (isolated rat heart) | 1/1 within ±0.07 | 0 | PASS | ![](validation/plots/tier2_p50_mvo2_rat_heart.png) |
+| 1 | `t1_fig4a_nadh_adp0` | Fig 4A (dashed, circles) | code 3/3, data 3/3 | 6 of 9 | PASS | ![](model/gates/plots/t1_fig4a_nadh_adp0.png) |
+| 1 | `t1_fig4a_nadh_adp1.3` | Fig 4A (solid, triangles) | code 2/2, data 2/2 | 4 of 6 | PASS | ![](model/gates/plots/t1_fig4a_nadh_adp1.3.png) |
+| 1 | `t1_fig4b_mvo2_adp0` | Fig 4B (dashed, circles) | code 6/6, data n/a | 1 of 7 | PASS | ![](model/gates/plots/t1_fig4b_mvo2_adp0.png) |
+| 1 | `t1_fig4b_mvo2_adp1.3` | Fig 4B (solid, triangles) | code 4/4, data 3/3 | 2 of 6 | PASS | ![](model/gates/plots/t1_fig4b_mvo2_adp1.3.png) |
+| 1 | `t1_fig4c_cytc_adp0` | Fig 4C (dashed, circles) | code 1/1, data 1/1 | 1 of 2 | PASS | ![](model/gates/plots/t1_fig4c_cytc_adp0.png) |
+| 1 | `t1_fig4c_cytc_adp1.3` | Fig 4C (solid, triangles) | code 1/1, data 1/1 | 1 of 2 | PASS | ![](model/gates/plots/t1_fig4c_cytc_adp1.3.png) |
+| 1 | `t1_fig4d_ph_adp0` | Fig 4D (dashed, circles) | code 1/1, data 1/1 | 1 of 2 | PASS | ![](model/gates/plots/t1_fig4d_ph_adp0.png) |
+| 1 | `t1_fig4d_ph_adp1.3` | Fig 4D (solid, triangles) | code n/a, data n/a | 1 of 1 | no testable points | ![](model/gates/plots/t1_fig4d_ph_adp1.3.png) |
+| 1 | `t1_fig5_dpsi_adp0` | Fig 5 (dashed, circles) | code 6/7, data 6/7 | 3 of 10 | **FAIL** | ![](model/gates/plots/t1_fig5_dpsi_adp0.png) |
+| 1 | `t1_fig5_dpsi_adp1.3` | Fig 5 (solid, triangles) | code 5/5, data 5/5 | 3 of 8 | PASS | ![](model/gates/plots/t1_fig5_dpsi_adp1.3.png) |
+| 2 | `tier2_cytc_reduced_rat_liver` | Fig 6 right; data Wilson et al. 1988 Figs 4B/5A (isolated rat liver) | 1/1 within ±0.025 | 0 | PASS | ![](model/gates/plots/tier2_cytc_reduced_rat_liver.png) |
+| 2 | `tier2_p50_mvo2_rat_heart` | Fig 6 left; data Gnaiger 2001 Fig 7A, Gnaiger & Kuznetsov 2002 Fig 2A (isolated rat heart) | 1/1 within ±0.07 | 0 | PASS | ![](model/gates/plots/tier2_p50_mvo2_rat_heart.png) |
 <!-- SCOREBOARD:END -->
 
 ## Prediction scoreboard
@@ -60,7 +60,7 @@ Regenerate with `uv run python scripts/scoreboard.py`; tests with `uv run pytest
 Model finding behind P3: C I and C IV have almost no flux control in this model (90% inhibition leaves ≥ 99% of state-3 flux). Details and hypotheses in `PREDICTIONS.md`.
 
 ## Reality check (ready for disease work?)
-Six reagent rows in state 3 (`validation/reality_check.py`, test `tests/test_reality_check.py`, results `predictions/reality_check.json`, regenerate with `uv run python scripts/reality_check.py`). Each of complex I, III, IV, ATP synthase and the ANT is cut to 5% and respiration must fall > 50%; proton leak x20 must raise it > 20%. A model is ready for disease work only at 6/6.
+Six reagent rows in state 3 (`model/gates/reality_check.py`, test `tests/test_reality_check.py`, results `predictions/reality_check.json`, regenerate with `uv run python scripts/reality_check.py`). Each of complex I, III, IV, ATP synthase and the ANT is cut to 5% and respiration must fall > 50%; proton leak x20 must raise it > 20%. A model is ready for disease work only at 6/6.
 
 | Model | Score | Complex I / III / IV / F1F0 / ANT inhibition for a 10% fall in state-3 respiration |
 |---|---|---|
@@ -71,7 +71,7 @@ Six reagent rows in state 3 (`validation/reality_check.py`, test `tests/test_rea
 Measured Complex IV thresholds in rat heart are 39-80% (see `PREDICTIONS.md` P3), so both models carry too much excess capacity there; other complexes have no retrievable measured value here. Conditions: O2 26 uM, pyruvate 5 mM + malate 2 mM for Wu, no parameter tuned.
 
 ## `mito solve <disease>` (disease-to-compound path, thin)
-`bin/mito solve complex_I_deficiency` (about 25 s). Engine (`engine/`, Wu 2007 patched by default, `--engine beard2005`) -> 1000 virtual patients and 1000 healthy (`population/`, `diseases/*.yaml`) -> search over `interventions/*.yaml` only, never the broken parameter (`solver/`) -> compounds from ChEMBL and DGIdb with evidence (`matcher/`, cached) -> one HTML report in `runs/` (`report/`). A fitted emulator (`engine/cache/`, rebuild with `uv run python -m engine.emulator wu2007`, held-out error 4-7% of the design SD, about 5-10% of the healthy spread) makes the search fast; the top profiles are re-checked on the real ODE model.
+`bin/mito solve complex_I_deficiency --research` (about 25 s; without `--research` it refuses any model whose reality gates are not all green). Engine (`model/engine/`, Wu 2007 patched by default, `--engine beard2005`) -> 1000 virtual patients and 1000 healthy (`population/`, `diseases/*.yaml`) -> search over `interventions/*.yaml` only, never the broken parameter (`solver/`) -> compounds from ChEMBL and DGIdb with evidence (`matcher/`, cached) -> one HTML report in `runs/` (`report/`). A fitted emulator (`model/engine/cache/`, rebuild with `uv run python -m model.engine.emulator wu2007`, held-out error 4-7% of the design SD, about 5-10% of the healthy spread) makes the search fast; the top profiles are re-checked on the real ODE model.
 
 Every output is stamped **UNCALIBRATED** until the engine scores 6/6 on the reality check. Result on the current model: 77.6% of Complex I deficiency patients already sit inside the healthy range (healthy: 97.6%), no combination reaches the 95% target, the best (0.2 mM succinate + 10% more PDH) gains 1 point. The succinate / Complex II bypass is found (positive control: weak pass), but the model has too much excess capacity for the disease to show. Healthy variation (CV 15%), disease severity and every intervention bound are assumptions, not measured values.
 
@@ -79,7 +79,7 @@ Every output is stamped **UNCALIBRATED** until the engine scores 6/6 on the real
 Plan and gates: `ROADMAP.md`. Phase 1 (disease catalog, `catalog/mito_disease_genes.csv`, rebuilt by `uv run python scripts/build_catalog.py`): of the 413 genes in the Schlieben & Prokisch 2020 lists, 107 (26%) map to a parameter the model already has, 17 (4%) need the Wu 2007 port, 250 (61%) need a new module, 39 (9%) are out of scope. Details and module ranking: `catalog/COVERAGE.md`.
 
 ## Honest caveats
-- **Tier 1 data is now digitized programmatically** (`tools/digitize.py`) from the native rasters of Beard's Figs 4-5, which replot Bose et al. 2003. Bose 2003 itself is paywalled and the original MATLAB is not public (details: `validation/data/README.md`). Every value carries a digitization error; tolerances come from it:
+- **Tier 1 data is now digitized programmatically** (`tools/digitize.py`) from the native rasters of Beard's Figs 4-5, which replot Bose et al. 2003. Bose 2003 itself is paywalled and the original MATLAB is not public (details: `model/gates/data/README.md`). Every value carries a digitization error; tolerances come from it:
   - *code-matches-paper*: |model - digitized paper curve| <= 3 sigma_curve.
   - *vs-data*: |model - data| <= |paper curve - data| + 3 sigma_data, i.e. the model must be at least as close to the data as the paper's own model, within digitization error.
   - Rules and tolerances were committed (`af34c56`) before the model was compared. No parameter was changed.

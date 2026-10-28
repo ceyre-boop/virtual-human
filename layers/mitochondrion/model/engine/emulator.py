@@ -1,7 +1,7 @@
 """Fast stand-in for an engine: a response surface fitted to real ODE solves (Sobol design, thin-plate RBF).
 
 A 1000-patient population times a combination search needs millions of evaluations; the ODE model does ~2/s. The
-emulator is built once per engine (`uv run python -m engine.emulator wu2007`), stored in engine/cache/, checked on held-out
+emulator is built once per engine (`uv run python -m model.engine.emulator wu2007`), stored in engine/cache/, checked on held-out
 ODE solves, and the pipeline re-verifies its final answers against the real model. Inputs are log multipliers
 (conditions are linear, in mM); the box below is the region it is valid in, and queries outside it are clipped and counted.
 """
@@ -91,7 +91,7 @@ class Emulator:
     def load(cls, engine: str) -> "Emulator":
         path = CACHE / f"{engine}_emulator.npz"
         if not path.exists():
-            raise FileNotFoundError(f"{path} missing: run `uv run python -m engine.emulator {engine}` (about a minute)")
+            raise FileNotFoundError(f"{path} missing: run `uv run python -m model.engine.emulator {engine}` (about a minute)")
         d = np.load(path, allow_pickle=False)
         names, spec, Z, Y = list(d["names"]), DESIGN[engine], d["Z"], d["Y"]
         mean, std = Y.mean(axis=0), Y.std(axis=0)

@@ -1,6 +1,6 @@
 """mito solve <disease>: disease -> virtual patients -> intervention search -> matched compounds -> HTML report.
 
-Everything is stamped UNCALIBRATED until the engine scores 6/6 on the reality check (validation/reality_check.py).
+Everything is stamped UNCALIBRATED until the engine scores 6/6 on the reality check (model/gates/reality_check.py).
 """
 from __future__ import annotations
 
@@ -17,12 +17,13 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
 
-import matcher  # noqa: E402
-import population as P  # noqa: E402
-import report  # noqa: E402
-import solver  # noqa: E402
-from engine import get_engine  # noqa: E402
-from engine.emulator import Emulator  # noqa: E402
+import model  # noqa: E402
+from experiments import matcher  # noqa: E402
+from experiments import population as P  # noqa: E402
+from experiments import report  # noqa: E402
+from experiments import solver  # noqa: E402
+from model.engine import get_engine  # noqa: E402
+from model.engine.emulator import Emulator  # noqa: E402
 
 N = 1000
 TOP_VERIFIED = 3
@@ -44,8 +45,13 @@ def calibration(engine: str) -> dict:
             "detail": "The model does not yet respond to complex I, III, IV and ATP synthase block the way real mitochondria do, so absolute numbers below describe the model, not patients.", "score": score}
 
 
-def cmd_solve(disease_name: str, engine: str, out: Path | None) -> int:
+def cmd_solve(disease_name: str, engine: str, out: Path | None, research: bool = False) -> int:
     t0 = time.time()
+    if not model.usable(engine) and not research:
+        g = model.gates(engine)
+        bad = ", ".join(r["target"] for r in g["rows"] if not r["agrees"]) if g else "no gate results"
+        print(f"REFUSED: {engine} is not usable (reality gates {g['score'] if g else '?'}/6; failing: {bad}).\nRe-run with --research to run it anyway; every output is then stamped UNCALIBRATED.")
+        return 2
     emu = Emulator.load(engine)
     disease = P.load_disease(disease_name)
     names = [n for n in P.ACTIVITIES if n in emu.names]
@@ -145,8 +151,24 @@ def main() -> int:
     s.add_argument("disease")
     s.add_argument("--engine", default="wu2007", choices=["wu2007", "beard2005"])
     s.add_argument("--out", type=Path)
+    s.add_argument("--research", action="store_true", help="run a model whose reality gates do not all pass (outputs stamped UNCALIBRATED)")
+    r = sub.add_parser("ready", help="check the six requirements for solving a disease")
+    r.add_argument("disease")
+    r.add_argument("--engine", default="wu2007")
+    v = sub.add_parser("verify", help="score a committed prediction against the locked held-out data")
+    v.add_argument("prediction", type=Path)
     a = ap.parse_args()
-    return cmd_solve(a.disease, a.engine, a.out)
+    if a.cmd == "ready":
+        import readiness
+        return readiness.main(a.disease, a.engine)
+    if a.cmd == "verify":
+        import verifier
+        res = verifier.score(a.prediction)
+        with open(ROOT / "verifier" / "scores.jsonl", "a") as f:
+            f.write(json.dumps(res) + "\n")
+        print(f"{res['verdict']}: {res['prediction']} ({res['observable']}). {res['reason']}")
+        return 0 if res["verdict"] == verifier.PASS else 1
+    return cmd_solve(a.disease, a.engine, a.out, a.research)
 
 
 if __name__ == "__main__":
