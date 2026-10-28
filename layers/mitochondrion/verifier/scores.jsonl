@@ -1,0 +1,1 @@
+{"prediction": "mito-solve-2026-10-28-untreated", "observable": "complex_I_deficiency.untreated_fraction_in_healthy_range", "engine": "wu2007", "predicted": 0.776, "prediction_commit": "ee207bf10e413cc6a01bccc4535505e8309b9aab", "committed_at": "2026-10-28T17:43:52-04:00", "verdict": "CANNOT_VERIFY", "reason": "no held-out data for this observable"}
