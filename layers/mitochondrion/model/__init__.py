@@ -13,19 +13,19 @@ ROOT = Path(__file__).resolve().parents[1]
 PART_TO_ROW = {"C1": "Complex I", "C3": "Complex III", "C4": "Complex IV", "F1": "ATP synthase", "ANT": "ADP/ATP carrier", "Hle": "Proton leak x20"}
 
 
-def gates(engine: str) -> dict | None:
+def gate_results(engine: str) -> dict | None:
     rc = json.loads((ROOT / "predictions" / "reality_check.json").read_text())
     return rc.get(engine)
 
 
 def usable(engine: str) -> bool:
-    g = gates(engine)
+    g = gate_results(engine)
     return bool(g) and g["score"] == len(g["rows"]) == 6
 
 
 def part_status(engine: str, part: str) -> tuple[bool, str]:
     """Is this model part validated? Returns (ok, reason)."""
-    g = gates(engine)
+    g = gate_results(engine)
     if not g:
         return False, f"{engine} has no recorded gate results"
     row = PART_TO_ROW.get(part)

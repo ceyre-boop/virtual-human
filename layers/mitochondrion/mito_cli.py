@@ -48,7 +48,7 @@ def calibration(engine: str) -> dict:
 def cmd_solve(disease_name: str, engine: str, out: Path | None, research: bool = False) -> int:
     t0 = time.time()
     if not model.usable(engine) and not research:
-        g = model.gates(engine)
+        g = model.gate_results(engine)
         bad = ", ".join(r["target"] for r in g["rows"] if not r["agrees"]) if g else "no gate results"
         print(f"REFUSED: {engine} is not usable (reality gates {g['score'] if g else '?'}/6; failing: {bad}).\nRe-run with --research to run it anyway; every output is then stamped UNCALIBRATED.")
         return 2

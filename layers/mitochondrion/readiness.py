@@ -31,7 +31,7 @@ def checks(disease_name: str, engine: str) -> list[tuple[str, str, str]]:
     parts = [c["parameter"] for c in d["changes"]] + sorted({m["name"] for iv in solver.load_interventions() for m in iv["moves"] if m["kind"] == "multiply"})
     res = {p: model.part_status(engine, p) for p in parts}
     bad = [f"{p}: {why}" for p, (ok, why) in res.items() if not ok]
-    g = model.gates(engine)
+    g = model.gate_results(engine)
     out.append(("2 validated model parts", MISSING if not res[d["changes"][0]["parameter"]][0] else (PARTIAL if bad else OK),
                 f"{engine} gates {g['score'] if g else '?'}/6, usable={model.usable(engine)}; " + ("; ".join(bad) if bad else "all parts validated")))
     # 3. measured data split in two: build set and locked set
