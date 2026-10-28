@@ -1,0 +1,100 @@
+{
+  "beard2005": {
+    "name": "Beard 2005",
+    "score": 2,
+    "rows": [
+      {
+        "target": "Complex I",
+        "reagent": "rotenone",
+        "change_pct": -3.9,
+        "agrees": false
+      },
+      {
+        "target": "Complex III",
+        "reagent": "antimycin A",
+        "change_pct": -13.1,
+        "agrees": false
+      },
+      {
+        "target": "Complex IV",
+        "reagent": "cyanide",
+        "change_pct": -5.4,
+        "agrees": false
+      },
+      {
+        "target": "ATP synthase",
+        "reagent": "oligomycin",
+        "change_pct": -0.2,
+        "agrees": false
+      },
+      {
+        "target": "ADP/ATP carrier",
+        "reagent": "carboxyatractyloside",
+        "change_pct": -84.1,
+        "agrees": true
+      },
+      {
+        "target": "Proton leak x20",
+        "reagent": "FCCP",
+        "change_pct": 76.7,
+        "agrees": true
+      }
+    ],
+    "excess_capacity_t10_inhibition_pct": {
+      "C1": 99.2,
+      "C3": 92.2,
+      "C4": 97.0,
+      "F1": "never",
+      "ANT": 11.5
+    }
+  },
+  "wu2007": {
+    "name": "Wu 2007 (ANT patched)",
+    "score": 3,
+    "rows": [
+      {
+        "target": "Complex I",
+        "reagent": "rotenone",
+        "change_pct": -22.9,
+        "agrees": false
+      },
+      {
+        "target": "Complex III",
+        "reagent": "antimycin A",
+        "change_pct": -63.7,
+        "agrees": true
+      },
+      {
+        "target": "Complex IV",
+        "reagent": "cyanide",
+        "change_pct": -32.8,
+        "agrees": false
+      },
+      {
+        "target": "ATP synthase",
+        "reagent": "oligomycin",
+        "change_pct": -0.0,
+        "agrees": false
+      },
+      {
+        "target": "ADP/ATP carrier",
+        "reagent": "carboxyatractyloside",
+        "change_pct": -59.9,
+        "agrees": true
+      },
+      {
+        "target": "Proton leak x20",
+        "reagent": "FCCP",
+        "change_pct": 456.9,
+        "agrees": true
+      }
+    ],
+    "excess_capacity_t10_inhibition_pct": {
+      "C1": 85.5,
+      "C3": 45.6,
+      "C4": 69.7,
+      "F1": "never",
+      "ANT": 22.6
+    }
+  }
+}

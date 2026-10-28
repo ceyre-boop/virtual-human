@@ -59,6 +59,17 @@ Regenerate with `uv run python scripts/scoreboard.py`; tests with `uv run pytest
 
 Model finding behind P3: C I and C IV have almost no flux control in this model (90% inhibition leaves ≥ 99% of state-3 flux). Details and hypotheses in `PREDICTIONS.md`.
 
+## Reality check (ready for disease work?)
+Six reagent rows in state 3 (`validation/reality_check.py`, test `tests/test_reality_check.py`, results `predictions/reality_check.json`, regenerate with `uv run python scripts/reality_check.py`). Each of complex I, III, IV, ATP synthase and the ANT is cut to 5% and respiration must fall > 50%; proton leak x20 must raise it > 20%. A model is ready for disease work only at 6/6.
+
+| Model | Score | Complex I / III / IV / F1F0 / ANT inhibition for a 10% fall in state-3 respiration |
+|---|---|---|
+| Beard 2005 | **2/6** | 99.2 / 92.2 / 97.0 / never / 11.5 % |
+| Wu 2007 (ANT patched) | **3/6** | 85.5 / 45.6 / 69.7 / never / 22.6 % |
+| Collins/Bazil 2016 (Beard lab, MATLAB) | not scored | code downloaded and instrumented, run blocked by the sandbox |
+
+Real mitochondria lose 10% of respiration at roughly 40-80% inhibition of the chain complexes, so both models carry far too much excess capacity. Conditions: O2 26 uM, pyruvate 5 mM + malate 2 mM for Wu, no parameter tuned.
+
 ## Disease pipeline
 Plan and gates: `ROADMAP.md`. Phase 1 (disease catalog, `catalog/mito_disease_genes.csv`, rebuilt by `uv run python scripts/build_catalog.py`): of the 413 genes in the Schlieben & Prokisch 2020 lists, 107 (26%) map to a parameter the model already has, 17 (4%) need the Wu 2007 port, 250 (61%) need a new module, 39 (9%) are out of scope. Details and module ranking: `catalog/COVERAGE.md`.
 
