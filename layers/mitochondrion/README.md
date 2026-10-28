@@ -70,6 +70,11 @@ Six reagent rows in state 3 (`validation/reality_check.py`, test `tests/test_rea
 
 Measured Complex IV thresholds in rat heart are 39-80% (see `PREDICTIONS.md` P3), so both models carry too much excess capacity there; other complexes have no retrievable measured value here. Conditions: O2 26 uM, pyruvate 5 mM + malate 2 mM for Wu, no parameter tuned.
 
+## `mito solve <disease>` (disease-to-compound path, thin)
+`bin/mito solve complex_I_deficiency` (about 25 s). Engine (`engine/`, Wu 2007 patched by default, `--engine beard2005`) -> 1000 virtual patients and 1000 healthy (`population/`, `diseases/*.yaml`) -> search over `interventions/*.yaml` only, never the broken parameter (`solver/`) -> compounds from ChEMBL and DGIdb with evidence (`matcher/`, cached) -> one HTML report in `runs/` (`report/`). A fitted emulator (`engine/cache/`, rebuild with `uv run python -m engine.emulator wu2007`, held-out error 4-7% of the design SD, about 5-10% of the healthy spread) makes the search fast; the top profiles are re-checked on the real ODE model.
+
+Every output is stamped **UNCALIBRATED** until the engine scores 6/6 on the reality check. Result on the current model: 77.6% of Complex I deficiency patients already sit inside the healthy range (healthy: 97.6%), no combination reaches the 95% target, the best (0.2 mM succinate + 10% more PDH) gains 1 point. The succinate / Complex II bypass is found (positive control: weak pass), but the model has too much excess capacity for the disease to show. Healthy variation (CV 15%), disease severity and every intervention bound are assumptions, not measured values.
+
 ## Disease pipeline
 Plan and gates: `ROADMAP.md`. Phase 1 (disease catalog, `catalog/mito_disease_genes.csv`, rebuilt by `uv run python scripts/build_catalog.py`): of the 413 genes in the Schlieben & Prokisch 2020 lists, 107 (26%) map to a parameter the model already has, 17 (4%) need the Wu 2007 port, 250 (61%) need a new module, 39 (9%) are out of scope. Details and module ranking: `catalog/COVERAGE.md`.
 

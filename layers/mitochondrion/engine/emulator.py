@@ -58,7 +58,7 @@ class Emulator:
     engine: str
     names: list
     spec: dict
-    models: dict  # phenotype key -> (RBFInterpolator, mean, std)
+    models: tuple  # (RBFInterpolator over all outputs, mean, std)
     check: dict   # held-out error per output
 
     @classmethod
@@ -77,13 +77,10 @@ class Emulator:
         tr = ok.copy(); tr[n_train:] = False
         te = ok.copy(); te[:n_train] = False
         Z = _encode(X, names, spec)
-        models, check = {}, {}
-        for i, k in enumerate(PHENOTYPE):
-            mean, std = Y[tr, i].mean(), Y[tr, i].std()
-            m = RBFInterpolator(Z[tr], (Y[tr, i] - mean) / std, kernel="thin_plate_spline", smoothing=1e-6)
-            models[k] = (m, mean, std)
-            pred = m(Z[te]) * std + mean
-            check[k] = {"rmse_over_sd": float(np.sqrt(np.mean((pred - Y[te, i]) ** 2)) / Y[te, i].std()), "n_test": int(te.sum())}
+        mean, std = Y[tr].mean(axis=0), Y[tr].std(axis=0)
+        models = RBFInterpolator(Z[tr], (Y[tr] - mean) / std, kernel="thin_plate_spline", smoothing=1e-6), mean, std
+        pred = models[0](Z[te]) * std + mean
+        check = {k: {"rmse_over_sd": float(np.sqrt(np.mean((pred[:, i] - Y[te, i]) ** 2)) / Y[te, i].std()), "n_test": int(te.sum())} for i, k in enumerate(PHENOTYPE)}
         check["dropped_points"] = int((~ok).sum())
         emu = cls(engine, names, spec, models, check)
         CACHE.mkdir(exist_ok=True)
@@ -97,10 +94,8 @@ class Emulator:
             raise FileNotFoundError(f"{path} missing: run `uv run python -m engine.emulator {engine}` (about a minute)")
         d = np.load(path, allow_pickle=False)
         names, spec, Z, Y = list(d["names"]), DESIGN[engine], d["Z"], d["Y"]
-        models = {}
-        for i, k in enumerate(PHENOTYPE):
-            mean, std = Y[:, i].mean(), Y[:, i].std()
-            models[k] = (RBFInterpolator(Z, (Y[:, i] - mean) / std, kernel="thin_plate_spline", smoothing=1e-6), mean, std)
+        mean, std = Y.mean(axis=0), Y.std(axis=0)
+        models = RBFInterpolator(Z, (Y - mean) / std, kernel="thin_plate_spline", smoothing=1e-6), mean, std
         return cls(engine, names, spec, models, eval(str(d["check"])))
 
     def predict(self, X: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
@@ -113,7 +108,9 @@ class Emulator:
             cols.append(np.clip(v, lo, hi))
             self.clipped = getattr(self, "clipped", 0) + int(((v < lo) | (v > hi)).sum())
         Z = _encode(np.column_stack(cols), self.names, self.spec)
-        return {k: (m(Z) * std + mean) for k, (m, mean, std) in self.models.items()}
+        m, mean, std = self.models
+        out = m(Z) * std + mean
+        return {k: out[:, i] for i, k in enumerate(PHENOTYPE)}
 
 
 if __name__ == "__main__":

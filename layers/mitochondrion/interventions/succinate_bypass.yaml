@@ -1,0 +1,9 @@
+id: succinate_bypass
+name: Cell-permeable succinate (Complex II bypass)
+mechanism: Delivers succinate to Complex II so electrons enter the chain below Complex I. Substrate supply, not a protein target.
+moves:
+  - {kind: condition, name: SUC, bounds: [0.0, 10.0], unit: mM}   # cytosolic succinate
+bounds_source: Design bound. 10 mM is the usual succinate concentration in isolated-mitochondria assays. Not taken from the paper.
+bounds_verified: false
+source: Ehinger JK et al. 2016, Nat Commun 7:12317 (succinate prodrugs restore respiration in Complex I-impaired cells)
+targets: []   # no protein inhibited or activated; the matcher records that

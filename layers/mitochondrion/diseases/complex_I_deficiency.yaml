@@ -1,0 +1,11 @@
+id: complex_I_deficiency
+name: Complex I deficiency
+changes:
+  # The broken part. Interventions may never move this parameter (the solver refuses).
+  - parameter: C1
+    residual_activity: {distribution: beta, a: 2, b: 2, low: 0.10, high: 0.50}  # fraction of normal Complex I activity
+source: ROADMAP.md design range, residual activity 10-50% of control
+verified: false   # ASSUMPTION: patient residual-activity ranges are not yet taken from papers
+positive_control:
+  intervention: succinate_bypass   # must appear among the top-ranked profiles, or the run reports a failure
+  source: Ehinger JK et al. 2016, Nat Commun 7:12317

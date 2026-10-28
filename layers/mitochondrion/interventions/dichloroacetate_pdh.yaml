@@ -1,0 +1,13 @@
+id: dichloroacetate_pdh
+name: PDH activation (pyruvate dehydrogenase kinase inhibition)
+mechanism: Inhibiting PDK keeps pyruvate dehydrogenase active, raising pyruvate flux into the TCA cycle.
+moves:
+  - {kind: multiply, name: pdh, bounds: [1.0, 2.0], unit: x normal activity}
+bounds_source: Design bound (up to 2x). The achievable PDH activation in patients is not taken from a source.
+bounds_verified: false
+source: Mechanism of PDK inhibitors (dichloroacetate); no effect size sourced
+targets:
+  - {gene: PDK1, uniprot: Q15118, action: inhibitor}
+  - {gene: PDK2, uniprot: Q15119, action: inhibitor}
+  - {gene: PDK3, uniprot: Q15120, action: inhibitor}
+  - {gene: PDK4, uniprot: Q16654, action: inhibitor}

@@ -1,0 +1,9 @@
+id: mild_uncoupler
+name: Mild uncoupling (more proton leak)
+mechanism: A protonophore lets protons bypass ATP synthase, which unloads the membrane potential and raises respiration.
+moves:
+  - {kind: multiply, name: Hle, bounds: [1.0, 3.0], unit: x normal leak}
+bounds_source: Design bound (up to 3x). Not taken from a source.
+bounds_verified: false
+source: Mechanism of protonophore uncouplers; no effect size sourced
+targets: []   # protonophores act on the membrane, not on a protein target
