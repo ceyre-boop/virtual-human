@@ -40,3 +40,10 @@ Neither candidate is acceptable on its own. Beard 2005 passes every Tier 1 / Tie
 - `scripts/wu_heldout.py` crashed once after computing (numpy bool not JSON-serialisable), before saving or printing anything. The serialisation was fixed and the scorer rerun with no other change; the numbers above come from that rerun.
 - Candidate C (Collins, Beard-lab MATLAB) still unscored: the sandbox blocked executing third-party code.
 - The P0 thresholds were already used for model selection, so H1 is contaminated; H2 is the clean test and it fails.
+
+## Gate 1 re-score (2026-10-29)
+- The refit and the held-out scoring above were run once, per `FIT_PLAN.md`, in the earlier session. They were not repeated; held-out data stay scored once.
+- No Rossignol re-score exists: the Rossignol 1999/2000 tables have not been supplied, so Complex I stays unscored.
+- Six-row reality check on the fitted parameter set (`predictions/model_selection/wu2007_fitted_reality_check.json`): **2/6** (published, patched: 3/6). Complex I -35.0, Complex III -48.6, Complex IV -44.4, ATP synthase -0.1 all fail; ANT -72.1 and leak +190.5 agree.
+- **Gate 1: FAIL.** No model is at 6/6 (Beard 2/6, Wu 3/6 published, Wu 2/6 fitted, Collins 3/6).
+- `FIT_PLAN.md` was not edited in substance. A bulk path rename in `ee207bf` changed `validation/` to `model/gates/` in it; the plan's text is otherwise as committed at `fec24dd`.

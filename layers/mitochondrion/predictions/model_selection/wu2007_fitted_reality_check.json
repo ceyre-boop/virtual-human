@@ -1,0 +1,41 @@
+{
+ "fit": {
+  "X_Hle": 0.828173050928231,
+  "X_C4": 1.2246350188985988,
+  "X_ANT": 4.999996458303703,
+  "X_mdh": 0.20000002003549092,
+  "X_C3": 4.999997111134883
+ },
+ "rows": [
+  {
+   "row": "Complex I",
+   "change_pct": -34.99292791429729,
+   "agrees": false
+  },
+  {
+   "row": "Complex III",
+   "change_pct": -48.559801851635086,
+   "agrees": false
+  },
+  {
+   "row": "Complex IV",
+   "change_pct": -44.3777922964357,
+   "agrees": false
+  },
+  {
+   "row": "ATP synthase",
+   "change_pct": -0.06040362017036838,
+   "agrees": false
+  },
+  {
+   "row": "ADP/ATP carrier",
+   "change_pct": -72.05966172162996,
+   "agrees": true
+  },
+  {
+   "row": "Proton leak x20",
+   "change_pct": 190.50909953674434,
+   "agrees": true
+  }
+ ]
+}
