@@ -20,3 +20,16 @@ observables:
     status: contaminated
     source: Spagnolo et al. 2023 (DGK abstract); Rossignol 1999 (unverified)
     note: already used to choose between Beard 2005 and Wu 2007, so it is no longer held-out (MODEL_SELECTION.md)
+  # --- Rossignol round (split committed in ROSSIGNOL_SPLIT.md, ad0686c, before extraction). Rat HEART, mean +/- SEM, read from published tables (no digitizing). ---
+  # Thresholds: Rossignol et al. 1999 J Biol Chem 274:33426 Table II (abscissa of intersection of two regression lines on the titration curve, % inhibition; n=5).
+  # Control coefficients: Rossignol et al. 2000 Biochem J 347:45 Table 1 (flux control on state-3 O2 consumption, 10 mM pyruvate + 10 mM malate, 2 mM ADP, 30 C).
+  rossignol_heart_threshold_complexI_pct:   {value: 63.7, tolerance: 10, sem: 7.7, status: clean, already_scored_for: []}
+  rossignol_heart_threshold_complexIII_pct: {value: 77.8, tolerance: 10, sem: 4.3, status: clean, already_scored_for: []}
+  rossignol_heart_threshold_complexIV_pct:  {value: 67.0, tolerance: 10, sem: 4.0, status: contaminated, note: "the 1999 value was used in model selection; reported, not counted"}
+  rossignol_heart_threshold_atpsynthase_pct: {value: 79.6, tolerance: 10, sem: 6.1, status: clean, already_scored_for: []}
+  rossignol_heart_threshold_ant_pct:        {value: 86.4, tolerance: 10, sem: 2.7, status: clean, already_scored_for: []}
+  rossignol_heart_control_complexI:   {value: 0.26, tolerance: 0.10, sem: 0.04, status: clean, already_scored_for: []}
+  rossignol_heart_control_complexIII: {value: 0.19, tolerance: 0.10, sem: 0.01, status: clean, already_scored_for: []}
+  rossignol_heart_control_complexIV:  {value: 0.13, tolerance: 0.10, sem: 0.01, status: clean, already_scored_for: []}
+  rossignol_heart_control_atpsynthase: {value: 0.12, tolerance: 0.10, sem: 0.02, status: clean, already_scored_for: []}
+  rossignol_heart_control_ant:        {value: 0.04, tolerance: 0.10, sem: 0.02, status: clean, already_scored_for: []}
