@@ -47,3 +47,19 @@ Neither candidate is acceptable on its own. Beard 2005 passes every Tier 1 / Tie
 - Six-row reality check on the fitted parameter set (`predictions/model_selection/wu2007_fitted_reality_check.json`): **2/6** (published, patched: 3/6). Complex I -35.0, Complex III -48.6, Complex IV -44.4, ATP synthase -0.1 all fail; ANT -72.1 and leak +190.5 agree.
 - **Gate 1: FAIL.** No model is at 6/6 (Beard 2/6, Wu 3/6 published, Wu 2/6 fitted, Collins 3/6).
 - `FIT_PLAN.md` was not edited in substance. A bulk path rename in `ee207bf` changed `validation/` to `model/gates/` in it; the plan's text is otherwise as committed at `fec24dd`.
+
+## Rossignol round (2026-10-30): rat-heart thresholds and control coefficients
+Split and pass rule committed first (`ad0686c`, `e98fec9`). Values read from published tables, not digitized. Scorer: `scripts/rossignol_score.py`, output `predictions/model_selection/rossignol_heart_scores.json`, run once, no tuning. The refit was not repeated (`FIT_PLAN.md` unchanged).
+
+Clean items counted: 9 (thresholds Complex I, III, ATP synthase, ANT; control coefficients Complex I, III, IV, ATP synthase, ANT). Complex IV threshold stays contaminated, reported only.
+
+| Model (O2 26 uM) | Items passed | Held-out |
+|---|---|---|
+| Beard 2005 | 0 / 9 | FAIL |
+| Wu 2007 patched, published | 3 / 9 (C3 threshold, C3 and C4 control) | FAIL |
+| Wu 2007 patched, fitted | 1 / 9 (C4 control) | FAIL |
+At 200 uM O2 both Wu sets pass 2 / 9. Collins 2016 not re-run (Octave; already 3/6 on the reality check).
+
+Every model has thresholds of 90-99% where the measured heart values are 64-86%, and puts almost no control on Complex I (0.006-0.04 vs 0.26 measured) and ATP synthase (0 vs 0.12). Beard puts 0.86 on the ANT, Wu 0.37-0.43, measured 0.04.
+
+**Gate 1: FAIL.** Reality check best 3/6; held-out best 3/9. Rows still failing on the reality check: Complex I, III, IV and ATP synthase.

@@ -32,6 +32,13 @@ def _hist(series: dict[str, np.ndarray], lo: float, hi: float, unit: str) -> str
     return "".join(out) + f"<small>{legend}</small>"
 
 
+_LINK_HEAD = "<tr><th>Compound</th><th>Status</th><th>Evidence tier</th><th>Genes</th><th>Evidence</th></tr>"
+
+
+def _link_rows(links: list[dict]) -> str:
+    return "".join(f"<tr><td>{_e(l['compound'])}</td><td>{'approved' if l['approved'] else 'not approved'}</td><td>{_e(l['tier'])}</td><td>{_e(', '.join(sorted(set(l['genes']))))}</td><td><small>{_e(l['evidence'][0])}</small></td></tr>" for l in links)
+
+
 def render(run: dict) -> str:
     cal, d, r = run["calibration"], run["disease"], run["result"]
     top = r["ranked"]
@@ -39,11 +46,17 @@ def render(run: dict) -> str:
         f"<tr><td>{i + 1}</td><td>{'<br>'.join(_e(x) for x in t['labels'])}</td><td class='n'>{100 * t['fraction']:.1f}% ({100 * (t['fraction'] - run['baseline']):+.1f})</td><td class='n'>{100 * t['lower95']:.1f}%</td>"
         f"<td class='{'ok' if t['meets_target'] else 'bad'}'>{'meets' if t['meets_target'] else 'below target'}</td><td>{_e(run['verify'][i]) if i < len(run['verify']) else ''}</td></tr>"
         for i, t in enumerate(top))
-    comp = ""
+    comp, appendix = "", ""
     for m in run["matches"]:
-        links = "".join(f"<tr><td>{_e(l['compound'])}</td><td>{'approved' if l['approved'] else 'not approved'}</td><td>{_e(l['tier'])}</td><td>{_e(', '.join(sorted(set(l['genes']))))}</td><td><small>{_e(l['evidence'][0])}</small></td></tr>" for l in m["links"][:8])
+        supported = [l for l in m["links"] if l["tier"] == "supported"]
+        links = _link_rows(supported[:8])
         checked = "".join(f"<li><small>{_e(c['gene'])} ({_e(c['uniprot'])}): ChEMBL {_e(','.join(c['chembl_targets']))}, {c['chembl_curated_mechanisms']} curated mechanisms; DGIdb {_e(c.get('dgidb', ''))}</small></li>" for c in m["checked"])
-        comp += f"<h3>{_e(m['name'])}</h3><p class='muted'>{_e(m['note'])}</p>" + (f"<table><tr><th>Compound</th><th>Status</th><th>Evidence tier</th><th>Genes</th><th>Evidence</th></tr>{links}</table><ul>{checked}</ul>" if m["links"] or m["checked"] else "")
+        comp += f"<h3>{_e(m['name'])}</h3><p class='muted'>{_e(m['note'])}</p>" + (f"<table>{_LINK_HEAD}{links}</table><ul>{checked}</ul>" if supported or m["checked"] else "")
+        unconfirmed = [l for l in m["links"] if l["tier"] != "supported"]
+        if unconfirmed:
+            appendix += f"<h3>{_e(m['name'])}</h3><table>{_LINK_HEAD}{_link_rows(unconfirmed)}</table>"
+    if appendix:
+        appendix = f"<h2>Unconfirmed database links (not candidates)</h2><p class='muted'>Single untyped database hits, often name collisions. Listed so they can be checked, not as compounds to consider.</p>{appendix}"
     pc = run["positive_control"]
     pc_html = f"<p class='{'ok' if pc['passed'] and 'WEAK' not in pc['text'] else 'bad'}'>{'PASS' if pc['passed'] and 'WEAK' not in pc['text'] else ('WEAK PASS' if pc['passed'] else 'FAIL')}: {_e(pc['text'])}</p>"
     cant = "".join(f"<li>{_e(x)}</li>" for x in run["cannot_claim"])
@@ -67,4 +80,5 @@ Healthy variation is lognormal with CV {run['healthy_cv']:.0%} on every activity
 <h2>Matched compounds</h2>{comp}
 <h2>What this run cannot claim</h2><ul>{cant}</ul>
 <p class="muted">Emulator held-out error (RMSE as a fraction of the output's SD over the design): {_e(run['emulator_check'])}.</p>
+{appendix}
 </body></html>"""

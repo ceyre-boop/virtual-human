@@ -1,0 +1,437 @@
+{
+ "beard2005_O2_26": {
+  "items": {
+   "threshold_complexI": {
+    "model": 99.106,
+    "measured": 63.7,
+    "gap": 35.406,
+    "tol": 10,
+    "pass": false,
+    "counted": true
+   },
+   "threshold_complexIII": {
+    "model": 98.847,
+    "measured": 77.8,
+    "gap": 21.047,
+    "tol": 10,
+    "pass": false,
+    "counted": true
+   },
+   "threshold_complexIV": {
+    "model": 97.963,
+    "measured": 67.0,
+    "gap": 30.963,
+    "tol": 10,
+    "pass": false,
+    "counted": false
+   },
+   "threshold_atpsynthase": {
+    "model": 99.155,
+    "measured": 79.6,
+    "gap": 19.555,
+    "tol": 10,
+    "pass": false,
+    "counted": true
+   },
+   "threshold_ant": {
+    "model": 99.167,
+    "measured": 86.4,
+    "gap": 12.767,
+    "tol": 10,
+    "pass": false,
+    "counted": true
+   },
+   "control_complexI": {
+    "model": 0.006,
+    "measured": 0.26,
+    "gap": 0.254,
+    "tol": 0.1,
+    "pass": false,
+    "counted": true
+   },
+   "control_complexIII": {
+    "model": 0.011,
+    "measured": 0.19,
+    "gap": 0.179,
+    "tol": 0.1,
+    "pass": false,
+    "counted": true
+   },
+   "control_complexIV": {
+    "model": 0.004,
+    "measured": 0.13,
+    "gap": 0.126,
+    "tol": 0.1,
+    "pass": false,
+    "counted": true
+   },
+   "control_atpsynthase": {
+    "model": 0.0,
+    "measured": 0.12,
+    "gap": 0.12,
+    "tol": 0.1,
+    "pass": false,
+    "counted": true
+   },
+   "control_ant": {
+    "model": 0.859,
+    "measured": 0.04,
+    "gap": 0.819,
+    "tol": 0.1,
+    "pass": false,
+    "counted": true
+   }
+  },
+  "n_counted": 9,
+  "n_pass": 0,
+  "heldout_pass": false
+ },
+ "wu2007_published_O2_26": {
+  "items": {
+   "threshold_complexI": {
+    "model": 98.752,
+    "measured": 63.7,
+    "gap": 35.052,
+    "tol": 10,
+    "pass": false,
+    "counted": true
+   },
+   "threshold_complexIII": {
+    "model": 80.07,
+    "measured": 77.8,
+    "gap": 2.27,
+    "tol": 10,
+    "pass": true,
+    "counted": true
+   },
+   "threshold_complexIV": {
+    "model": 94.688,
+    "measured": 67.0,
+    "gap": 27.688,
+    "tol": 10,
+    "pass": false,
+    "counted": false
+   },
+   "threshold_atpsynthase": {
+    "model": 99.166,
+    "measured": 79.6,
+    "gap": 19.566,
+    "tol": 10,
+    "pass": false,
+    "counted": true
+   },
+   "threshold_ant": {
+    "model": 99.019,
+    "measured": 86.4,
+    "gap": 12.619,
+    "tol": 10,
+    "pass": false,
+    "counted": true
+   },
+   "control_complexI": {
+    "model": 0.018,
+    "measured": 0.26,
+    "gap": 0.242,
+    "tol": 0.1,
+    "pass": false,
+    "counted": true
+   },
+   "control_complexIII": {
+    "model": 0.141,
+    "measured": 0.19,
+    "gap": 0.049,
+    "tol": 0.1,
+    "pass": true,
+    "counted": true
+   },
+   "control_complexIV": {
+    "model": 0.065,
+    "measured": 0.13,
+    "gap": 0.065,
+    "tol": 0.1,
+    "pass": true,
+    "counted": true
+   },
+   "control_atpsynthase": {
+    "model": 0.0,
+    "measured": 0.12,
+    "gap": 0.12,
+    "tol": 0.1,
+    "pass": false,
+    "counted": true
+   },
+   "control_ant": {
+    "model": 0.43,
+    "measured": 0.04,
+    "gap": 0.39,
+    "tol": 0.1,
+    "pass": false,
+    "counted": true
+   }
+  },
+  "n_counted": 9,
+  "n_pass": 3,
+  "heldout_pass": false
+ },
+ "wu2007_fitted_O2_26": {
+  "items": {
+   "threshold_complexI": {
+    "model": 94.499,
+    "measured": 63.7,
+    "gap": 30.799,
+    "tol": 10,
+    "pass": false,
+    "counted": true
+   },
+   "threshold_complexIII": {
+    "model": 89.937,
+    "measured": 77.8,
+    "gap": 12.137,
+    "tol": 10,
+    "pass": false,
+    "counted": true
+   },
+   "threshold_complexIV": {
+    "model": 94.302,
+    "measured": 67.0,
+    "gap": 27.302,
+    "tol": 10,
+    "pass": false,
+    "counted": false
+   },
+   "threshold_atpsynthase": {
+    "model": 99.163,
+    "measured": 79.6,
+    "gap": 19.563,
+    "tol": 10,
+    "pass": false,
+    "counted": true
+   },
+   "threshold_ant": {
+    "model": 74.958,
+    "measured": 86.4,
+    "gap": 11.442,
+    "tol": 10,
+    "pass": false,
+    "counted": true
+   },
+   "control_complexI": {
+    "model": 0.039,
+    "measured": 0.26,
+    "gap": 0.221,
+    "tol": 0.1,
+    "pass": false,
+    "counted": true
+   },
+   "control_complexIII": {
+    "model": 0.078,
+    "measured": 0.19,
+    "gap": 0.112,
+    "tol": 0.1,
+    "pass": false,
+    "counted": true
+   },
+   "control_complexIV": {
+    "model": 0.101,
+    "measured": 0.13,
+    "gap": 0.029,
+    "tol": 0.1,
+    "pass": true,
+    "counted": true
+   },
+   "control_atpsynthase": {
+    "model": 0.0,
+    "measured": 0.12,
+    "gap": 0.12,
+    "tol": 0.1,
+    "pass": false,
+    "counted": true
+   },
+   "control_ant": {
+    "model": 0.373,
+    "measured": 0.04,
+    "gap": 0.333,
+    "tol": 0.1,
+    "pass": false,
+    "counted": true
+   }
+  },
+  "n_counted": 9,
+  "n_pass": 1,
+  "heldout_pass": false
+ },
+ "wu2007_published_O2_200": {
+  "items": {
+   "threshold_complexI": {
+    "model": 95.762,
+    "measured": 63.7,
+    "gap": 32.062,
+    "tol": 10,
+    "pass": false,
+    "counted": true
+   },
+   "threshold_complexIII": {
+    "model": 79.912,
+    "measured": 77.8,
+    "gap": 2.112,
+    "tol": 10,
+    "pass": true,
+    "counted": true
+   },
+   "threshold_complexIV": {
+    "model": 98.85,
+    "measured": 67.0,
+    "gap": 31.85,
+    "tol": 10,
+    "pass": false,
+    "counted": false
+   },
+   "threshold_atpsynthase": {
+    "model": 99.166,
+    "measured": 79.6,
+    "gap": 19.566,
+    "tol": 10,
+    "pass": false,
+    "counted": true
+   },
+   "threshold_ant": {
+    "model": 99.009,
+    "measured": 86.4,
+    "gap": 12.609,
+    "tol": 10,
+    "pass": false,
+    "counted": true
+   },
+   "control_complexI": {
+    "model": 0.025,
+    "measured": 0.26,
+    "gap": 0.235,
+    "tol": 0.1,
+    "pass": false,
+    "counted": true
+   },
+   "control_complexIII": {
+    "model": 0.164,
+    "measured": 0.19,
+    "gap": 0.026,
+    "tol": 0.1,
+    "pass": true,
+    "counted": true
+   },
+   "control_complexIV": {
+    "model": 0.03,
+    "measured": 0.13,
+    "gap": 0.1,
+    "tol": 0.1,
+    "pass": false,
+    "counted": true
+   },
+   "control_atpsynthase": {
+    "model": 0.0,
+    "measured": 0.12,
+    "gap": 0.12,
+    "tol": 0.1,
+    "pass": false,
+    "counted": true
+   },
+   "control_ant": {
+    "model": 0.444,
+    "measured": 0.04,
+    "gap": 0.404,
+    "tol": 0.1,
+    "pass": false,
+    "counted": true
+   }
+  },
+  "n_counted": 9,
+  "n_pass": 2,
+  "heldout_pass": false
+ },
+ "wu2007_fitted_O2_200": {
+  "items": {
+   "threshold_complexI": {
+    "model": 94.275,
+    "measured": 63.7,
+    "gap": 30.575,
+    "tol": 10,
+    "pass": false,
+    "counted": true
+   },
+   "threshold_complexIII": {
+    "model": 89.684,
+    "measured": 77.8,
+    "gap": 11.884,
+    "tol": 10,
+    "pass": false,
+    "counted": true
+   },
+   "threshold_complexIV": {
+    "model": 97.794,
+    "measured": 67.0,
+    "gap": 30.794,
+    "tol": 10,
+    "pass": false,
+    "counted": false
+   },
+   "threshold_atpsynthase": {
+    "model": 99.163,
+    "measured": 79.6,
+    "gap": 19.563,
+    "tol": 10,
+    "pass": false,
+    "counted": true
+   },
+   "threshold_ant": {
+    "model": 74.807,
+    "measured": 86.4,
+    "gap": 11.593,
+    "tol": 10,
+    "pass": false,
+    "counted": true
+   },
+   "control_complexI": {
+    "model": 0.072,
+    "measured": 0.26,
+    "gap": 0.188,
+    "tol": 0.1,
+    "pass": false,
+    "counted": true
+   },
+   "control_complexIII": {
+    "model": 0.099,
+    "measured": 0.19,
+    "gap": 0.091,
+    "tol": 0.1,
+    "pass": true,
+    "counted": true
+   },
+   "control_complexIV": {
+    "model": 0.047,
+    "measured": 0.13,
+    "gap": 0.083,
+    "tol": 0.1,
+    "pass": true,
+    "counted": true
+   },
+   "control_atpsynthase": {
+    "model": 0.0,
+    "measured": 0.12,
+    "gap": 0.12,
+    "tol": 0.1,
+    "pass": false,
+    "counted": true
+   },
+   "control_ant": {
+    "model": 0.372,
+    "measured": 0.04,
+    "gap": 0.332,
+    "tol": 0.1,
+    "pass": false,
+    "counted": true
+   }
+  },
+  "n_counted": 9,
+  "n_pass": 2,
+  "heldout_pass": false
+ }
+}
