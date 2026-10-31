@@ -63,3 +63,10 @@ At 200 uM O2 both Wu sets pass 2 / 9. Collins 2016 not re-run (Octave; already 3
 Every model has thresholds of 90-99% where the measured heart values are 64-86%, and puts almost no control on Complex I (0.006-0.04 vs 0.26 measured) and ATP synthase (0 vs 0.12). Beard puts 0.86 on the ANT, Wu 0.37-0.43, measured 0.04.
 
 **Gate 1: FAIL.** Reality check best 3/6; held-out best 3/9. Rows still failing on the reality check: Complex I, III, IV and ATP synthase.
+
+## Manual loop, round 2 (2026-10-31)
+- **Refit reproduced:** `scripts/wu_fit.py` re-run exactly per `FIT_PLAN.md` (unchanged). Same optimum (rms_z 5.247, multipliers 0.832 / 1.224 / 5.0 / 0.2 / 5.0, X_ANT, X_mdh, X_C3 at bounds); only timings differ. Fit **not accepted**, as before.
+- **Fresh clean held-out data: none obtained.** Two sources with heart control coefficients were found but only abstracts could be read (full texts behind CAPTCHAs, not bypassed): Tepp 2011 (control on ATP flux, species/substrate not readable) and Moreno-Sanchez 1991 (heart and kidney values not separated). Both locked as `reference_only` before scoring (`verifier/data/heldout.yaml`); they cannot make a model pass.
+- **Scored once** (`scripts/round2_score.py`, `predictions/model_selection/round2_scores.json`), reference only. ANT control: Tepp 0.11 vs model 0.97 / 0.62 / 0.43 (Beard / Wu / Wu fitted); Complex I: 0.19 vs 0.005 / 0.025 / 0.044. Same pattern as Rossignol: models over-weight the ANT and give complex I and ATP synthase no control. Moreno-Sanchez's 0.37 ANT is matched by Wu but the value is not attributed to heart.
+- **Candidates tried: 5** (`predictions/attempts.md`).
+- **Gate 1: FAIL.** Reality check best 3/6; held-out best 3/9 (Rossignol); no clean fresh data to add.

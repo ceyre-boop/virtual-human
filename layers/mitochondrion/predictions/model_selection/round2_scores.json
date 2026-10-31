@@ -1,0 +1,194 @@
+{
+ "cc": {
+  "beard2005": {
+   "o2": {
+    "complexI": 0.0064460845201681025,
+    "complexIII": 0.01078587849509543,
+    "complexIV": 0.0044190585117979105,
+    "atpsynthase": 0.0001230110341705404,
+    "ant": 0.8589073662040753
+   },
+   "atp_export": {
+    "complexI": 0.005023836991094949,
+    "complexIII": 0.008446878370440928,
+    "complexIV": 0.003436485645152705,
+    "atpsynthase": 0.00011679721336003687,
+    "ant": 0.9664741617944974
+   }
+  },
+  "wu2007_published": {
+   "o2": {
+    "complexI": 0.01808647470941796,
+    "complexIII": 0.14104512558634963,
+    "complexIV": 0.06470285899980277,
+    "atpsynthase": 8.990454916652109e-06,
+    "ant": 0.43012701692435795
+   },
+   "atp_export": {
+    "complexI": 0.025314215407475815,
+    "complexIII": 0.1884667802247178,
+    "complexIV": 0.08645932111975126,
+    "atpsynthase": 1.307099668777088e-05,
+    "ant": 0.6196693128362507
+   }
+  },
+  "wu2007_fitted": {
+   "o2": {
+    "complexI": 0.038944215568877415,
+    "complexIII": 0.07788661875216782,
+    "complexIV": 0.10101885223558074,
+    "atpsynthase": 3.1666197884445576e-05,
+    "ant": 0.3734453244114155
+   },
+   "atp_export": {
+    "complexI": 0.044238690283043176,
+    "complexIII": 0.08788655597496943,
+    "complexIV": 0.11398875772438172,
+    "atpsynthase": 3.6481934384987276e-05,
+    "ant": 0.4259111017209
+   }
+  }
+ },
+ "items": {
+  "tepp2011_isolated_mito_control_JATP_complexI": {
+   "measured": 0.19,
+   "flux": "atp_export",
+   "status": "reference_only",
+   "beard2005": {
+    "model": 0.005,
+    "gap": 0.185,
+    "within_tol": false
+   },
+   "wu2007_published": {
+    "model": 0.025,
+    "gap": 0.165,
+    "within_tol": false
+   },
+   "wu2007_fitted": {
+    "model": 0.044,
+    "gap": 0.146,
+    "within_tol": false
+   }
+  },
+  "tepp2011_isolated_mito_control_JATP_complexIII": {
+   "measured": 0.06,
+   "flux": "atp_export",
+   "status": "reference_only",
+   "beard2005": {
+    "model": 0.008,
+    "gap": 0.052,
+    "within_tol": true
+   },
+   "wu2007_published": {
+    "model": 0.188,
+    "gap": 0.128,
+    "within_tol": false
+   },
+   "wu2007_fitted": {
+    "model": 0.088,
+    "gap": 0.028,
+    "within_tol": true
+   }
+  },
+  "tepp2011_isolated_mito_control_JATP_complexIV": {
+   "measured": 0.18,
+   "flux": "atp_export",
+   "status": "reference_only",
+   "beard2005": {
+    "model": 0.003,
+    "gap": 0.177,
+    "within_tol": false
+   },
+   "wu2007_published": {
+    "model": 0.086,
+    "gap": 0.094,
+    "within_tol": true
+   },
+   "wu2007_fitted": {
+    "model": 0.114,
+    "gap": 0.066,
+    "within_tol": true
+   }
+  },
+  "tepp2011_isolated_mito_control_JATP_ant": {
+   "measured": 0.11,
+   "flux": "atp_export",
+   "status": "reference_only",
+   "beard2005": {
+    "model": 0.966,
+    "gap": 0.856,
+    "within_tol": false
+   },
+   "wu2007_published": {
+    "model": 0.62,
+    "gap": 0.51,
+    "within_tol": false
+   },
+   "wu2007_fitted": {
+    "model": 0.426,
+    "gap": 0.316,
+    "within_tol": false
+   }
+  },
+  "tepp2011_isolated_mito_control_JATP_atpsynthase": {
+   "measured": 0.01,
+   "flux": "atp_export",
+   "status": "reference_only",
+   "beard2005": {
+    "model": 0.0,
+    "gap": 0.01,
+    "within_tol": true
+   },
+   "wu2007_published": {
+    "model": 0.0,
+    "gap": 0.01,
+    "within_tol": true
+   },
+   "wu2007_fitted": {
+    "model": 0.0,
+    "gap": 0.01,
+    "within_tol": true
+   }
+  },
+  "morenosanchez1991_control_ant_lowpyruvate": {
+   "measured": 0.37,
+   "flux": "o2",
+   "status": "reference_only",
+   "beard2005": {
+    "model": 0.859,
+    "gap": 0.489,
+    "within_tol": false
+   },
+   "wu2007_published": {
+    "model": 0.43,
+    "gap": 0.06,
+    "within_tol": true
+   },
+   "wu2007_fitted": {
+    "model": 0.373,
+    "gap": 0.003,
+    "within_tol": true
+   }
+  },
+  "morenosanchez1991_control_complexI_lowpyruvate": {
+   "measured": 0.28,
+   "flux": "o2",
+   "status": "reference_only",
+   "beard2005": {
+    "model": 0.006,
+    "gap": 0.274,
+    "within_tol": false
+   },
+   "wu2007_published": {
+    "model": 0.018,
+    "gap": 0.262,
+    "within_tol": false
+   },
+   "wu2007_fitted": {
+    "model": 0.039,
+    "gap": 0.241,
+    "within_tol": false
+   }
+  }
+ }
+}
