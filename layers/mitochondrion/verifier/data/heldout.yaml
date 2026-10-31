@@ -33,3 +33,12 @@ observables:
   rossignol_heart_control_complexIV:  {value: 0.13, tolerance: 0.10, sem: 0.01, status: clean, already_scored_for: []}
   rossignol_heart_control_atpsynthase: {value: 0.12, tolerance: 0.10, sem: 0.02, status: clean, already_scored_for: []}
   rossignol_heart_control_ant:        {value: 0.04, tolerance: 0.10, sem: 0.02, status: clean, already_scored_for: []}
+  # --- Round 2 (HELDOUT_ROUND2.md, selection rule committed in 3c42a49 before sourcing). Both items below fail the rule's "species AND tissue AND substrate stated" test
+  # --- from what could be read (abstracts only; the publisher full texts sit behind CAPTCHAs), so both are reference_only: reported, never counted toward PASS.
+  tepp2011_isolated_mito_control_JATP_complexI:    {value: 0.19, tolerance: 0.10, status: reference_only, flux: atp_export, source: "Tepp et al. 2011 Biochim Biophys Acta 1807:1549-1561 abstract, isolated mitochondria, system A (ADP); species/substrate not readable"}
+  tepp2011_isolated_mito_control_JATP_complexIII:  {value: 0.06, tolerance: 0.10, status: reference_only, flux: atp_export, source: "same"}
+  tepp2011_isolated_mito_control_JATP_complexIV:   {value: 0.18, tolerance: 0.10, status: reference_only, flux: atp_export, source: "same"}
+  tepp2011_isolated_mito_control_JATP_ant:         {value: 0.11, tolerance: 0.10, status: reference_only, flux: atp_export, source: "same"}
+  tepp2011_isolated_mito_control_JATP_atpsynthase: {value: 0.01, tolerance: 0.10, status: reference_only, flux: atp_export, source: "same"}
+  morenosanchez1991_control_ant_lowpyruvate:       {value: 0.37, tolerance: 0.10, status: reference_only, flux: o2, source: "Moreno-Sanchez et al. 1991 Biochim Biophys Acta 1060:284 abstract; 'heart and kidney mitochondria', value not attributed to a tissue; 0.5 mM pyruvate"}
+  morenosanchez1991_control_complexI_lowpyruvate:  {value: 0.28, tolerance: 0.10, status: reference_only, flux: o2, source: "same (Site 1)"}
