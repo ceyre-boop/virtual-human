@@ -21,6 +21,7 @@ import model  # noqa: E402
 from experiments import matcher  # noqa: E402
 from experiments import population as P  # noqa: E402
 from experiments import report  # noqa: E402
+from experiments import newton  # noqa: E402
 from experiments import solver  # noqa: E402
 from model.engine import get_engine  # noqa: E402
 from model.engine.emulator import Emulator  # noqa: E402
@@ -144,6 +145,49 @@ def cmd_solve(disease_name: str, engine: str, out: Path | None, research: bool =
     return 0
 
 
+def cmd_newton(disease_name: str, engine: str, out: Path | None, research: bool = False) -> int:
+    """Newton's method: drive the diseased model's phenotype to the healthy control at low / middle / high residual activity."""
+    if not model.usable(engine) and not research:
+        print(f"REFUSED: {engine} is not usable (reality check < 6/6). Re-run with --research; output is then stamped UNCALIBRATED.")
+        return 2
+    from model.engine import PHENOTYPE
+    emu, eng, disease = Emulator.load(engine), get_engine(engine), P.load_disease(disease_name)
+    names = [n for n in P.ACTIVITIES if n in emu.names]
+    spread = np.array([emu.predict(P.sample(N, 1, names=names))[k].std() for k in PHENOTYPE])  # healthy SD of each output
+
+    def one(act, cond_mM):
+        out = emu.predict({n: np.array([v]) for n, v in {"C1": 1.0, **act, **cond_mM}.items()})
+        return [float(out[k][0]) for k in PHENOTYPE]
+
+    def real(act, cond_mM):
+        p = eng.phenotype(act, {k: v * 1e-3 for k, v in cond_mM.items()})
+        return [p[k] for k in PHENOTYPE]
+
+    r = disease["changes"][0]["residual_activity"]
+    ivs = [iv for iv in solver.load_interventions() if all(m["name"] in emu.names for m in iv["moves"])]
+    runs = []
+    for res in (r["low"], (r["low"] + r["high"]) / 2, r["high"]):
+        o = newton.restore_patient(one, disease, res, ivs, tuple(emu.names), scale=spread)
+        act = {**{c["parameter"]: res for c in disease["changes"]}, **{k["name"]: k["value"] for k in o["knobs"] if k["multiplier"]}}
+        cond = {k["name"]: k["value"] for k in o["knobs"] if not k["multiplier"]}
+        ctrl_real = np.array(real({}, {}))
+        o["engine_check"] = {"treated": real(act, cond), "control": ctrl_real.tolist(), "untreated": real({c["parameter"]: res for c in disease["changes"]}, {}),
+                             "distance": float(np.linalg.norm((np.array(real(act, cond)) - ctrl_real) / spread))}
+        runs.append(o)
+        print(f"C1 at {100 * res:.0f}%: distance to control {o['untreated_distance']:.2f} -> {o['distance']:.2f} SD ({o['status']}, {o['iterations']} iterations; real engine {o['engine_check']['distance']:.2f})")
+        z = (np.array(o["engine_check"]["treated"]) - ctrl_real) / spread
+        o["residual_z"] = dict(zip(PHENOTYPE, z.tolist()))
+        print("   still off (SD from control):", ", ".join(f"{k} {v:+.1f}" for k, v in o["residual_z"].items()))
+        print("   knobs:", ", ".join(f"{k['name']} {k['value']:.3g}" for k in o["knobs"]))
+    cal = calibration(engine)
+    result = {"disease": disease_name, "engine": engine, "outputs": list(PHENOTYPE), "healthy_sd": spread.tolist(), "stamp": cal["stamp"], "runs": runs}
+    out = out or ROOT / "runs" / f"newton-{disease_name}-{engine}.json"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(json.dumps(result, indent=1))
+    print(cal["stamp"], "\nwrote", out)
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(prog="mito")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -152,12 +196,19 @@ def main() -> int:
     s.add_argument("--engine", default="wu2007", choices=["wu2007", "beard2005"])
     s.add_argument("--out", type=Path)
     s.add_argument("--research", action="store_true", help="run a model whose reality gates do not all pass (outputs stamped UNCALIBRATED)")
+    n = sub.add_parser("newton", help="Newton's method: tune the interventions until the diseased model matches the control")
+    n.add_argument("disease")
+    n.add_argument("--engine", default="wu2007", choices=["wu2007", "beard2005"])
+    n.add_argument("--out", type=Path)
+    n.add_argument("--research", action="store_true")
     r = sub.add_parser("ready", help="check the six requirements for solving a disease")
     r.add_argument("disease")
     r.add_argument("--engine", default="wu2007")
     v = sub.add_parser("verify", help="score a committed prediction against the locked held-out data")
     v.add_argument("prediction", type=Path)
     a = ap.parse_args()
+    if a.cmd == "newton":
+        return cmd_newton(a.disease, a.engine, a.out, a.research)
     if a.cmd == "ready":
         import readiness
         return readiness.main(a.disease, a.engine)
