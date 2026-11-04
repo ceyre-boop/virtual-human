@@ -8,3 +8,7 @@ Committed BEFORE searching for or extracting any value.
 - **Selection rule for what counts:** an item is usable only if the paper reports a number for isolated rat/mammalian heart mitochondria or heart tissue, state 3, with a stated substrate. Anything else is `reference_only`. Decided before reading any candidate paper; no item is dropped after seeing a model's score.
 - **Attempts log:** `predictions/attempts.md` counts every candidate fix tried (model variants, patches, fits). The count goes in any write-up.
 - **Scoring:** once, after the data are locked, same pass rule as `ROSSIGNOL_SPLIT.md` (threshold within 10 points, control coefficient within 0.10, or the paper's own SEM if larger).
+
+## PMC8750792 (Zhang et al. 2022, Cells 11:131; rat heart and kidney outer-medulla mitochondria) — checked 2026-11-04
+
+Read in full before any scoring. Species (adult male Sprague-Dawley rat), tissue (ventricle; kidney outer medulla), substrates (PM, GM, AM, PCM, SUC+ROT) and state-3 conditions are all stated, but the paper reports state 2/3/4 O2 rates, RCR, P/O ratio and Ca2+ dose-responses. It contains **no flux control coefficients and no inhibitor titrations**, so there is nothing to score against the reality check or the held-out thresholds. Status: no item locked, none clean. Not a source for Gate 1 until a quantity the models can be scored on is chosen in advance (for example P/O of 2.75 for NADH-linked substrates, reported by the paper), which would need its own pre-registered split.

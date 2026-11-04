@@ -5,3 +5,16 @@ In the Beard 2005 and Wu 2007 (ANT-patched) cardiac mitochondria models, the flu
 # Newton restore run (2026-11-02), UNCALIBRATED
 
 Wu 2007 scores 3/6 on the reality check, so everything here describes the model, not patients. Driving the Complex I-deficient model toward the healthy control with the existing levers (PDH up, leak up, succinate) stalls: about 5.2 healthy SD from control at 10% residual Complex I, 1.6 at 30%, 0.6 at 50%. NADH is the binding constraint: succinate restores O2 use but pushes NADH further from control (about +8 SD at 10 mM), and no available lever lowers it. Numbers: `runs/newton-complex_I_deficiency-wu2007.json`.
+
+# Phosphate carrier: structural gap (2026-11-04), UNCALIBRATED, reference-only
+
+Tepp 2011 (BBA 1807:1549, abstract and a secondary summary only; species and fuel unconfirmed, so reference-only) reports in ADP-stimulated isolated heart mitochondria a Pi-carrier control of 0.20, larger than the ANT at 0.11. Control of state-3 O2 flux by the Pi carrier, same conditions as the reality check (ADP 1.3 mM, ATP 0, Pi 10 mM, O2 26 uM, +-1% step; `scripts/control_table.py`, `predictions/model_selection/control_table.json`):
+
+| Engine | Pi carrier | ANT |
+|---|---|---|
+| Beard 2005 | 0.0105 (x_Pi1; x_Pi2 0.000) | 0.859 |
+| Wu 2007 published | 0.0011 (X_PiHt) | 0.444 |
+| Wu 2007 refit | 0.0041 (X_PiHt) | 0.372 |
+| Collins 2016 | not computed (Octave engine not re-run) | |
+
+All three computed engines give the Pi carrier about zero control, 20 to 200 times below 0.20, and rank it below the ANT, the opposite of the reference. Flagged as a structural gap; not refit to it, no parameter changed. Related: in Wu 2007 the passive adenylate permeability `p_A` carries 0.056 of the control (published) and 0.181 (refit), a flux with no activity parameter, which the Gate 1 reality check never varies. Summation over all rate parameters including `p_A`, `p_PI`, `p_TI` is 1.0000 for both Wu versions and 0.9997 for Beard; over the `X_*` parameters alone it is 0.948 (published) and 0.828 (refit), which is why the earlier `summation_ok` flag was False.
