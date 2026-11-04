@@ -26,3 +26,8 @@ Cells and cancer come after the pipeline is proven.
 - P0 already failed for Complex IV: the model gives Complex I and IV almost no flux control (90% inhibition leaves >= 99% of state-3 flux; hypotheses in `PREDICTIONS.md`). A Complex I deficiency model that shows no phenotype at realistic residual activity (typically 10-50% of control in patients) would fail the P3 gate. This needs fixing, not tuning to a target, before P3 can pass.
 - The model is parameterized on steady state only (see `README.md`), so any kinetic claim is weakly identified.
 - Patient Complex I residual-activity ranges and the Ehinger 2016 effect size must be taken from the papers; they are not in the repo yet.
+
+## Gate 3 (parked until Gate 1 passes)
+- **Newton restore solver** (`experiments/newton/`, `mito newton`) is built and tested but parked. Gate 1 still fails, so no output of it is a result.
+- **No NADH-supply-decrease lever (PDH decrease etc.) will be added.** High NADH is the disease signature; lowering supply would fake a match while starving the cell.
+- **Future lever: NADH re-oxidation** (Titov et al. 2016, Science 352:231, LbNOX). Bounds from that paper only, nothing invented.
