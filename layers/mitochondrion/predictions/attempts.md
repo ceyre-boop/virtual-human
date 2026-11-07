@@ -12,3 +12,7 @@ A candidate = one distinct model structure or parameter set scored against any h
 
 Candidates tried: **5**. Held-out items looked at so far: P50 (clean, spent), Complex IV threshold (contaminated), Rossignol 1999/2000 heart items (9 clean, spent, scored for candidates 1, 3, 4), round 2 items (reference_only).
 Reproduction (not a new candidate): the FIT_PLAN refit re-run on 2026-10-31; see FIT_RESULTS.md.
+
+
+## 2026-11-06 (no new candidate; count stays 5)
+- Analysis only, no model change: Tepp 2011 items promoted to clean (full text read), enzyme-activity constraint analysis (ENZYME_ACTIVITY_PLAN.md decision rule NOT MET, so no refit), Pi-carrier condition check (`scripts/pi_condition_check.py`), identifiability and physics tests. Structural fixes for the Pi carrier and `p_A` are listed in `predictions/finding.md`, not implemented.

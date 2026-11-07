@@ -1,0 +1,38 @@
+{
+ "wu_published|reality_check_Pi10_pyrmal": {
+  "complexI": 0.0181,
+  "complexIII": 0.141,
+  "complexIV": 0.0647,
+  "ant": 0.4301,
+  "atpsynthase": 0.0,
+  "pi_carrier": 0.001,
+  "leak": 0.2031
+ },
+ "wu_published|tepp_Pi3_ADP2_glumal": {
+  "complexI": 0.016,
+  "complexIII": 0.1705,
+  "complexIV": 0.0286,
+  "ant": 0.3276,
+  "atpsynthase": 0.0,
+  "pi_carrier": 0.0007,
+  "leak": 0.3213
+ },
+ "wu_refit|reality_check_Pi10_pyrmal": {
+  "complexI": 0.0389,
+  "complexIII": 0.0779,
+  "complexIV": 0.101,
+  "ant": 0.3734,
+  "atpsynthase": 0.0,
+  "pi_carrier": 0.0036,
+  "leak": 0.0767
+ },
+ "wu_refit|tepp_Pi3_ADP2_glumal": {
+  "complexI": 0.0757,
+  "complexIII": 0.1012,
+  "complexIV": 0.047,
+  "ant": 0.3589,
+  "atpsynthase": 0.0,
+  "pi_carrier": 0.0033,
+  "leak": 0.1127
+ }
+}

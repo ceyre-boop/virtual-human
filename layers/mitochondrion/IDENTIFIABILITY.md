@@ -92,3 +92,34 @@ Greedy measurement design for the non-pinned parameters (each row adds one candi
 **Result of the computation:** of the 10 candidate measurements, none pins the chain enzymes. After adding all six greedy picks at the refit point, X_C1, X_C3, X_C4, X_F1, X_PiHt, X_KH, X_pdh, X_sdh, cytC_tot and Q_tot all still have profile SD of ln(p) above 10 (see the last row of each table); only X_ANT (0.33 to 0.16), X_Hle and X_mdh (already pinned at the refit point) and, at best, X_isod (about 1.6) become constrained. A single steady-state number per measurement (a control coefficient, state-4 O2, state-4 potential, P/O) cannot separate C1, C3, C4 and F1 from each other, because each of them mostly changes the same overall flux.
 
 **What would be needed (inference from this result, not computed here):** measurements that move one step at a time and read more than one output: (1) full inhibitor titration curves per step with O2 flux and NADH or potential recorded together, not one control coefficient; (2) directly measured maximal activities of Complex I, III, IV and ATP synthase from the same tissue, which would fix the X_ multipliers at the source; (3) state-4 leak and Pi-carrier flux measured separately. Candidate sources must be locked as held-out or as fit data **before** use, per FIT_PLAN.md; Rossignol 2000 (heart control coefficients) is already held-out and must stay out of the fit.
+
+## With measured enzyme activities added (ENZYME_ACTIVITY_PLAN.md, 2026-11-06)
+
+Rows from PMC8583836 Table 4 (control rat heart mitochondria: Complex I 376 +- 13, III 2481 +- 141, IV 2616 +- 234, V 3068 +- 105 nmol/min/mg) on X_C1, X_C3, X_C4, X_F1 with a free common scale. Profile SD of ln(p); sigma_c is the assumed assay-to-model log error (primary 0.405, fixed before the run).
+
+At the published point:
+
+| Parameter | before | sigma_c 0.2 | **sigma_c 0.405 (primary)** | sigma_c 0.7 |
+|---|---|---|---|---|
+| X_C1 | 167 | 4.52 (free) | **4.74 (free)** | 5.24 (free) |
+| X_C3 | 60.6 | 4.56 (free) | **4.89 (free)** | 5.61 (free) |
+| X_C4 | 24.5 | 4.5 (free) | **4.69 (free)** | 5.13 (free) |
+| X_F1 | 574 | 4.53 (free) | **4.79 (free)** | 5.36 (free) |
+
+At the refit point:
+
+| Parameter | before | sigma_c 0.2 | **sigma_c 0.405 (primary)** | sigma_c 0.7 |
+|---|---|---|---|---|
+| X_C1 | 24.7 | 2.42 (free) | **2.67 (free)** | 3.21 (free) |
+| X_C3 | 15.6 | 2.48 (free) | **2.87 (free)** | 3.68 (free) |
+| X_C4 | 19.2 | 2.4 (free) | **2.6 (free)** | 3.05 (free) |
+| X_F1 | 49.1 | 2.44 (free) | **2.74 (free)** | 3.37 (free) |
+
+Decision rule (pre-registered): refit only if all four are pinned at the refit point at the primary sigma_c. Result: **NOT MET**.
+
+Ratio versus common level (same rows, primary sigma_c = 0.405): SD of ln(ratio) of two parameters and SD of the common direction (all four moved together).
+
+At the published point: SD ln(X_C1/X_C4) = 0.58; ln(X_C3/X_C4) = 0.58; ln(X_F1/X_C4) = 0.58; common level (mean of the four ln X) = 4.77.
+At the refit point: SD ln(X_C1/X_C4) = 0.58; ln(X_C3/X_C4) = 0.58; ln(X_F1/X_C4) = 0.58; common level (mean of the four ln X) = 2.70.
+
+So the measured activities do pin how the four steps compare with each other (a factor of about 1.8 at one SD, so 'weak', not pinned), but the overall level of Complexes I, III, IV and ATP synthase together stays unconstrained: the fit data cannot set it and the activities, with an unknown scale, cannot either. Setting it would need an absolute conversion (nmol/min/mg protein to mol/s per L mitochondria, which needs a stated protein-per-volume value), or a measurement tied to the model's own flux scale, such as the same preparation's state-3 O2 rate against the Complex IV capacity. That conversion was not assumed.
