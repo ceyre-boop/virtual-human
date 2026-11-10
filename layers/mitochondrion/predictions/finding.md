@@ -30,3 +30,8 @@ Evidence this addresses: Pi-carrier control 0.001-0.011 in all engines against 0
 | p_A | For isolated-mitochondria comparisons set outer-membrane adenylate permeability to a non-limiting value; model restricted VDAC only for in-cell runs | Tepp 2011 (isolated mitochondria lose the outer-membrane diffusion restriction seen in permeabilized cardiomyocytes); Rostovtseva TK et al. (2008) PNAS 105:18746 (tubulin blocks VDAC and regulates respiration) | Removes the 0.06-0.18 control that `p_A` holds in an isolated-mitochondria model | `p_A` control goes to about 0; check that the freed control does not appear as a large ANT coefficient (measured ANT 0.04 Rossignol, 0.11 Tepp) |
 
 All three need a pre-registered split and an `attempts.md` entry before any is built, and none may be fit to the Tepp or Rossignol items.
+
+
+# Scope note (2026-11-10)
+
+The finding above is specific to the Beard-family models (Beard 2005, Wu 2007 ANT-patched). Korzeniewski & Mazat 1996 and Heiske et al. 2017 report that their models reproduce experimental threshold curves (abstracts read, `LITERATURE.md`), so a missing threshold effect is not a general feature of OXPHOS models. Both were tuned to control or threshold data, and neither has been run here (`MODELS.md`), so this narrows the claim without saying anything yet about how they would score on our held-out items.
