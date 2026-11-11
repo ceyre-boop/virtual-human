@@ -6,7 +6,9 @@ In the Beard 2005 and Wu 2007 (ANT-patched) cardiac mitochondria models, the flu
 
 Wu 2007 scores 3/6 on the reality check, so everything here describes the model, not patients. Driving the Complex I-deficient model toward the healthy control with the existing levers (PDH up, leak up, succinate) stalls: about 5.2 healthy SD from control at 10% residual Complex I, 1.6 at 30%, 0.6 at 50%. NADH is the binding constraint: succinate restores O2 use but pushes NADH further from control (about +8 SD at 10 mM), and no available lever lowers it. Numbers: `runs/newton-complex_I_deficiency-wu2007.json`.
 
-# Phosphate carrier: structural gap (2026-11-04), UNCALIBRATED, reference-only
+# Phosphate carrier: structural gap (2026-11-04), UNCALIBRATED, reference-only [WITHDRAWN]
+
+**WITHDRAWN 2026-11-11 pending re-verification.** The claim below rested on the Tepp 2011 Pi-carrier value (0.20) as a clean comparison. Dr. Beard reads that value as 0.064. A re-read of the thesis scan (Table 2, column 1) still shows 0.20 +/- 0.06 (see `predictions/attempts.md`), but the disagreement is unresolved and Tepp preps (RCR >= 6) fall below the lab's RCR >= 10 admission rule, so the Tepp items are reference-only. Treat the Pi-carrier structural gap as NOT established. The computed Pi-carrier control values from `scripts/control_table.py` are model outputs and stand; only the comparison to a measured value is withdrawn. The table rows for the Pi carrier below are retained as unscored candidates, not as findings.
 
 Tepp 2011 (BBA 1807:1549, abstract and a secondary summary only; species and fuel unconfirmed, so reference-only) reports in ADP-stimulated isolated heart mitochondria a Pi-carrier control of 0.20, larger than the ANT at 0.11. Control of state-3 O2 flux by the Pi carrier, same conditions as the reality check (ADP 1.3 mM, ATP 0, Pi 10 mM, O2 26 uM, +-1% step; `scripts/control_table.py`, `predictions/model_selection/control_table.json`):
 
@@ -20,6 +22,8 @@ Tepp 2011 (BBA 1807:1549, abstract and a secondary summary only; species and fue
 All three computed engines give the Pi carrier about zero control, 20 to 200 times below 0.20, and rank it below the ANT, the opposite of the reference. Flagged as a structural gap; not refit to it, no parameter changed. Related: in Wu 2007 the passive adenylate permeability `p_A` carries 0.056 of the control (published) and 0.181 (refit), a flux with no activity parameter, which the Gate 1 reality check never varies. Summation over all rate parameters including `p_A`, `p_PI`, `p_TI` is 1.0000 for both Wu versions and 0.9997 for Beard; over the `X_*` parameters alone it is 0.948 (published) and 0.828 (refit), which is why the earlier `summation_ok` flag was False.
 
 # Candidate structural fixes for the Pi carrier and the passive adenylate leak p_A (2026-11-06). NOT implemented, UNCALIBRATED.
+
+**Pi-carrier rows withdrawn 2026-11-11 (see the note above); the `p_A` row does not depend on a Tepp comparison for its control numbers but its measured target does.**
 
 Evidence this addresses: Pi-carrier control 0.001-0.011 in all engines against 0.20 measured (Tepp 2011 Table 2, male Wistar rat heart, isolated mitochondria, 2 mM ADP, 3 mM Pi, glutamate + malate, 25 C; now `clean` in `verifier/data/heldout.yaml`). The Pi condition is not the cause: re-running the Wu model at Tepp's conditions (Pi 3 mM, ADP 2 mM, 5 mM glutamate + 2 mM malate; `scripts/pi_condition_check.py`) gives 0.0007 (published) and 0.0033 (refit) for X_PiHt. And `p_A` carries 0.056 (published) and 0.181 (refit) of the control. From the state names (`_i` = intermembrane space, `_c` = cytosol) `p_A` is the passive adenylate exchange between intermembrane space and cytosol, i.e. the outer membrane; that reading is inferred, not checked in the CellML text.
 

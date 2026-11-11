@@ -16,3 +16,9 @@ Reproduction (not a new candidate): the FIT_PLAN refit re-run on 2026-10-31; see
 
 ## 2026-11-06 (no new candidate; count stays 5)
 - Analysis only, no model change: Tepp 2011 items promoted to clean (full text read), enzyme-activity constraint analysis (ENZYME_ACTIVITY_PLAN.md decision rule NOT MET, so no refit), Pi-carrier condition check (`scripts/pi_condition_check.py`), identifiability and physics tests. Structural fixes for the Pi carrier and `p_A` are listed in `predictions/finding.md`, not implemented.
+
+
+## 2026-11-11 (no new candidate; count stays 5)
+- **Correction check, Tepp 2011 Table 2.** Dr. Beard read the Pi-carrier FCC as 0.064 and the rotenone value as below 0.19; we had used 0.20 and 0.19. Table 2 was re-extracted from the thesis scan (Publication V, reprint page 167, rendered at 300 dpi and read by eye, not by OCR). Column 1 (isolated heart mitochondria, ADP activation) reads: rotenone 0.19 +/- 0.07, antimycin 0.06 +/- 0.03, NaCN 0.18 +/- 0.07, CAT 0.11 +/- 0.02, oligomycin 0.01 +/- 0.01, mersalyl 0.20 +/- 0.06, sum 0.75 +/- 0.26. These match what we had; no number changed. The 0.064 and the lower rotenone value are not in column 1 of this scan. Possible sources (not established): a different table or column, a different version of the paper, or a row misalignment next to antimycin 0.06 +/- 0.03. To ask Dr. Beard which table and column the values come from.
+- **Data admission rule** (test data only from preps with RCR >= 10): the six Tepp items are now `reference_only` in `verifier/data/heldout.yaml` (Tepp RCR >= 6). They no longer count toward Gate 1.
+- **Pi-carrier structural-gap claim withdrawn** from `predictions/finding.md` pending re-verification; its only evidence was the Tepp value, now reference-only and disputed.
