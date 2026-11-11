@@ -1,0 +1,45 @@
+# Gate 1 titration test (raw measured variables). Protocol committed 2026-11-11, before any scoring.
+
+Why: derived numbers (flux control coefficients, thresholds) hide how each lab computed them from the curve. This test compares a model to the **raw** measurement: respiration rate against inhibitor concentration. Nothing derived is scored.
+
+## Data admission (all must hold, checked and recorded per curve before the curve is used)
+1. Isolated mammalian mitochondria, state 3, substrates and temperature stated in the source.
+2. The prep's respiratory control ratio is **>= 10** as reported in the source text or tables (Beard-lab cutoff). No RCR reported means the curve is not admitted. Tepp 2011 (RCR >= 6) is reference-only and is excluded.
+3. Raw curve points come from a figure or table of the source. Digitisation: read points at the plotted markers only (no smoothing, no interpolation), record x, y, and the axis units, in `verifier/data/titration.yaml`, together with the page, figure and the RCR sentence. That file is committed **before any model is scored**.
+4. The curve is not one a model in the comparison was fit to. Each curve carries an `already_scored_for` list as in `heldout.yaml`.
+
+No admitted curves yet means the verdict for every model is **CANNOT_VERIFY**, not PASS or FAIL. The harness below is runnable on model curves alone, but nothing is scored against data until admission is complete.
+
+## Inhibitors and enzyme targets (fixed now)
+| Step | Inhibitor | Model activity that it scales |
+|---|---|---|
+| Complex I | rotenone | complex I Vmax |
+| Complex III | antimycin A | complex III Vmax |
+| Complex IV | cyanide | complex IV Vmax |
+| ANT | carboxyatractyloside (CAT) | ANT Vmax |
+| ATP synthase | oligomycin | ATP synthase Vmax |
+| Pi carrier | mersalyl | Pi carrier Vmax |
+The mapping to each model's parameter names is written once per model in the harness before scoring and not changed after.
+
+## One binding law
+Every inhibitor uses the same law, one parameter each:
+
+    a(I) = 1 / (1 + I / Kd)        # single-site, non-competitive, fraction of enzyme activity left
+
+`I` is the inhibitor concentration in the source's own units (nmol per mg protein or uM). `Kd` is in the same units. The model's activity for that step is multiplied by `a(I)` and the steady-state respiration `J(I)` is computed. The law is a simplification (tight-binding inhibitors such as rotenone, antimycin and oligomycin deviate from it at low dose); that is accepted and stated, not tuned away.
+
+## Scoring (shape only)
+For each admitted curve with points (I_k, y_k), y normalised to the uninhibited rate y_0 (first point at I = 0, or the source's control):
+1. Compute the model curve m(I_k) = J(I_k) / J(0) in the source's conditions (substrate, ADP, Pi, O2 as stated).
+2. Fit **only Kd** (one per inhibitor, log-spaced grid of 400 values from 1e-3 to 1e3 of the median nonzero I_k, then 1-D refinement) by minimising the sum of squared differences between m(I_k) and y_k. Kd is the model's only freedom; the model's own parameters stay fixed.
+3. Curve score = RMSE of the best fit, in fractions of the uninhibited rate. **A curve passes if RMSE <= 0.10.** Also reported, not scored: the best-fit Kd, the dose giving 50% inhibition of respiration in data and model, and whether the model curve is concave or convex relative to the data (a threshold-shaped curve versus a straight one).
+4. A model passes the titration test if it passes every admitted curve. Partial results are reported curve by curve.
+Because the model curve's shape is set by its own flux control and not by Kd, a model with 90% threshold cannot be rescued by choosing Kd; that is the point of the test.
+
+## What this does not do
+No model parameter is fitted. The Kd per inhibitor is not a model claim. This test does not replace the six-row reality check; it is added to Gate 1 next to it.
+
+## Run order
+1. Admit curves and commit `verifier/data/titration.yaml`.
+2. Commit the per-model parameter mapping.
+3. Run `scripts/titration_test.py` on each model; write `predictions/titration_scores.json`; report.
