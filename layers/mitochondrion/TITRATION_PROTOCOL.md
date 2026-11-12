@@ -37,7 +37,7 @@ For each admitted curve with points (I_k, y_k), y normalised to the uninhibited 
 Because the model curve's shape is set by its own flux control and not by Kd, a model with 90% threshold cannot be rescued by choosing Kd; that is the point of the test.
 
 ## What this does not do
-No model parameter is fitted. The Kd per inhibitor is not a model claim. This test does not replace the six-row reality check; it is added to Gate 1 next to it.
+No model parameter is fitted. The Kd per inhibitor is not a model claim. As of 2026-11-11 this test **is** Gate 1. The six-row reality check is demoted to a sanity screen (its thresholds are ours, not data); see README.
 
 ## Run order
 1. Admit curves and commit `verifier/data/titration.yaml`.

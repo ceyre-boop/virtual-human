@@ -59,13 +59,14 @@ Regenerate with `uv run python scripts/scoreboard.py`; tests with `uv run pytest
 
 Model finding behind P3: C I and C IV have almost no flux control in this model (90% inhibition leaves ≥ 99% of state-3 flux). Details and hypotheses in `PREDICTIONS.md`.
 
-## Reality check (ready for disease work?)
-Six reagent rows in state 3 (`model/gates/reality_check.py`, test `tests/test_reality_check.py`, results `predictions/reality_check.json`, regenerate with `uv run python scripts/reality_check.py`). Each of complex I, III, IV, ATP synthase and the ANT is cut to 5% and respiration must fall > 50%; proton leak x20 must raise it > 20%. A model is ready for disease work only at 6/6.
+## Sanity screen (formerly 'reality check'; not a gate)
+Six reagent rows in state 3 (`model/gates/reality_check.py`, test `tests/test_reality_check.py`, results `predictions/reality_check.json`, regenerate with `uv run python scripts/reality_check.py`). Each of complex I, III, IV, ATP synthase and the ANT is cut to 5% and respiration must fall > 50%; proton leak x20 must raise it > 20%. **The thresholds (a 50% fall, a 20% rise, the 5% activity and x20 leak steps) are ours, chosen as plain reagent-direction checks; they are not measured data and a 6/6 here is not evidence of accuracy.** Gate 1 is the raw-curve titration test in `TITRATION_PROTOCOL.md` (respiration vs inhibitor, preps with RCR >= 10); this screen only catches models that get a reagent's direction badly wrong. The code gate that stamps outputs UNCALIBRATED still reads the 6/6 score and is unchanged.
 
 | Model | Score | Complex I / III / IV / F1F0 / ANT inhibition for a 10% fall in state-3 respiration |
 |---|---|---|
 | Beard 2005 | **2/6** | 99.2 / 92.2 / 97.0 / never / 11.5 % |
 | Wu 2007 (ANT patched) | **3/6** | 85.5 / 45.6 / 69.7 / never / 22.6 % |
+| Beard-lab carboxylate/TCA/OXPHOS model (code at commit `de0d991`, Octave, zero tuning; see `predictions/beardlab/`) | **3/6** | C I, C IV, F1F0 pass; C III (-10.7%), ANT (-49.3%) and leak x20 (+4.7%) fail |
 | Collins 2016 (Beard lab, MATLAB via Octave) | **3/6** | not run (about 25 min per model); see `scripts/collins/README.md` |
 
 Measured Complex IV thresholds in rat heart are 39-80% (see `PREDICTIONS.md` P3), so both models carry too much excess capacity there; other complexes have no retrievable measured value here. Conditions: O2 26 uM, pyruvate 5 mM + malate 2 mM for Wu, no parameter tuned.
