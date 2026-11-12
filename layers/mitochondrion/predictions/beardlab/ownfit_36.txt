@@ -1,0 +1,38 @@
+# Created by Octave 11.3.0, Wed Nov 11 20:55:20 2026 EST
+# name: res
+# type: scalar struct
+# ndims: 2
+ 1 1
+# length: 6
+# name: exp
+# type: scalar
+36
+
+
+# name: J_rmse
+# type: scalar
+10.447336574280785
+
+
+# name: J_nrmse
+# type: scalar
+0.29184531026232452
+
+
+# name: J_data_mean
+# type: scalar
+35.797513980574912
+
+
+# name: n
+# type: scalar
+227
+
+
+# name: wall_s
+# type: scalar
+5288.3099250793457
+
+
+
+

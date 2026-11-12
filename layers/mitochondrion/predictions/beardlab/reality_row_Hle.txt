@@ -1,0 +1,1 @@
+row Hle JO2 0.0012186378 JO2_prev 0.0012188449 settled_rel_diff 0.00017
