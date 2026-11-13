@@ -1,8 +1,11 @@
 % One state-3 point for the Gate 1 titration harness: JO2 with one activity multiplier changed (zero tuning).
 % usage: octave --no-gui --eval "addpath('<repo>/scripts/titration'); titration_point('beardlab'|'collins2016', 'C1', 0.2)"
-% Prints "JO2 <value> PREV <value>". Conditions and solver are exactly those of the engine's reality-check driver
+% Optional: xin = ascii file with a settled state to warm-start from (skips the cold pre-equilibration); xout = file to
+% save the final state to. Prints "JO2 <value> PREV <value>". Conditions and solver are exactly those of the engine's reality-check driver
 % (scripts/beardlab/reality_check.m, scripts/collins/drive.m); only the multiplier differs.
-function titration_point(variant, key, mult)
+function titration_point(variant, key, mult, xin, xout)
+  if nargin < 4, xin = ''; end
+  if nargin < 5, xout = ''; end
   if ischar(mult), mult = str2double(mult); end
   root = fileparts(fileparts(fileparts(mfilename('fullpath'))));
   base = struct('C1', 1, 'C3', 1, 'C4', 1, 'F1', 1, 'ANT', 1, 'Hle', 1);
@@ -30,11 +33,17 @@ function titration_point(variant, key, mult)
   cval(11) = 26e-6; cval(12) = 26e-6; cval(13) = 26e-6;
   cval(14) = 10^-7.1; cval(15) = 5e-3; cval(16) = 0.15;
   lsode_options('integration method', 'stiff'); lsode_options('relative tolerance', 1e-8); lsode_options('absolute tolerance', 1e-12);
-  X1 = lsode(@(x, t) dXdT_scaled(t, nn(x), T, BX, K_BX, 0, xa), x0(:), [-60 -10 -1 0]);
-  x = X1(end, :)'; x(cidx) = cval;
+  if isempty(xin)
+    X1 = lsode(@(x, t) dXdT_scaled(t, nn(x), T, BX, K_BX, 0, xa), x0(:), [-60 -10 -1 0]);
+    x = X1(end, :)';
+  else
+    x = load(xin); x = x(:);   % warm start: settled state of the neighbouring activity
+  end
+  x(cidx) = cval;
   X = lsode(@(x, t) clamped(x, t, cidx, cval, nn, T, BX, K_BX, xa), x, tend);
   xe = X(end, :)'; xe(cidx) = cval; [~, J] = dXdT_scaled(0, nn(xe), T, BX, K_BX, 0, xa);
   pv = X(end-1, :)'; pv(cidx) = cval; [~, Jp] = dXdT_scaled(0, nn(pv), T, BX, K_BX, 0, xa);
+  if ~isempty(xout), xs = xe; save('-ascii', '-double', xout, 'xs'); end
   printf('JO2 %.10g PREV %.10g\n', J(17) / 2, Jp(17) / 2);
 end
 function y = clip(x, idx), y = x(:); y(idx) = max(y(idx), 0); end

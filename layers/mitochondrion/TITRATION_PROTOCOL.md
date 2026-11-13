@@ -43,3 +43,11 @@ No model parameter is fitted. The Kd per inhibitor is not a model claim. As of 2
 1. Admit curves and commit `verifier/data/titration.yaml`.
 2. Commit the per-model parameter mapping.
 3. Run `scripts/titration_test.py` on each model; write `predictions/titration_scores.json`; report.
+
+## Amendment 2026-11-13 (committed before any curve was admitted or scored)
+How the model curve m(I) is computed changes; what is scored (shape, Kd only, RMSE <= 0.10) does not.
+1. **Pre-solved curve.** The binding law is single-site and non-competitive: it multiplies one activity by a(I) and has no term in substrate, ADP or any concentration (checked for every inhibitor above; none is competitive, so none keeps the direct path). For fixed conditions, J/J(1) is therefore a function of a alone. Each step is solved once per condition set on a fixed grid of activity left (1 down to 1e-6; `model/engine/curve_grid.py`, `LEVELS`) and interpolated by PCHIP in log a. Kd is fitted against that curve.
+2. **Accuracy check, every run.** Three held-out levels (0.6, 0.03, 0.003) are solved and never used for interpolation. If any differs from the interpolated curve by more than 0.001 in J/J(1), that step refuses to score (CANNOT_VERIFY). Every level >= 1e-4 must solve; 1e-5 and 1e-6 extend the floor when they solve; a fit that goes below the lowest solved level is flagged.
+3. **One curve per condition set.** A curve carrying its own conditions gets its own grid; an engine that cannot be solved at those conditions gives CANNOT_VERIFY.
+4. **Warm starts (Octave engines).** Levels are solved in descending order, each starting from the previous level's settled state, with a hard timeout (900 s warm, then a cold retry, 1800 s). Warm results are compared with cold-start solves at the same levels; a difference in J/J(1) above 0.001 flags possible multistability, and that step is solved from cold starts only (`scripts/titration/multistability.py`, `octave_chain.py --cold`). Flags are recorded in MODELS.md.
+5. **Reference mode.** `TITRATION_MODE=direct` keeps the original per-Kd direct solve (Python engines). Both modes were run on an invented synthetic curve before this amendment was used: identical verdicts on all 10 curves, |delta RMSE| <= 2.5e-4, Kd within 0.4%.
