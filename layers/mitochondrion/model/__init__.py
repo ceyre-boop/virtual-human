@@ -18,9 +18,17 @@ def gate_results(engine: str) -> dict | None:
     return rc.get(engine)
 
 
+def titration_verdict(engine: str) -> str:
+    """Gate 1 verdict from the raw-curve titration test (TITRATION_PROTOCOL.md): PASS, FAIL, CANNOT_VERIFY or NOT_SCORED."""
+    f = ROOT / "predictions" / "titration_scores.json"
+    if not f.exists():
+        return "NOT_SCORED"
+    return json.loads(f.read_text()).get("models", {}).get(engine, {}).get("data_verdict", "NOT_SCORED")
+
+
 def usable(engine: str) -> bool:
-    g = gate_results(engine)
-    return bool(g) and g["score"] == len(g["rows"]) == 6
+    """Usable for disease work only once Gate 1 (titration test) passes. The 6/6 sanity screen is not a gate."""
+    return titration_verdict(engine) == "PASS"
 
 
 def part_status(engine: str, part: str) -> tuple[bool, str]:

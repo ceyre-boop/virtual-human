@@ -1,6 +1,6 @@
 """mito solve <disease>: disease -> virtual patients -> intervention search -> matched compounds -> HTML report.
 
-Everything is stamped UNCALIBRATED until the engine scores 6/6 on the reality check (model/gates/reality_check.py).
+Everything is stamped UNCALIBRATED until the engine passes Gate 1, the titration test (TITRATION_PROTOCOL.md).
 """
 from __future__ import annotations
 
@@ -37,13 +37,12 @@ def _verify_one(args):
 
 
 def calibration(engine: str) -> dict:
-    rc = json.loads((ROOT / "predictions" / "reality_check.json").read_text())
-    score = rc.get(engine, {}).get("score")
-    if score == 6:
-        return {"stamp": "CALIBRATION: reality check 6/6", "detail": "The engine passed all six reality-check rows.", "score": 6}
-    s = "not scored" if score is None else f"{score}/6"
-    return {"stamp": f"UNCALIBRATED: {engine} scores {s} on the reality check (ready for disease work needs 6/6)",
-            "detail": "The model does not yet respond to complex I, III, IV and ATP synthase block the way real mitochondria do, so absolute numbers below describe the model, not patients.", "score": score}
+    """Stamp reads the Gate 1 titration-test verdict (predictions/titration_scores.json), not the sanity screen."""
+    v = model.titration_verdict(engine)
+    if v == "PASS":
+        return {"stamp": "CALIBRATION: Gate 1 titration test PASS", "detail": "The engine passed the pre-registered raw-curve titration test.", "verdict": v}
+    return {"stamp": f"UNCALIBRATED: {engine} Gate 1 titration test = {v} (disease work needs PASS)",
+            "detail": "The engine has not passed the raw inhibitor-titration test (TITRATION_PROTOCOL.md), so absolute numbers below describe the model, not patients.", "verdict": v}
 
 
 def cmd_solve(disease_name: str, engine: str, out: Path | None, research: bool = False) -> int:
@@ -51,7 +50,7 @@ def cmd_solve(disease_name: str, engine: str, out: Path | None, research: bool =
     if not model.usable(engine) and not research:
         g = model.gate_results(engine)
         bad = ", ".join(r["target"] for r in g["rows"] if not r["agrees"]) if g else "no gate results"
-        print(f"REFUSED: {engine} is not usable (reality gates {g['score'] if g else '?'}/6; failing: {bad}).\nRe-run with --research to run it anyway; every output is then stamped UNCALIBRATED.")
+        print(f"REFUSED: {engine} is not usable (Gate 1 titration test: {model.titration_verdict(engine)}; sanity screen failing: {bad}).\nRe-run with --research to run it anyway; every output is then stamped UNCALIBRATED.")
         return 2
     emu = Emulator.load(engine)
     disease = P.load_disease(disease_name)
@@ -114,7 +113,7 @@ def cmd_solve(disease_name: str, engine: str, out: Path | None, research: bool =
     span = (float(np.percentile(np.concatenate(list(o2.values())), 0.5)), float(np.percentile(np.concatenate(list(o2.values())), 99.5)))
     cal = calibration(engine)
     cannot = [
-        f"Nothing here is calibrated: the engine scores {cal['score'] if cal['score'] is not None else 'not scored'} on the six-row reality check.",
+        f"Nothing here is calibrated: the engine's Gate 1 titration test verdict is {cal['verdict']}.",
         "Healthy variation (CV 15% on each activity) is an assumption, not measured, and sets the width of the healthy range.",
         "Disease severity (residual activity 10-50%) is a design range from ROADMAP.md, not taken from patient data." if not disease.get("verified") else "",
         "Every intervention bound is a design bound; none is taken from a measured effect size (bounds_verified: false in interventions/*.yaml).",
@@ -148,7 +147,7 @@ def cmd_solve(disease_name: str, engine: str, out: Path | None, research: bool =
 def cmd_newton(disease_name: str, engine: str, out: Path | None, research: bool = False) -> int:
     """Newton's method: drive the diseased model's phenotype to the healthy control at low / middle / high residual activity."""
     if not model.usable(engine) and not research:
-        print(f"REFUSED: {engine} is not usable (reality check < 6/6). Re-run with --research; output is then stamped UNCALIBRATED.")
+        print(f"REFUSED: {engine} is not usable (Gate 1 titration test not PASS). Re-run with --research; output is then stamped UNCALIBRATED.")
         return 2
     from model.engine import PHENOTYPE
     emu, eng, disease = Emulator.load(engine), get_engine(engine), P.load_disease(disease_name)
@@ -195,7 +194,7 @@ def main() -> int:
     s.add_argument("disease")
     s.add_argument("--engine", default="wu2007", choices=["wu2007", "beard2005"])
     s.add_argument("--out", type=Path)
-    s.add_argument("--research", action="store_true", help="run a model whose reality gates do not all pass (outputs stamped UNCALIBRATED)")
+    s.add_argument("--research", action="store_true", help="run a model that has not passed the Gate 1 titration test (outputs stamped UNCALIBRATED)")
     n = sub.add_parser("newton", help="Newton's method: tune the interventions until the diseased model matches the control")
     n.add_argument("disease")
     n.add_argument("--engine", default="wu2007", choices=["wu2007", "beard2005"])
