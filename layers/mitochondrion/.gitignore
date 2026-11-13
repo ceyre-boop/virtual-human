@@ -6,3 +6,4 @@ Plans/
 catalog/raw/
 scripts/beardlab/build/
 model/engine/cache/titration/
+model/engine/cache/octave_states/

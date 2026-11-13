@@ -1,5 +1,6 @@
 {
- "protocol": "TITRATION_PROTOCOL.md",
+ "protocol": "TITRATION_PROTOCOL.md (amended 2026-11-13)",
+ "mode": "grid",
  "admitted_curves": 0,
  "models": {
   "beard2005": {
@@ -45,8 +46,35 @@
      "0.02": 0.1331
     }
    },
-   "data_verdict": "CANNOT_VERIFY",
-   "curves": []
+   "grid_checks": {
+    "ANT|{}": {
+     "check_max_abs_err": 0.0001274386682797446,
+     "check_ok": true,
+     "floor": 1e-06
+    },
+    "C1|{}": {
+     "check_max_abs_err": 2.964877541677957e-05,
+     "check_ok": true,
+     "floor": 1e-06
+    },
+    "C3|{}": {
+     "check_max_abs_err": 7.451236876776512e-05,
+     "check_ok": true,
+     "floor": 1e-06
+    },
+    "C4|{}": {
+     "check_max_abs_err": 0.0006376083297147672,
+     "check_ok": true,
+     "floor": 0.0001
+    },
+    "F1|{}": {
+     "check_max_abs_err": 0.00011465311834291114,
+     "check_ok": true,
+     "floor": 1e-06
+    }
+   },
+   "curves": [],
+   "data_verdict": "CANNOT_VERIFY"
   },
   "wu2007": {
    "model_only_respiration_vs_activity_left": {
@@ -91,45 +119,91 @@
      "0.02": 0.3682
     }
    },
-   "data_verdict": "CANNOT_VERIFY",
-   "curves": []
+   "grid_checks": {
+    "ANT|{}": {
+     "check_max_abs_err": 0.0001537645938863852,
+     "check_ok": true,
+     "floor": 1e-06
+    },
+    "C1|{}": {
+     "check_max_abs_err": 0.00012269737506509504,
+     "check_ok": true,
+     "floor": 1e-06
+    },
+    "C3|{}": {
+     "check_max_abs_err": 0.0004761851027876851,
+     "check_ok": true,
+     "floor": 0.0001
+    },
+    "C4|{}": {
+     "check_max_abs_err": 0.0002713187114395943,
+     "check_ok": true,
+     "floor": 1e-05
+    },
+    "F1|{}": {
+     "check_max_abs_err": 8.977655006958685e-06,
+     "check_ok": true,
+     "floor": 1e-06
+    }
+   },
+   "curves": [],
+   "data_verdict": "CANNOT_VERIFY"
   },
   "collins2016": {
    "model_only_respiration_vs_activity_left": {
-    "complexI": "grid hole: failed solves at ['0.1', '0.5']",
-    "complexIII": "grid hole: failed solves at ['0.02', '0.5']",
-    "complexIV": "grid hole: failed solves at ['0.5']",
-    "atpsynthase": {
+    "complexI": "no curve: {'why': 'flagged, cold re-solve deferred'}",
+    "complexIII": "no curve: {'why': 'flagged, cold re-solve deferred'}",
+    "complexIV": {
      "1.0": 1.0,
-     "0.5": 0.9098,
-     "0.2": 0.7603,
-     "0.1": 0.6327,
-     "0.05": 0.5048,
-     "0.02": 0.3567
+     "0.5": 0.608,
+     "0.2": 0.2495,
+     "0.1": 0.1254,
+     "0.05": 0.0629,
+     "0.02": 0.0252
     },
-    "ant": {
-     "1.0": 1.0,
-     "0.5": 0.9669,
-     "0.2": 0.8984,
-     "0.1": 0.8211,
-     "0.05": 0.7113,
-     "0.02": 0.5114
+    "atpsynthase": "no curve: {'why': 'flagged, cold re-solve deferred'}",
+    "ant": "no curve: {'why': 'flagged, cold re-solve deferred'}"
+   },
+   "grid_checks": {
+    "ANT|{}": {
+     "why": "flagged, cold re-solve deferred"
+    },
+    "C1|{}": {
+     "why": "flagged, cold re-solve deferred"
+    },
+    "C3|{}": {
+     "why": "flagged, cold re-solve deferred"
+    },
+    "C4|{}": {
+     "check_max_abs_err": 0.002496345933468591,
+     "check_ok": false,
+     "floor": 1e-06
+    },
+    "F1|{}": {
+     "why": "flagged, cold re-solve deferred"
     }
    },
-   "data_verdict": "CANNOT_VERIFY",
-   "curves": []
+   "curves": [],
+   "data_verdict": "CANNOT_VERIFY"
   },
   "beardlab": {
    "model_only_respiration_vs_activity_left": {
     "complexI": {
      "1.0": 1.0,
-     "0.5": 0.9232,
-     "0.2": 0.7049,
-     "0.1": 0.5249,
-     "0.05": 0.3655,
-     "0.02": 0.1944
+     "0.5": 0.9227,
+     "0.2": 0.7044,
+     "0.1": 0.5246,
+     "0.05": 0.3654,
+     "0.02": 0.1943
     },
-    "complexIII": "grid hole: failed solves at ['0.5']",
+    "complexIII": {
+     "1.0": 1.0,
+     "0.5": 0.993,
+     "0.2": 0.9736,
+     "0.1": 0.9441,
+     "0.05": 0.8924,
+     "0.02": 0.765
+    },
     "complexIV": {
      "1.0": 1.0,
      "0.5": 0.6115,
@@ -140,23 +214,51 @@
     },
     "atpsynthase": {
      "1.0": 1.0,
-     "0.5": 0.8929,
-     "0.2": 0.7155,
-     "0.1": 0.5785,
-     "0.05": 0.4553,
-     "0.02": 0.3222
+     "0.5": 0.8927,
+     "0.2": 0.7153,
+     "0.1": 0.5784,
+     "0.05": 0.4552,
+     "0.02": 0.3221
     },
     "ant": {
      "1.0": 1.0,
-     "0.5": 0.9468,
-     "0.2": 0.8301,
-     "0.1": 0.6869,
-     "0.05": 0.507,
+     "0.5": 0.9465,
+     "0.2": 0.8298,
+     "0.1": 0.6867,
+     "0.05": 0.5069,
      "0.02": 0.2917
     }
    },
-   "data_verdict": "CANNOT_VERIFY",
-   "curves": []
+   "grid_checks": {
+    "ANT|{}": {
+     "check_max_abs_err": 0.0006411079965837341,
+     "check_ok": true,
+     "floor": 1e-06
+    },
+    "C1|{}": {
+     "check_max_abs_err": 0.0003796562566055206,
+     "check_ok": true,
+     "floor": 1e-06
+    },
+    "C3|{}": {
+     "check_max_abs_err": 0.00019993482198943369,
+     "check_ok": true,
+     "floor": 1e-06
+    },
+    "C4|{}": {
+     "check_max_abs_err": 0.0010282506990069162,
+     "check_ok": false,
+     "floor": 1e-06
+    },
+    "F1|{}": {
+     "check_max_abs_err": 0.0001898922425070948,
+     "check_ok": true,
+     "floor": 1e-06
+    }
+   },
+   "curves": [],
+   "data_verdict": "CANNOT_VERIFY"
   }
- }
+ },
+ "seconds": 0.2
 }

@@ -69,15 +69,24 @@ def _cond_key(cond):
     return json.dumps(cond or {}, sort_keys=True)
 
 
+def _all_cold(name: str, par: str) -> bool:
+    f = os.path.join(GRID_DIR, f"{name}_dense_{par}.json")
+    return os.path.exists(f) and all(v.get("start") == "cold" for v in json.load(open(f)).values())
+
+
 def grid_curves(name: str, conds: list[dict], pool) -> dict:
     """{(par, cond_key): (Curve or None, report)} for every mapped step and condition set."""
     out = {}
     pars = sorted(set(MAP[name].values()))
     if name in OCTAVE:
+        msf = os.path.join(GRID_DIR, "multistability.json")
+        ms = json.load(open(msf)) if os.path.exists(msf) else {}
         for c in conds:
             for p in pars:
                 if c:
                     out[(p, _cond_key(c))] = (None, {"why": f"{name} grid is solved only at the reality-check conditions"})
+                elif ms.get(f"{name}/{p}", {}).get("multistable_flag") and not _all_cold(name, p):
+                    out[(p, _cond_key(c))] = (None, {"why": "flagged, cold re-solve deferred"})
                 else:
                     pts = G.octave_points(name, p, __import__("pathlib").Path(GRID_DIR))
                     out[(p, _cond_key(c))] = G.from_points(pts) if pts else (None, {"why": "no dense grid"})

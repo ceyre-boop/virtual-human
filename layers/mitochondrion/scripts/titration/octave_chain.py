@@ -51,9 +51,9 @@ def main() -> None:
         res["1.0"] = {**solve(engine, key, 1.0, None, prev, TIMEOUT_COLD), "start": "cold"}
     todo = [a for a in sorted(set(LEVELS) | set(CHECK), reverse=True)
             if a != 1.0 and (repr(a) not in res or res[repr(a)].get("jo2") is None)]
-    if cold:  # independent solves: run them in parallel (--jobs N, default 6)
+    if cold:  # independent solves: run them in parallel (--jobs N, default 2)
         from concurrent.futures import ThreadPoolExecutor
-        jobs = int(sys.argv[sys.argv.index("--jobs") + 1]) if "--jobs" in sys.argv else 6
+        jobs = int(sys.argv[sys.argv.index("--jobs") + 1]) if "--jobs" in sys.argv else 2
         with ThreadPoolExecutor(jobs) as ex:
             for a, r in zip(todo, ex.map(lambda a: solve(engine, key, a, None, STATES / f"{engine}_{key}_{a!r}_cold.txt", TIMEOUT_COLD), todo)):
                 res[repr(a)] = {**r, "start": "cold"}

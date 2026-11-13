@@ -31,3 +31,6 @@ Reproduction (not a new candidate): the FIT_PLAN refit re-run on 2026-10-31; see
 - Rossignol 1999 and 2000 read from PDF: heart RCR 5.1 +/- 1.2, both rejected (TITRATION_DATA.md, committed 1355cdf before any scoring).
 - collins2016 (upstream 3ecca6b) and the new Beard-lab model (de0d991) added to the titration harness via a fixed Octave activity grid; mapping in MODELS.md. Synthetic-curve plumbing check only (invented curve, kept out of the repo). 6 grid solves hung and were recorded as holes.
 - Harness speed-up: exact on-disk memo plus parallel pre-solve and fits. Nothing approximated for the Python engines.
+
+## 2026-11-13 (later) — Harness method amendment (no scoring; count unchanged)
+- Pre-solved curve per step with held-out accuracy check; Octave warm starts with warm/cold multistability check. Synthetic-only verification (invented curve, kept out of the repo). Collins C1/C3/F1/ANT flagged (C3 likely bistable), cold re-solve deferred; Octave C4 grids fail the accuracy check at a = 0.6, levels queued.

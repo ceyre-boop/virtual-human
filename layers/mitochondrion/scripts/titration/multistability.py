@@ -20,7 +20,9 @@ def main() -> None:
         cold = json.loads((D / f"{eng}.json").read_text())
         c1 = cold["control"]["1"]["jo2"]
         for step in ("C1", "C3", "C4", "F1", "ANT"):
-            f = D / f"{eng}_dense_{step}.json"
+            f = D / f"{eng}_dense_{step}_warm.json"   # warm results, archived when the step was re-solved cold
+            if not f.exists():
+                f = D / f"{eng}_dense_{step}.json"
             if not f.exists():
                 continue
             warm = json.loads(f.read_text())

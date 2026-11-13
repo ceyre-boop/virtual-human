@@ -42,4 +42,9 @@ Mersalyl curves give CANNOT_VERIFY for every engine (no single Pi-carrier activi
 
 **Speed.** Direct mode memoises every solve exactly (`model/engine/cache/titration/`, gitignored). Grid mode needs ~31 solves per step instead of ~2,400 per curve. Delete the cache after changing an engine.
 
-**Grid holes (2026-11-13).** Six Octave solves hung (lsode still running after 51-109 min, where the other 66 finished in minutes) and were killed: new Beard-lab model C3 at 0.5; Collins C1 at 0.1 and 0.5, C3 at 0.02 and 0.5, C4 at 0.5. A step with any failed point is never interpolated across: it reports CANNOT_VERIFY. Usable steps now: new Beard-lab model C1, C4, F1, ANT; Collins F1, ANT. Re-solving the holes is open.
+**Octave grid status (2026-11-13, after the dense warm-start grid).** All six earlier hung points solve with warm starts. Warm vs cold (34 + 32 comparisons at the cold reference levels, `predictions/titration_grid/multistability.json`):
+- New Beard-lab model: no flag (max |warm - cold| 7.7e-4 in J/J(1)).
+- Collins 2016: four steps flagged. **complexIII** looks genuinely bistable: at a = 0.05 warm gives 0.75 and cold 0.016, with a cliff between a = 0.07 and 0.035; the hung cold point at 0.02 lies in that region. **complexI, atpsynthase, ant** differ by 1.1e-3 to 2.9e-3, the same size as the cold solves' own unsettled drift (Collins's driver stops at 600 s; its control still moves 0.36% over the last interval), so these are more likely settling than multistability. Rule applied anyway.
+- **Collins complexI, complexIII, atpsynthase, ant: CANNOT_VERIFY, "flagged, cold re-solve deferred".** Cold re-solve queued in NEXT.md.
+- **complexIV, both Octave engines: CANNOT_VERIFY, accuracy check failed** at the held-out level 0.6 (Beard-lab 1.03e-3, Collins 2.5e-3; limit 1e-3). The curve is steep between 0.7 and 0.5; extra levels 0.85 / 0.65 / 0.55 are queued.
+- Usable now: new Beard-lab model complexI, complexIII, atpsynthase, ant (checks 1.9e-4 to 6.4e-4); Collins none.

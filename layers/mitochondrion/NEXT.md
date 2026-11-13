@@ -1,17 +1,22 @@
 # NEXT
 
 ## Done 2026-11-13
-- Rossignol 1999 / 2000 read: heart RCR 5.1 +/- 1.2 < 10, both rejected. Still no admitted curve.
-- All four engines run the titration test (mapping in MODELS.md). Stamp reads the Gate 1 verdict.
-- Harness: exact disk cache + parallel solves; a cached rerun of the full test takes ~1 s.
+- Rossignol 1999 / 2000 read: heart RCR 5.1 +/- 1.2 < 10, both rejected. No admitted curve.
+- Protocol amendment (before any scoring): pre-solved curve per step, held-out accuracy check, warm starts + multistability check, direct reference mode kept.
+- Python engines: grid vs direct agree on the synthetic curve (10/10 verdicts, |dRMSE| <= 2.5e-4); grid build 38 s vs 76 min direct; warm rerun < 1 s.
+- Octave dense grids done (warm-started, 2-worker cap). All six earlier hung points now solve.
 
-## Gate 1 status
-| Engine | Verdict | Steps runnable |
-|---|---|---|
-| beard2005 | CANNOT_VERIFY | C1 C3 C4 F1 ANT |
-| wu2007 | CANNOT_VERIFY | C1 C3 C4 F1 ANT |
-| collins2016 | CANNOT_VERIFY | F1 ANT (C1 C3 C4 grid holes) |
-| new Beard-lab model | CANNOT_VERIFY | C1 C4 F1 ANT (C3 grid hole) |
+## Gate 1 status (no data admitted, so every engine CANNOT_VERIFY)
+| Engine | Steps ready to score |
+|---|---|
+| beard2005 | all 5 |
+| wu2007 | all 5 |
+| new Beard-lab model | C1, C3, F1, ANT (C4: accuracy check 1.03e-3 > 1e-3) |
+| collins2016 | none (C1 C3 F1 ANT flagged, cold re-solve deferred; C4 accuracy check 2.5e-3) |
+
+## Queued (Octave, run at the 2-worker cap)
+1. Add levels 0.85 / 0.65 / 0.55 to complexIV on both Octave engines (warm chain, ~3 min): `octave_chain.py <engine> C4` after adding them to `curve_grid.LEVELS`.
+2. Collins cold re-solve of C1, C3, F1, ANT, one step at a time: `octave_chain.py collins2016 <step> --cold --jobs 2` (archive the warm file as `_warm.json` first, as `scripts/titration/finish_grids.sh` does). ~40 min per step.
 
 ## Single next step
 Find an admissible (RCR >= 10) raw heart titration curve: ask Dr. Beard for the lab's own isolated-heart inhibitor titrations, or get the paywalled Doussiere 1984 / Moreno-Sanchez 1991 / Gellerich PDFs into ~/Downloads.
