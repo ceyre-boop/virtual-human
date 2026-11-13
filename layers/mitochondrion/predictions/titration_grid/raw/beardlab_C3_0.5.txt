@@ -1,0 +1,1 @@
+SOLVER_HUNG: lsode did not finish; killed 2026-11-13 17:30 after 51-109 min (other points finished in minutes)

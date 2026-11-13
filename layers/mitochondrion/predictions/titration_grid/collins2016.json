@@ -1,0 +1,158 @@
+{
+ "ANT": {
+  "0.005": {
+   "jo2": 0.0002681864766,
+   "settled_rel_diff": 0.004308023710394771
+  },
+  "0.01": {
+   "jo2": 0.0004083171686,
+   "settled_rel_diff": 0.0030841034784741452
+  },
+  "0.02": {
+   "jo2": 0.0005906923796,
+   "settled_rel_diff": 0.0023160319097505107
+  },
+  "0.05": {
+   "jo2": 0.0008215912841,
+   "settled_rel_diff": 0.0023528353299384994
+  },
+  "0.1": {
+   "jo2": 0.0009484338404,
+   "settled_rel_diff": 0.0029067189323794674
+  },
+  "0.2": {
+   "jo2": 0.00103770582,
+   "settled_rel_diff": 0.003601532272412181
+  },
+  "0.5": {
+   "jo2": 0.001116727213,
+   "settled_rel_diff": 0.004034830482813669
+  }
+ },
+ "C1": {
+  "0.005": {
+   "jo2": 5.729259289e-05,
+   "settled_rel_diff": 4.877925503156723e-05
+  },
+  "0.01": {
+   "jo2": 0.0001138362771,
+   "settled_rel_diff": 0.0003534690436570074
+  },
+  "0.02": {
+   "jo2": 0.0002232530246,
+   "settled_rel_diff": 0.0016195372969652936
+  },
+  "0.05": {
+   "jo2": 0.0005032189866,
+   "settled_rel_diff": 0.009574155443839901
+  },
+  "0.1": {
+   "failed": "SOLVER_HUNG: lsode did not finish; killed 2026-11-13 17:30 after 51-109 min (other points finished in minutes)",
+   "jo2": null
+  },
+  "0.2": {
+   "jo2": 0.0009687919361,
+   "settled_rel_diff": 0.01331687323073296
+  },
+  "0.5": {
+   "failed": "SOLVER_HUNG: lsode did not finish; killed 2026-11-13 17:30 after 51-109 min (other points finished in minutes)",
+   "jo2": null
+  }
+ },
+ "C3": {
+  "0.005": {
+   "jo2": 1.477747418e-06,
+   "settled_rel_diff": 0.011683440478188612
+  },
+  "0.01": {
+   "jo2": 2.99725985e-06,
+   "settled_rel_diff": 0.010588206758249449
+  },
+  "0.02": {
+   "failed": "SOLVER_HUNG: lsode did not finish; killed 2026-11-13 17:30 after 51-109 min (other points finished in minutes)",
+   "jo2": null
+  },
+  "0.05": {
+   "jo2": 1.824499635e-05,
+   "settled_rel_diff": 0.009817469763429116
+  },
+  "0.1": {
+   "jo2": 0.001040467272,
+   "settled_rel_diff": 0.005621921186195736
+  },
+  "0.2": {
+   "jo2": 0.001101274707,
+   "settled_rel_diff": 0.004671028915222317
+  },
+  "0.5": {
+   "failed": "SOLVER_HUNG: lsode did not finish; killed 2026-11-13 17:30 after 51-109 min (other points finished in minutes)",
+   "jo2": null
+  }
+ },
+ "C4": {
+  "0.005": {
+   "jo2": 7.30862555e-06,
+   "settled_rel_diff": 3.980447459091257e-05
+  },
+  "0.01": {
+   "jo2": 1.460259048e-05,
+   "settled_rel_diff": 1.2570372376781726e-05
+  },
+  "0.02": {
+   "jo2": 2.915578381e-05,
+   "settled_rel_diff": 1.8919059202621852e-05
+  },
+  "0.05": {
+   "jo2": 7.265055188e-05,
+   "settled_rel_diff": 6.163132810603283e-05
+  },
+  "0.1": {
+   "jo2": 0.0001448384304,
+   "settled_rel_diff": 8.232828792115795e-05
+  },
+  "0.2": {
+   "jo2": 0.0002881606919,
+   "settled_rel_diff": 5.0706777193193075e-05
+  },
+  "0.5": {
+   "failed": "SOLVER_HUNG: lsode did not finish; killed 2026-11-13 17:30 after 51-109 min (other points finished in minutes)",
+   "jo2": null
+  }
+ },
+ "F1": {
+  "0.005": {
+   "jo2": 0.0002337567923,
+   "settled_rel_diff": 0.0032998031518590293
+  },
+  "0.01": {
+   "jo2": 0.0003105299144,
+   "settled_rel_diff": 0.004200376000876503
+  },
+  "0.02": {
+   "jo2": 0.0004119942011,
+   "settled_rel_diff": 0.005522412679414758
+  },
+  "0.05": {
+   "jo2": 0.0005830879829,
+   "settled_rel_diff": 0.007765870902499043
+  },
+  "0.1": {
+   "jo2": 0.0007307674201,
+   "settled_rel_diff": 0.009220971699966992
+  },
+  "0.2": {
+   "jo2": 0.0008781603423,
+   "settled_rel_diff": 0.00912223271096359
+  },
+  "0.5": {
+   "jo2": 0.001050879734,
+   "settled_rel_diff": 0.005775386853164091
+  }
+ },
+ "control": {
+  "1": {
+   "jo2": 0.00115501213,
+   "settled_rel_diff": 0.003553876096521998
+  }
+ }
+}

@@ -21,3 +21,23 @@ Step 1 of the engine-comparison request: run each open model as published, zero 
 1. The K&M 1996 paper (PMC1217747, open) and the K&Z 2001 paper, to curate the K&Z CellML from the authors' own equations. PMC blocks scripts; the Chrome extension must be reconnected or the PDF supplied.
 2. A Heiske 2017 supplement, if one exists (FEBS J, paywalled; the lab's page or the user's library login).
 3. A decision on whether a curated model counts as "published": any restoration of a missing equation must be written down per equation and cited, and the model labelled curated.
+
+## Gate 1 titration mapping (fixed 2026-11-13, before any scoring)
+One binding law per inhibitor (`TITRATION_PROTOCOL.md`); the fraction of activity left multiplies exactly one parameter of each engine. Defined in `scripts/titration_test.py` (`MAP`).
+
+| Inhibitor | Step | beard2005 (Python) | wu2007 (Python) | collins2016 (Octave, upstream 3ecca6b) | new Beard-lab model (Octave, de0d991) |
+|---|---|---|---|---|---|
+| rotenone | complex I | `C1` (complex I Vmax, Beard 2005) | `C1` (complex I Vmax, Wu 2007) | `ETC1Activity` (0.27496e-3) | `ETC1Activity` (0.00032482812) |
+| antimycin A | complex III | `C3` | `C3` | `ETC3_activity` (0.77134e-3) | `ETC3_activity` (0.0022456343) |
+| cyanide | complex IV | `C4` | `C4` | `ETC4_activity` (3.25e-3) | `ETC4_activity` (0.00335) |
+| oligomycin | ATP synthase | `F1` | `F1` | `J_F1F0ATPASE_im_to_matrix` (whole rate, k1_F1F0 term) | `J_F1F0ATPASE_im_to_matrix` (whole rate) |
+| CAT | ANT | `ANT` | `ANT` | `x_ANT` (0.50092) | `x_ANT` (0.19866854) |
+| mersalyl | Pi carrier | not mapped | not mapped | not mapped | not mapped |
+
+Mersalyl curves give CANNOT_VERIFY for every engine (no single Pi-carrier activity is scaled by any instrumented build).
+
+**Octave engines.** Built from the unmodified upstream `dXdT.m` by `scripts/beardlab/make_scaled.sh` and the same `sed` for Collins (`scripts/collins/build/dXdT_scaled.m`; six multiplier edits plus the function line, nothing else). Collins 2016 = beards-lab main at 3ecca6b (2026-07-24), the code before the 2026-11-11 revision; checked out with `git worktree` at `~/external/collins2016-src`. Each point is one state-3 solve under the reality-check conditions and solver (`scripts/titration/titration_point.m`, lsode rtol 1e-8; Beard-lab control reproduces its reality-check JO2 0.0011639341 exactly). A solve takes about 2 min, so the model is solved once on a fixed grid of activity left (1, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005; `scripts/titration/run_grid.sh`, results `predictions/titration_grid/`) and J(a)/J(1) is interpolated linearly in log a (`model/engine/octave_grid.py`). Below a = 0.005 the 0.005 value is held, and any fit reaching that region is flagged. This interpolation is a harness approximation, not a model change.
+
+**Speed (no accuracy traded).** Python engines: every steady-state solve is memoised on disk by its exact input (`model/engine/cache/titration/`, gitignored), and the Kd grid's activities are pre-solved in parallel across all cores, then curves are fit in parallel. A cached value is the stored result of the identical solve. Octave grid: points run 10 at a time and existing points are skipped on rerun. Delete the cache after changing an engine.
+
+**Grid holes (2026-11-13).** Six Octave solves hung (lsode still running after 51-109 min, where the other 66 finished in minutes) and were killed: new Beard-lab model C3 at 0.5; Collins C1 at 0.1 and 0.5, C3 at 0.02 and 0.5, C4 at 0.5. A step with any failed point is never interpolated across: it reports CANNOT_VERIFY. Usable steps now: new Beard-lab model C1, C4, F1, ANT; Collins F1, ANT. Re-solving the holes is open.

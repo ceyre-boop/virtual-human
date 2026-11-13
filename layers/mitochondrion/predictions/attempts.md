@@ -26,3 +26,8 @@ Reproduction (not a new candidate): the FIT_PLAN refit re-run on 2026-10-31; see
 ## 2026-11-13 — Rossignol PDF check (no scoring)
 - Looked in ~/Downloads for Rossignol 1999 (JBC 274:33426) and Rossignol 2000 (Biochem J 347:45). Not present. No curve admitted, nothing scored. Gate 1 verdict unchanged: CANNOT_VERIFY for every engine.
 - Stamp/usable() rewired to read the Gate 1 titration verdict instead of the 6/6 sanity screen. Not a model attempt; no parameters touched.
+
+## 2026-11-13 — Harness extension (no scoring; count unchanged)
+- Rossignol 1999 and 2000 read from PDF: heart RCR 5.1 +/- 1.2, both rejected (TITRATION_DATA.md, committed 1355cdf before any scoring).
+- collins2016 (upstream 3ecca6b) and the new Beard-lab model (de0d991) added to the titration harness via a fixed Octave activity grid; mapping in MODELS.md. Synthetic-curve plumbing check only (invented curve, kept out of the repo). 6 grid solves hung and were recorded as holes.
+- Harness speed-up: exact on-disk memo plus parallel pre-solve and fits. Nothing approximated for the Python engines.

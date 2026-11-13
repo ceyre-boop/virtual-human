@@ -5,3 +5,4 @@ __pycache__/
 Plans/
 catalog/raw/
 scripts/beardlab/build/
+model/engine/cache/titration/
