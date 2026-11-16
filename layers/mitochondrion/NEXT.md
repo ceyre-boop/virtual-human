@@ -1,5 +1,10 @@
 # NEXT
 
+## FIRST TASK next session (in order)
+1. **Complex IV level fix, both Octave engines (~3 min, 2 workers):** add 0.85, 0.65, 0.55 to `LEVELS` in `model/engine/curve_grid.py`, run `uv run python scripts/titration/octave_chain.py beardlab C4` and `... collins2016 C4` (warm chains skip existing levels), then rerun `scripts/titration_test.py` and confirm the C4 accuracy checks are <= 1e-3. Note it in MODELS.md and attempts.md, then commit.
+2. **Papers check:** look in `~/Downloads/mito-papers/` (list in `PAPERS_NEEDED.md`); screen, commit the admitted list, then score.
+3. Beard email: follow up politely only if there's no reply by Mon 2026-11-23.
+
 ## Done 2026-11-13
 - Rossignol 1999 / 2000 read: heart RCR 5.1 +/- 1.2 < 10, both rejected. No admitted curve.
 - Protocol amendment (before any scoring): pre-solved curve per step, held-out accuracy check, warm starts + multistability check, direct reference mode kept.
