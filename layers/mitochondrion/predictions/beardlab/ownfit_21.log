@@ -1,0 +1,19 @@
+warning: function /Users/taboost/Mitochondria-/scripts/beardlab/shims/ode15s.m shadows a core library function
+warning: called from
+    scripts/beardlab/run_own_fit.m at line 8 column 1
+
+i = 21
+    exp = 21
+    J_rmse = 1.9902
+    J_nrmse = 0.1775
+    J_data_mean = 11.212
+    n = 251
+    wall_s = 765.19
+    N_rmse = 0.097056
+    N_nrmse = 0.3465
+    N_n = 83
+
+ DLSODE-  Warning..internal T (=R1) and H (=R2) are
+       such that in the machine, T + H = T on the next step  
+       (H = step size). Solver will continue anyway
+      In above,  R1 =  0.6500000000000D+03   R2 =  0.4892360524156D-13

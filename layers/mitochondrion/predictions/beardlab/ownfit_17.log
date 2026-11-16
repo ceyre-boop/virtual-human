@@ -1,0 +1,15 @@
+warning: function /Users/taboost/Mitochondria-/scripts/beardlab/shims/ode15s.m shadows a core library function
+warning: called from
+    scripts/beardlab/run_own_fit.m at line 8 column 1
+
+i = 17
+    exp = 17
+    J_rmse = 4.4988
+    J_nrmse = 0.1425
+    J_data_mean = 31.568
+    n = 250
+    wall_s = 880.96
+    N_rmse = 0.1693
+    N_nrmse = 0.3322
+    N_n = 83
+
