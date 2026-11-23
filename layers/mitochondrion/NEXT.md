@@ -2,7 +2,7 @@
 
 ## FIRST TASK next session (in order)
 1. **Papers check:** look in `~/Downloads/mito-papers/` (list in `PAPERS_NEEDED.md`); screen, commit the admitted list, then score. Empty on 2026-11-23.
-2. **Beard follow-up:** no reply as of Mon 2026-11-23, so the polite follow-up is due. Send only with Colin's OK.
+2. **Beard follow-up: on hold (Colin, 2026-11-23).** First exhaust in-house work on what we have (test scrutiny, analysis, iterations), then one email with findings and a specific ask. Send only with Colin's OK.
 3. **Collins cold re-solve** of C1, C3, F1, ANT, one step at a time: `octave_chain.py collins2016 <step> --cold --jobs 2` (archive the warm file as `_warm.json` first, as `scripts/titration/finish_grids.sh` does). ~40 min per step; state the ETA first.
 
 ## Done 2026-11-23

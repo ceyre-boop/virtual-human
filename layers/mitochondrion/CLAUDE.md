@@ -36,4 +36,4 @@ Dr. Beard's unpublished paper (in review) lives in `~/private/beard/`, outside t
 **Max 2 parallel Octave/Python workers.** The Mac overheats above that (2026-11-13). One Octave state-3 solve is about 50 s warm-started, about 140 s cold. Pause long jobs (SIGSTOP) rather than kill them, and state an ETA before starting one.
 
 ## Status
-- Dr. Beard was emailed Fri 2026-11-13 asking for raw isolated-heart inhibitor titrations. Still no reply on Mon 2026-11-23, so the polite follow-up is due; it goes out only with Colin's OK.
+- Dr. Beard was emailed Fri 2026-11-13 asking for raw isolated-heart inhibitor titrations. Still no reply on Mon 2026-11-23. **Colin's call (2026-11-23): no follow-up yet.** First do everything possible with what we already have (scrutinise our own tests, analyse results, more iterations), then send one email with the findings and a specific ask. Not a search for more free data.
