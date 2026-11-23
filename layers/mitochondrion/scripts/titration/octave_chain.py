@@ -18,11 +18,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from model.engine.curve_grid import CHECK, levels  # noqa: E402
+from model.engine.curve_grid import checks, levels  # noqa: E402
 
 OUT = ROOT / "predictions" / "titration_grid"
 STATES = ROOT / "model" / "engine" / "cache" / "octave_states"
 TIMEOUT_WARM, TIMEOUT_COLD = 900, 1800
+# Octave curves are flat by 1e-5 (every engine and step changes <= 0.002 in J/J(1) from 1e-5 to 1e-6, 2026-11-23), so their
+# optional tail stops at 1e-6; the 1e-7 ... 1e-10 tail levels (amendment item 9) are solved for the Python engines only.
+OCTAVE_TAIL_MIN = 1e-6
 
 
 def solve(engine: str, key: str, a: float, xin: Path | None, xout: Path, timeout: int) -> dict:
@@ -49,7 +52,7 @@ def main() -> None:
     prev = STATES / f"{engine}_{key}_1.0.txt"
     if "1.0" not in res:
         res["1.0"] = {**solve(engine, key, 1.0, None, prev, TIMEOUT_COLD), "start": "cold"}
-    grid = sorted(set(levels(key)) | set(CHECK), reverse=True)
+    grid = sorted((a for a in set(levels(key)) | set(checks(key)) if a >= OCTAVE_TAIL_MIN), reverse=True)
     todo = [a for a in grid
             if a != 1.0 and (repr(a) not in res or res[repr(a)].get("jo2") is None)]
     if cold:  # independent solves: run them in parallel (--jobs N, default 2)

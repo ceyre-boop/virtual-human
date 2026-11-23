@@ -51,3 +51,25 @@ about 1e-3 of activity, so the true model failed its own **noise-free** curve (b
 That is one fitter artifact, not noise, binding law or residual rate, so the triggers are not acted on as written.
 Fix: protocol amendment item 7 (window down to max dose x 1e-6). Run 2 uses the same rules, data, seed and designs
 with the widened window; its decisions are the ones applied. The Morrison grid's K range follows the same window.
+
+## Deviation 2, 2026-11-23 (after an independent review of run 2, before run 3)
+A fresh-context review (read-only, nothing run) found that run 2's separations partly rest on numerical limits, not models:
+1. **Unfinished tails.** Five Python curves were still falling at the lowest solved level 1e-6 (beard2005 complex I 0.356,
+   ATP synthase 0.144, complex III 0.060; wu2007 ATP synthase 0.501, complex I 0.178). Held flat below it, they can never
+   reach their own plateau, which alone made e.g. wu2007 fail every oligomycin truth. Fix: optional tail 1e-7 ... 1e-10
+   (Python engines; Octave curves are flat by 1e-5 and stop at 1e-6). Protocol amendment item 9.
+2. **Kd window vs each curve's floor.** The lower end now uses the curve's own floor, not a global 1e-6 (amendment 7 revised);
+   fits that put the top dose below a candidate's floor are flagged and reported.
+3. **Unprobed cliff.** The new Beard-lab model's complex III falls 0.674 -> 0.044 between 0.014 and 0.01, where no check level
+   sits. Fix: levels 0.013 / 0.011 and a held-out check at 0.012 for complex III on every engine (amendment item 9); the new
+   Beard-lab model's cliff levels are also solved from cold starts to test for hysteresis there (amendment rule 4).
+4. **Exploratory "E known" fit capped K at 1e3**, inflating that row. Fix: same K range as the protocol fit.
+5. **Reporting:** "activity at half-drop" is now computed (`a_half`: J/J(1) = 0.5; `a_half_drop`: half-way to the floor) and
+   stored; calls within 0.005 of the pass mark are listed; the Morrison discrimination cost is given in numbers; robustness
+   claims are qualified by design; the fitter check also covers the batched path and Kd.
+Provenance of run 1: code = `scripts/test_scrutiny.py` as in aade0f0 with `T.kd_grid(I)` replaced by
+`np.median(I[I > 0]) * np.logspace(-3, 3, 400)` and the Morrison `Ks` by `med * np.logspace(-3, 3, 121)`, run against
+`titration_test.best_kd` as at e4ddbaf. Plan inputs not followed in runs 1-2: Collins complex I/III, ATP synthase and ANT
+could not be used even as provisional (their warm grids lack five levels); they enter in run 3 from the cold re-solve.
+Mechanism wording of deviation 1, corrected: the 95%-drop dose lands deep in the curve's tail, beyond the window.
+Run 3 uses the same rules, designs and seed; its decisions are the ones applied.

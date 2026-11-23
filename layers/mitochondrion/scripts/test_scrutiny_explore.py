@@ -29,8 +29,9 @@ for s in S.STEPS:
                 I = S.doses(S.i_max(tc, law), d); y = tc(law(I)); row = {}
                 for c, cf in cands.items():
                     f = lambda lk: float(np.sqrt(np.mean((cf(S.a_morrison(I, 10 ** lk, r)) - y) ** 2)))
-                    g = np.linspace(-6, 3, 361); j = int(np.argmin([f(x) for x in g]))
-                    row[c] = float(minimize_scalar(f, bounds=(g[max(j-1,0)], g[min(j+1,360)]), method="bounded").fun)
+                    kg = S.T.kd_grid(I, S.floor_of(cf))  # same K range as the protocol fit (review 2026-11-23: was capped at 1e3)
+                    g = np.linspace(np.log10(kg[0]), np.log10(kg[-1]), len(kg)); j = int(np.argmin([f(x) for x in g]))
+                    row[c] = float(minimize_scalar(f, bounds=(g[max(j-1,0)], g[min(j+1,len(g)-1)]), method="bounded").fun)
                 out["known_E"][k][t] = row
 (ROOT / "predictions" / "test_scrutiny" / "explore.json").write_text(json.dumps(out, indent=1))
 

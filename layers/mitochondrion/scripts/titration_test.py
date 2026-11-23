@@ -96,7 +96,7 @@ def grid_curves(name: str, conds: list[dict], pool) -> dict:
     for c in conds:
         for p in pars:
             k = f"{p}|{_cond_key(c)}"
-            want = {repr(a) for a in set(G.levels(p)) | set(G.CHECK)}
+            want = {repr(a) for a in set(G.levels(p)) | set(G.checks(p))}
             if not want <= set(cache.get(k, {})):
                 cache[k] = G.python_points(get_engine(name), p, c, pool, cache.get(k))
             out[(p, _cond_key(c))] = G.from_points(cache[k], p)
@@ -105,17 +105,17 @@ def grid_curves(name: str, conds: list[dict], pool) -> dict:
     return out
 
 
-def kd_grid(I: np.ndarray) -> np.ndarray:
-    """Kd search grid (protocol amendment item 7, 2026-11-23): from max(I) * A_LOG_MIN, where the top dose reaches
-    the lowest solved activity, up to 1e3 * median nonzero I; same density as the original 400 points over 6 decades.
+def kd_grid(I: np.ndarray, floor: float = G.A_LOG_MIN) -> np.ndarray:
+    """Kd search grid (protocol amendment item 7, 2026-11-23): from max(I) * floor, where the top dose reaches the
+    curve's lowest solved activity, up to 1e3 * median nonzero I; same density as the original 400 points over 6 decades.
     The original lower end (1e-3 * median) excluded the true Kd of strongly thresholded models (TEST_SCRUTINY.md)."""
-    lo = np.log10(np.max(I) * G.A_LOG_MIN)
+    lo = np.log10(np.max(I) * floor)
     hi = np.log10(np.median(I[I > 0]) * 1e3)
     return np.logspace(lo, hi, int(np.ceil((hi - lo) * 399 / 6)) + 1)
 
 
 def best_kd(I: np.ndarray, y: np.ndarray, curve_of_a) -> tuple[float, float]:
-    grid = kd_grid(I)
+    grid = kd_grid(I, getattr(curve_of_a, "floor", G.A_LOG_MIN))
 
     def err(kd):
         m = curve_of_a(1.0 / (1.0 + I / kd))

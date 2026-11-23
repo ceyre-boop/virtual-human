@@ -109,10 +109,19 @@ def doses(imax: float, design: str) -> np.ndarray:
 
 
 # ---------- fits ----------
+def floor_of(cand) -> float:
+    return getattr(cand, "floor", G.A_LOG_MIN)
+
+
+def below_floor(I: np.ndarray, kd: np.ndarray, cand) -> np.ndarray:
+    """Per row: does the fit put the top dose below the candidate's lowest solved activity (value held there)?"""
+    return 1.0 / (1.0 + np.max(I) / kd) < floor_of(cand)
+
+
 def fit_simple(I: np.ndarray, Y: np.ndarray, cand) -> tuple[np.ndarray, np.ndarray]:
     """Vectorised copy of titration_test.best_kd over replicate rows of Y (R, n). Returns (kd, rmse) per row."""
     Y = np.atleast_2d(Y)
-    grid = T.kd_grid(I)
+    grid = T.kd_grid(I, floor_of(cand))
     M = cand(1.0 / (1.0 + I[None, :] / grid[:, None]))              # (400, n)
     errs = np.sqrt(np.mean((M[None, :, :] - Y[:, None, :]) ** 2, axis=2))  # (R, 400)
     i = np.argmin(errs, axis=1)
@@ -136,7 +145,7 @@ def fit_morrison(I: np.ndarray, y: np.ndarray, cand) -> dict:
     """Kd and E both fitted (one data row). Grid over (K, E incl. 0) then Nelder-Mead in log space; the protocol
     fit (E = 0) is included, so this can only match or beat it."""
     med = np.median(I[I > 0])
-    kg = T.kd_grid(I)
+    kg = T.kd_grid(I, floor_of(cand))
     Ks = np.geomspace(kg[0], kg[-1], 121)
     Es = np.concatenate([[0.0], med * np.logspace(-3, 3, 61)])
     KK, EE = np.meshgrid(Ks, Es, indexing="ij")
@@ -158,9 +167,19 @@ def fit_morrison(I: np.ndarray, y: np.ndarray, cand) -> dict:
 
 
 def verify_fitter(curves, rng) -> float:
-    """Vectorised fit must reproduce titration_test.best_kd exactly (plan: max |dRMSE| <= 1e-9)."""
+    """Vectorised fit must reproduce titration_test.best_kd exactly (plan: max |dRMSE| <= 1e-9), on single rows and on
+    one 50-row batch per case (the batched path is what D1/D2 use); Kd is compared too."""
     keys = list(curves)
     worst = 0.0
+    for _ in range(20):
+        tk, ck = keys[rng.integers(len(keys))], keys[rng.integers(len(keys))]
+        tr, ca = curves[tk]["curve"], curves[ck]["curve"]
+        I = doses(i_max(tr, lambda I: a_simple(I, 1.0)), "LG"[rng.integers(2)])
+        Y = tr(a_simple(I, 1.0))[None, :] + np.c_[np.zeros(50), rng.normal(0, 0.05, (50, len(I) - 1))]
+        kd_v, r_v = fit_simple(I, Y, ca)
+        for k in range(50):
+            kd_ref, r_ref = T.best_kd(I, Y[k], ca)
+            worst = max(worst, abs(float(r_v[k]) - r_ref), abs(float(kd_v[k]) - kd_ref) / kd_ref)
     for _ in range(100):
         tk, ck = keys[rng.integers(len(keys))], keys[rng.integers(len(keys))]
         tr, ca = curves[tk]["curve"], curves[ck]["curve"]
@@ -169,8 +188,22 @@ def verify_fitter(curves, rng) -> float:
         y = tr(law(I)) + np.r_[0.0, rng.normal(0, 0.05, len(I) - 1)]
         kd_ref, r_ref = T.best_kd(I, y, ca)
         kd_v, r_v = fit_simple(I, y, ca)
-        worst = max(worst, abs(float(r_v[0]) - r_ref))
+        worst = max(worst, abs(float(r_v[0]) - r_ref), abs(float(kd_v[0]) - kd_ref) / kd_ref)
     return worst
+
+
+def shape_facts(c) -> dict:
+    """a_half: activity where J/J(1) first falls to 0.5 (None if it never does down to the floor);
+    a_half_drop: activity where J/J(1) has made half of its drop to its floor value. Both by bisection on the curve."""
+    y_floor = float(c(c.floor))
+    aa = np.logspace(0, np.log10(c.floor), 4000)
+    y = c(aa)
+
+    def cross(level):
+        k = int(np.argmax(y <= level))
+        return None if y[k] > level else float(aa[k])
+    return {"floor": c.floor, "y_at_floor": y_floor, "a_half": cross(0.5), "a_half_drop": cross(1 - (1 - y_floor) / 2),
+            "tail_slope_last_decade": float(c(c.floor * 10) - y_floor) if c.floor < 1e-4 else None}
 
 
 # ---------- checks ----------
@@ -184,8 +217,7 @@ def main() -> None:
     simple = lambda I: a_simple(I, 1.0)  # noqa: E731
     res = {"plan": "TEST_SCRUTINY_PLAN.md", "seed": SEED, "reps": REPS, "pass_mark": PASS,
            "fitter_check_max_abs_drmse": worst,
-           "curves": {f"{e}/{s}": {"provisional": v["provisional"], "check": v["check"],
-                                   "floor": v["curve"].floor, "y_at_floor": float(v["curve"](v["curve"].floor))}
+           "curves": {f"{e}/{s}": {"provisional": v["provisional"], "check": v["check"], **shape_facts(v["curve"])}
                       for (e, s), v in curves.items()},
            "D1": {}, "D2": {}, "D3": {}, "D4": {}}
     for s in STEPS:
@@ -199,7 +231,9 @@ def main() -> None:
                 tc = curves[(tr, s)]["curve"]
                 I = doses(i_max(tc, simple), design)
                 y = tc(simple(I))
-                d1["noise_free"][tr] = {c: float(fit_simple(I, y, cf)[1][0]) for c, cf in cands.items()}
+                fits = {c: fit_simple(I, y, cf) for c, cf in cands.items()}
+                d1["noise_free"][tr] = {c: float(f[1][0]) for c, f in fits.items()}
+                d1.setdefault("below_floor", {})[tr] = [c for c, f in fits.items() if bool(below_floor(I, f[0], cands[c])[0])]
                 d1["noisy_pass_rate"][tr] = {}
                 for sg in SIGMAS:
                     Y = y[None, :] + np.c_[np.zeros(REPS), rng.normal(0, sg, (REPS, len(I) - 1))]
@@ -258,6 +292,9 @@ def main() -> None:
     cn_trig = [f"{tag}/{tr}" for tag, d in res["D3"].items() if tag.startswith("C4/")
                for tr, row in d["1.0"].items() if row[tr]["simple_rmse"] > PASS]
     d4_flag = [f"{tag}/{b}/{tr}" for tag, d in res["D4"].items() for b, row in d.items() for tr, v in row.items() if v > PASS]
+    res["near_pass_mark"] = sorted(f"{tag} truth={tr} cand={c}: {v:.4f}" for tag, d in res["D1"].items()
+                                   for tr, row in d["noise_free"].items() for c, v in row.items()
+                                   if c != tr and abs(v - PASS) <= 0.005)
     res["decisions"] = {"D2_too_strict": d2_fail, "D2_rule_triggered": bool(d2_fail),
                         "D3_triggered_tight": d3_trig, "D3_rule_triggered": bool(d3_trig),
                         "D3_cyanide_triggered_at_1": cn_trig, "D4_flagged": d4_flag}
