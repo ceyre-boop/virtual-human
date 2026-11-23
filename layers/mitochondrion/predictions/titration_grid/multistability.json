@@ -57,9 +57,9 @@
   "hung_cold_points": []
  },
  "beardlab/C3": {
-  "compared": 6,
-  "max_abs_diff": 0.00029944649565905035,
-  "multistable_flag": false,
+  "compared": 9,
+  "max_abs_diff": 0.5806094440779794,
+  "multistable_flag": true,
   "rows": [
    {
     "a": 0.005,
@@ -102,6 +102,33 @@
     "warm_rel": 0.9736253685734738,
     "abs_diff": 0.00029944649565905035,
     "warm_start": "warm"
+   },
+   {
+    "a": 0.013,
+    "cold_rel": 0.06528760479473932,
+    "warm_rel": 0.6458970488727187,
+    "abs_diff": 0.5806094440779794,
+    "warm_start": "warm",
+    "source": "cliff_cold",
+    "cold_settled_rel_diff": 0.016000816203375918
+   },
+   {
+    "a": 0.012,
+    "cold_rel": 0.05744407846402018,
+    "warm_rel": 0.05750421103292973,
+    "abs_diff": 6.013256890955105e-05,
+    "warm_start": "warm",
+    "source": "cliff_cold",
+    "cold_settled_rel_diff": 0.01473192041085436
+   },
+   {
+    "a": 0.011,
+    "cold_rel": 0.05045405604228766,
+    "warm_rel": 0.050473007097337985,
+    "abs_diff": 1.8951055050326485e-05,
+    "warm_start": "warm",
+    "source": "cliff_cold",
+    "cold_settled_rel_diff": 0.013768565140972628
    }
   ],
   "hung_cold_points": [

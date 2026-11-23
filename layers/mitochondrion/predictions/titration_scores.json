@@ -3,6 +3,43 @@
  "mode": "grid",
  "admitted_curves": 0,
  "models": {
+  "collins2016": {
+   "model_only_respiration_vs_activity_left": {
+    "complexI": "no curve: {'why': 'flagged, cold re-solve deferred'}",
+    "complexIII": "no curve: {'why': 'flagged, cold re-solve deferred'}",
+    "complexIV": {
+     "1.0": 1.0,
+     "0.5": 0.608,
+     "0.2": 0.2495,
+     "0.1": 0.1254,
+     "0.05": 0.0629,
+     "0.02": 0.0252
+    },
+    "atpsynthase": "no curve: {'why': 'flagged, cold re-solve deferred'}",
+    "ant": "no curve: {'why': 'flagged, cold re-solve deferred'}"
+   },
+   "grid_checks": {
+    "ANT|{}": {
+     "why": "flagged, cold re-solve deferred"
+    },
+    "C1|{}": {
+     "why": "flagged, cold re-solve deferred"
+    },
+    "C3|{}": {
+     "why": "flagged, cold re-solve deferred"
+    },
+    "C4|{}": {
+     "check_max_abs_err": 0.00018046232996599826,
+     "check_ok": true,
+     "floor": 1e-06
+    },
+    "F1|{}": {
+     "why": "flagged, cold re-solve deferred"
+    }
+   },
+   "curves": [],
+   "data_verdict": "CANNOT_VERIFY"
+  },
   "beard2005": {
    "model_only_respiration_vs_activity_left": {
     "complexI": {
@@ -50,17 +87,17 @@
     "ANT|{}": {
      "check_max_abs_err": 0.0001274386682797446,
      "check_ok": true,
-     "floor": 1e-06
+     "floor": 1e-10
     },
     "C1|{}": {
      "check_max_abs_err": 2.964877541677957e-05,
      "check_ok": true,
-     "floor": 1e-06
+     "floor": 1e-10
     },
     "C3|{}": {
      "check_max_abs_err": 7.451236876776512e-05,
      "check_ok": true,
-     "floor": 1e-06
+     "floor": 1e-07
     },
     "C4|{}": {
      "check_max_abs_err": 0.0006376083297147672,
@@ -70,7 +107,7 @@
     "F1|{}": {
      "check_max_abs_err": 0.00011465311834291114,
      "check_ok": true,
-     "floor": 1e-06
+     "floor": 1e-10
     }
    },
    "curves": [],
@@ -123,12 +160,12 @@
     "ANT|{}": {
      "check_max_abs_err": 0.0001537645938863852,
      "check_ok": true,
-     "floor": 1e-06
+     "floor": 1e-10
     },
     "C1|{}": {
      "check_max_abs_err": 0.00012269737506509504,
      "check_ok": true,
-     "floor": 1e-06
+     "floor": 1e-10
     },
     "C3|{}": {
      "check_max_abs_err": 0.0004761851027876851,
@@ -143,44 +180,7 @@
     "F1|{}": {
      "check_max_abs_err": 8.977655006958685e-06,
      "check_ok": true,
-     "floor": 1e-06
-    }
-   },
-   "curves": [],
-   "data_verdict": "CANNOT_VERIFY"
-  },
-  "collins2016": {
-   "model_only_respiration_vs_activity_left": {
-    "complexI": "no curve: {'why': 'flagged, cold re-solve deferred'}",
-    "complexIII": "no curve: {'why': 'flagged, cold re-solve deferred'}",
-    "complexIV": {
-     "1.0": 1.0,
-     "0.5": 0.608,
-     "0.2": 0.2495,
-     "0.1": 0.1254,
-     "0.05": 0.0629,
-     "0.02": 0.0252
-    },
-    "atpsynthase": "no curve: {'why': 'flagged, cold re-solve deferred'}",
-    "ant": "no curve: {'why': 'flagged, cold re-solve deferred'}"
-   },
-   "grid_checks": {
-    "ANT|{}": {
-     "why": "flagged, cold re-solve deferred"
-    },
-    "C1|{}": {
-     "why": "flagged, cold re-solve deferred"
-    },
-    "C3|{}": {
-     "why": "flagged, cold re-solve deferred"
-    },
-    "C4|{}": {
-     "check_max_abs_err": 0.00018046232996599826,
-     "check_ok": true,
-     "floor": 1e-06
-    },
-    "F1|{}": {
-     "why": "flagged, cold re-solve deferred"
+     "floor": 1e-10
     }
    },
    "curves": [],
@@ -196,14 +196,7 @@
      "0.05": 0.3654,
      "0.02": 0.1943
     },
-    "complexIII": {
-     "1.0": 1.0,
-     "0.5": 0.993,
-     "0.2": 0.9736,
-     "0.1": 0.9441,
-     "0.05": 0.8924,
-     "0.02": 0.765
-    },
+    "complexIII": "no curve: {'why': 'flagged, cold re-solve deferred'}",
     "complexIV": {
      "1.0": 1.0,
      "0.5": 0.6115,
@@ -241,9 +234,7 @@
      "floor": 1e-06
     },
     "C3|{}": {
-     "check_max_abs_err": 0.00019993482198943369,
-     "check_ok": true,
-     "floor": 1e-06
+     "why": "flagged, cold re-solve deferred"
     },
     "C4|{}": {
      "check_max_abs_err": 0.00018559920731493762,
@@ -260,5 +251,5 @@
    "data_verdict": "CANNOT_VERIFY"
   }
  },
- "seconds": 3.8
+ "seconds": 0.1
 }

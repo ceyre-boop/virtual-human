@@ -1,65 +1,134 @@
-# Scrutiny of the Gate 1 titration test: results (2026-11-23)
+# Scrutiny of the Gate 1 titration test: results (2026-11-23, run 3)
 
-> **Superseded, being redone (run 3).** An independent review found that some separations below come from numerical limits (unfinished curve tails at 1e-6, an unprobed complex III cliff, a capped K in the exploration). See `TEST_SCRUTINY_PLAN.md`, Deviation 2. Section 2's algebra and the fitter fix (section 1) stand; the counts will change.
+Plan `TEST_SCRUTINY_PLAN.md`: committed e4ddbaf before any result. Deviation 1 was logged in aade0f0 before run 2.
+Deviation 2, after an independent review, was logged in 902e758 before run 3.
 
-Plan: `TEST_SCRUTINY_PLAN.md` (committed e4ddbaf before any result, deviation logged aade0f0 before run 2).
-Everything is **model-vs-model on synthetic curves**: no measured data read or scored, no model parameter changed.
-Script `scripts/test_scrutiny.py` (results `predictions/test_scrutiny/results.json`; run 1 kept as
-`results_run1_window_1e-3.json`). Exploratory, outside the plan: `scripts/test_scrutiny_explore.py` (`explore.json`).
-Curves: beard2005, wu2007, new Beard-lab model on all 5 steps; collins2016 on complex IV only (its other four warm
-grids lack five levels and are flagged; they come back after the cold re-solve, and this analysis is rerun then).
+Everything here is **model-vs-model on synthetic curves**. No measured data was read or scored, and no model parameter
+changed.
+- Main script: `scripts/test_scrutiny.py` -> `predictions/test_scrutiny/results.json`. Runs 1-2 are superseded; run 1 is
+  kept as `results_run1_window_1e-3.json`.
+- Exploratory, outside the plan: `scripts/test_scrutiny_explore.py` -> `explore.json`.
+- The vectorised fitter reproduces the protocol fitter exactly, on single rows and on 50-row batches, for both RMSE and
+  Kd (maximum difference 0.0).
 
-## 1. Our fitter could fail a correct model (fixed: protocol amendment 7)
-Run 1 fired D2, D3 and D4 at once. The single cause: the Kd search ran only down to 1e-3 x the median dose. Models whose
-respiration only falls below about 1e-3 of activity have their true Kd below that window, so the **true model failed its
-own noise-free curve** (beard2005 complex I 0.36, ATP synthase 0.62; wu2007 ATP synthase 0.37). Kd is not a model claim,
-so the window must not decide a verdict. Amendment 7 widens it to max dose x 1e-6 (the lowest solved activity).
-Run 2 (same rules, seed and designs): no rule fires.
+**Curves used in run 3:**
+- beard2005 and wu2007: all five steps. Their tails are now solved down to 1e-10 where the solves succeed.
+- New Beard-lab model: complex I, complex IV, ATP synthase and ANT.
+- collins2016: complex IV only.
 
-## 2. With Kd free, the test cannot see reserve capacity on most steps (the big one)
-If respiration depends hyperbolically on a step's activity, J(a) = a(1 + c)/(a + c), then under the one-site law
-a = 1/(1 + I/Kd) the dose curve is J(I) = 1/(1 + I/Kd') with Kd' = Kd(1 + c)/c: **an exact hyperbola again**. Any
-reserve (any c) is absorbed into Kd. So the protocol's sentence "a model with 90% threshold cannot be rescued by choosing
-Kd" is false for such steps (corrected in the protocol). Measured on our curves, with the null candidate
-"proportional" (m = a, the step holds all the control):
+**Held out**, because they are flagged for multistability (protocol rule 4):
+- New Beard-lab model, complex III (see section 3).
+- Collins, complex I, complex III, ATP synthase and ANT. Their cold re-solve is still running.
 
-| Step (inhibitor) | Activity at half-drop: B05 / W07 / BLm (C16) | Null "all control" passes (noise-free, L / G) | Pairs separable / one-way / not (L; G) |
+## 1. Three numerical problems in our own harness, found and fixed before any data
+1. **Kd window (found in run 1).** The search only went down to 1e-3 x the median dose. A correct, strongly thresholded
+   model therefore failed its own noise-free curve (RMSE up to 0.62).
+   - Fix (amendment 7): the window now reaches down to the top dose x the curve's own floor.
+2. **Unfinished tails (found by the review).** Five Python curves were still falling at the lowest solved level, 1e-6.
+   For example, beard2005 complex I was at 0.356 and wu2007 ATP synthase at 0.501. Held flat below 1e-6, these curves
+   could never reach their own plateau, and that alone produced several of run 2's "separations".
+   - Fix (amendment 9): an optional tail down to 1e-10.
+   - ATP synthase now plateaus at the leak level (beard2005 0.115, wu2007 0.361).
+   - Complex I is still falling at 1e-10 in both models (0.088 and 0.108).
+3. **Unprobed cliff (found by the review).** See section 3.
+   - Fix (amendment 9): complex III gets levels 0.013 and 0.011, plus a fourth check level at 0.012.
+
+## 2. With Kd free, the test cannot see reserve capacity
+Suppose respiration depends hyperbolically on a step's activity: J(a) = a(1 + c)/(a + c). Under the one-site law
+a = 1/(1 + I/Kd), the dose curve is then exactly J(I) = 1/(1 + I/Kd'), with Kd' = Kd(1 + c)/c. Any reserve (any value of
+c) is absorbed into Kd.
+
+So the protocol sentence "a model with 90% threshold cannot be rescued by choosing Kd" is false for such steps. It has
+been corrected in the protocol.
+
+On our curves (noise-free, both dose designs):
+
+| Step (inhibitor) | a_half: activity where respiration halves (B05 / W07 / BLm / C16) | Null "all control" passes, L / G | Pairs: separable / one-way / not, L; G |
 |---|---|---|---|
-| Complex I (rotenone) | 1.5e-4 / 0.014 / 0.091 | 1 of 3 / 1 of 3 | 0/2/1; **2/1/0** |
-| Complex III (antimycin) | 3.4e-3 / 0.11 / 0.013 | 2 of 3 / 1 of 3 | **2/0/1; 2/0/1** |
-| Complex IV (cyanide) | 6.4e-3 / 0.020 / 0.40 (0.41) | **4 of 4 / 4 of 4** | **0/0/6; 0/1/5** |
-| ATP synthase (oligomycin) | 1.2e-4 / 1.3e-5 / 0.077 | **3 of 3 / 3 of 3** | 0/2/1; 0/2/1 |
-| ANT (CAT) | 0.50 / 0.37 / 0.054 | 2 of 3 / 3 of 3 | 0/2/1; 0/1/2 |
+| Complex I (rotenone) | 1.1e-5 / 6.8e-3 / 0.090 / flagged | 3 of 3 / 1 of 3 | 0/0/3; **2**/0/1 |
+| Complex III (antimycin) | 2.7e-3 / 0.096 / flagged / flagged | 2 of 2 / 1 of 2 | 0/0/1; 0/0/1 |
+| Complex IV (cyanide) | 5.8e-3 / 0.017 / 0.40 / 0.41 | **4 of 4 / 4 of 4** | 0/0/6; 0/2/4 |
+| ATP synthase (oligomycin) | 7.1e-5 / 9.7e-7 / 0.065 / flagged | 2 of 3 / 2 of 3 | 0/2/1; 0/2/1 |
+| ANT (CAT) | 0.43 / 0.15 / 0.049 / flagged | 2 of 3 / 3 of 3 | 0/2/1; 0/1/2 |
+| **All** | | **24 of 30 curves** | **2 / 9 / 21 of 32 pairs** |
 
-Example: in beard2005, respiration halves only at 0.64% of complex IV activity (about 150-fold reserve), yet the
-"all control" curve fits its cyanide titration within RMSE 0.016-0.023. **A cyanide titration cannot separate any of the
-four models**, and oligomycin and CAT titrations cannot rule out "this step holds all the control" for any model.
-What the current test can do (robust at noise sigma = 0.05, cross pass rate 0-6%): tell the new Beard-lab model from
-beard2005 and wu2007 on **rotenone** (log-spaced doses) and **antimycin**; catch wu2007 on oligomycin and CAT when the
-truth looks like beard2005 or the new Beard-lab model.
+**Example.** In beard2005, respiration halves only when complex IV is cut to 0.58% of its activity, about a 170-fold
+reserve. Yet the "all control" curve fits its cyanide titration within RMSE 0.016-0.023.
 
-## 3. What would restore the test (exploratory, outside the plan)
-| Data available (noise-free, all steps and both designs) | Model pairs (of 36): separable / one-way / not | Null "all control" passes (of 32 curves) |
+Reserves this large come from the models themselves. Before respiration halves:
+- complex I in beard2005 must fall about 90,000-fold;
+- ATP synthase in wu2007 must fall about a million-fold.
+
+**What the current test can still do.** These calls have a noise-free RMSE above 0.10, with at most 4% of the
+sigma = 0.05 replicates passing:
+- **Rotenone, log-spaced doses only:** tells the new Beard-lab model from beard2005 and wu2007 (RMSE 0.12-0.20). With
+  linear doses, no pair separates.
+- **Oligomycin (both designs) and CAT (linear doses):** one-way only. wu2007 fails curves made by beard2005 or by the new
+  Beard-lab model (0.12-0.21), but the reverse passes. With log-spaced CAT doses, wu2007 fails only against the new
+  Beard-lab model. The difference is wu2007's high leak floor (0.36, against 0.12 and 0.05), so these calls test leak,
+  not reserve.
+
+**Fragile calls,** within 0.005 of the pass mark:
+- CAT, wu2007 truth: new Beard-lab model 0.0994 and the null 0.1022 (linear doses); the null 0.0960 (log-spaced).
+- Cyanide, wu2007 truth: new Beard-lab model 0.0984 and Collins 0.1010 (log-spaced).
+- Oligomycin, wu2007 truth: new Beard-lab model 0.0965 (log-spaced).
+
+One cyanide call (wu2007 truth, beard2005 candidate, log-spaced doses) puts the top dose below the candidate's floor. It
+is flagged.
+
+## 3. The new Beard-lab model looks bistable under complex III inhibition
+Solves at the new levels, J/J(1), warm-started (descending) and cold-started:
+
+| a (complex III left) | warm | cold | cold still moving over its last 300 s |
+|---|---|---|---|
+| 0.013 | 0.646 | 0.065 | 1.6% |
+| 0.012 | 0.058 | 0.057 | 1.5% |
+| 0.011 | 0.050 | 0.050 | 1.4% |
+
+Between 1.4% and 1.2% of complex III activity, the model switches between a high-respiration state and a
+low-respiration state. At 1.3%, which state it reaches depends on where it starts.
+
+Consequences:
+- Rule 4 flags the step (difference 0.58, limit 0.001). It now needs a cold-only re-solve, so it is CANNOT_VERIFY and
+  out of run 3.
+- The antimycin separations reported in run 2 rested on the warm branch of this fold.
+- Collins complex III, its predecessor, was already flagged for the same kind of jump (warm 0.75 against cold 0.016 at
+  a = 0.05).
+
+The cold solves are not fully settled when the driver stops, so "bistable" is the likely reading, not yet a proven one.
+
+## 4. What would restore the test (exploratory, outside the plan)
+| Data available (noise-free, all steps, both designs) | Pairs (of 32): separable / one-way / not | Null "all control" passes (of 30) |
 |---|---|---|
-| Respiration vs dose only, Kd free (current protocol) | 6 / 11 / 19 | 24 |
-| + binding-site concentration known (tight binding, E/K 10; 100) | 9 / 17 / 10; 9 / 16 / 11 | 21; 18 |
-| **+ the target's own activity measured at each dose, same prep (paired)** | **31 / 2 / 3** | **6** (complex IV of the new Beard-lab model and Collins, whose curves really are near proportional; ANT of beard2005) |
+| Respiration vs dose only, Kd free (current protocol) | 2 / 9 / 21 | 24 |
+| + binding-site concentration known (tight binding, E/K 10; 100) | 2 / 18 / 12; 3 / 18 / 11 | 25; 22 |
+| **+ the target's own activity measured at each dose, same prep (paired)** | **26 / 2 / 4** | **6** |
 
-Paired curves (the classic threshold-plot design: respiration against the measured fraction of enzyme activity left)
-remove the free Kd, and with it the absorption. Written into the protocol as **proposed amendment 8, not active**: it
-depends on whether activity assays in disrupted mitochondria stand in for activity in the coupled prep
-(`CAPACITY_FACTS.md` caveat (d)), which is a question for Dr. Beard.
+Paired curves plot respiration against the measured fraction of enzyme activity left, the classic threshold-plot design.
+They remove the free Kd, and with it the absorption.
 
-## 4. Pass mark, binding law, residual rate (plan rules D2-D4, run 2)
-- **D2 pass mark 0.10: kept.** True model passes 100% at sigma 0.02 and 0.05, about 70% at sigma 0.10 (too strict only if
-  point noise reaches ~10% of the uninhibited rate). Noise erodes separation: e.g. complex I, new Beard-lab truth, wu2007
-  passes 3% (G) to 41% (L) of noisy replicates.
-- **D3 binding law: not triggered** (true model's worst RMSE at E/K = 10: 0.092, complex IV linear design). At E/K = 100
-  the protocol law fails a correct model on every step (0.11-0.19). Whether E/K ~ 100 is real for CAT or antimycin was not
-  looked up: open risk, a question for Dr. Beard. Fitting E as well (Morrison) recovers the true model exactly but
-  separates slightly fewer pairs.
-- **D4 residual rate: harmless** (inhibitor-insensitive rate 2-5% gives self RMSE <= 0.026).
+The 6 null passes that remain are real. Complex IV in the new Beard-lab model and in Collins is close to proportional
+(a_half 0.40-0.41), and so is ANT in beard2005.
+
+This is written into the protocol as **proposed amendment 8, not active**. It assumes that the activity assay, run in
+disrupted mitochondria, stands for activity in the coupled prep (`CAPACITY_FACTS.md` caveat (d)). That is a question
+for Dr. Beard.
+
+## 5. Plan rules D2-D4 (run 3: none fires)
+- **D2, pass mark 0.10: kept.** The true model passes 100% of replicates at sigma 0.02 and 0.05, and 67-74% at
+  sigma 0.10. The mark is too strict only if point noise approaches 10% of the uninhibited rate.
+- **D3, binding law: kept, with an open risk.**
+  - At E/K = 10, the true model's worst RMSE on a tight-binding step is 0.074 (CAT, linear doses). Cyanide, which is
+    outside the rule, reaches 0.092.
+  - At E/K = 100, on every step at least one model fails its own curve in at least one design (up to 0.19).
+  - We did not look up whether E/K is that high for CAT or antimycin in a typical prep.
+  - Fitting E as well (Morrison law) recovers the true model exactly, but the current test's 2 separable pairs drop
+    to 0.
+- **D4, residual rate: harmless.** An inhibitor-insensitive rate of 2-5% gives a true-model RMSE of at most 0.026.
 
 ## Limits
-Synthetic only; designs are 11 points, linear or log-spaced, control point noise-free; four engines, default conditions;
-Collins non-C4 steps pending. Exploratory section 3 was not pre-registered.
+- Synthetic only: 11-point designs (linear or log-spaced), a noise-free control point, default conditions.
+- Several steps are missing until the cold re-solves finish: new Beard-lab model complex III; Collins complex I,
+  complex III, ATP synthase and ANT.
+- Complex I tails in beard2005 and wu2007 are still falling at 1e-10.
+- Section 4 was not pre-registered.

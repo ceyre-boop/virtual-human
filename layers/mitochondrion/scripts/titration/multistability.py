@@ -39,6 +39,16 @@ def main() -> None:
                 d = abs(wa["jo2"] / w1 - v["jo2"] / c1)
                 rows.append({"a": float(a), "cold_rel": v["jo2"] / c1, "warm_rel": wa["jo2"] / w1, "abs_diff": d,
                              "warm_start": wa.get("start")})
+            cf = D / f"{eng}_{step}_cliff_cold.json"   # extra cold solves at chosen levels (scripts/titration/cliff_cold.py)
+            if cf.exists():
+                for a, v in json.loads(cf.read_text()).items():
+                    wa = warm.get(a, {})
+                    if v.get("jo2") is None or wa.get("jo2") is None:
+                        continue
+                    d = abs(wa["jo2"] - v["jo2"]) / w1   # both against the grid's cold-start control
+                    rows.append({"a": float(a), "cold_rel": v["jo2"] / w1, "warm_rel": wa["jo2"] / w1, "abs_diff": d,
+                                 "warm_start": wa.get("start"), "source": "cliff_cold",
+                                 "cold_settled_rel_diff": v.get("settled_rel_diff")})
             mx = max((r["abs_diff"] for r in rows), default=None)
             rep[f"{eng}/{step}"] = {"compared": len(rows), "max_abs_diff": mx,
                                     "multistable_flag": bool(mx is not None and mx > TOL), "rows": rows, "hung_cold_points": hung}

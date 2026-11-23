@@ -43,3 +43,8 @@ Reproduction (not a new candidate): the FIT_PLAN refit re-run on 2026-10-31; see
 - Model-vs-model synthetic analysis of the titration test (`TEST_SCRUTINY_PLAN.md` committed first; `TEST_SCRUTINY.md`). No measured data read, no model parameter changed, so no candidate.
 - Run 1 found a fitter artifact (Kd window excluded the true Kd of thresholded models); protocol amendment 7 widens it. Run 2: D2 pass mark kept, D3 binding law not triggered (open risk at E/K = 100), D4 harmless.
 - Finding: with Kd free, hyperbolic reserve is absorbed into Kd; cyanide separates no model pair. Protocol sentence corrected; paired-curve scoring written as proposed amendment 8 (not active).
+
+## 2026-11-23 (evening) — Test scrutiny run 3 (no scoring; count unchanged)
+- Independent read-only review of runs 1-2 found numerical limits behind some separations (Python tails unfinished at 1e-6, unprobed complex III cliff, capped K in the exploration). Deviation 2 logged and committed before run 3; protocol amendment 9 (tails to 1e-10 for Python engines, complex III levels 0.013/0.011 and check 0.012).
+- Run 3: 2 of 32 model pairs separate with Kd free; paired curves 26 of 32. D2-D4 not triggered.
+- New Beard-lab model complex III flagged for multistability (warm 0.646 vs cold 0.065 at a = 0.013). No model parameter touched.

@@ -11,13 +11,13 @@ Take one mitochondrial disease (Complex I deficiency) from a validated model to 
 1. Read `NEXT.md` (first task), then `MODELS.md` (mapping, grid status) and `TITRATION_DATA.md` (admission record).
 2. Check `~/Downloads/mito-papers/` for new PDFs. If present, screen them against the `TITRATION_DATA.md` admission rules, **commit the admitted list BEFORE scoring**, then run the titration test (2 workers max). Wanted papers: `PAPERS_NEEDED.md`.
 
-## Engine status (2026-11-23). No admitted data, so every engine is CANNOT_VERIFY.
+## Engine status (2026-11-23, evening). No admitted data, so every engine is CANNOT_VERIFY.
 | Engine | Ready to score | Not ready |
 |---|---|---|
 | beard2005 (Python) | all 5 steps | — |
 | wu2007 (Python) | all 5 steps | — |
-| new Beard-lab model (Octave, de0d991) | all 5 steps | — |
-| collins2016 (Octave, upstream 3ecca6b) | C4 | C1, C3, F1, ANT: multistability flag, cold re-solve deferred |
+| new Beard-lab model (Octave, de0d991) | C1, C4, F1, ANT | C3: bistable near 1.3% activity (warm 0.646 vs cold 0.065), cold-only re-solve queued |
+| collins2016 (Octave, upstream 3ecca6b) | C4 | C1, C3, F1, ANT: multistability flag, cold re-solve running (2026-11-23) |
 Run: `uv run python scripts/titration_test.py` (grid mode, about 1 s once curves exist); `TITRATION_MODE=direct` is the reference mode. Synthetic checks go through `TITRATION_DATA` / `TITRATION_OUT` env, never the real files.
 
 ## Rules (non-negotiable)
@@ -37,4 +37,4 @@ Dr. Beard's unpublished paper (in review) lives in `~/private/beard/`, outside t
 
 ## Status
 - Dr. Beard was emailed Fri 2026-11-13 asking for raw isolated-heart inhibitor titrations. Still no reply on Mon 2026-11-23. **Colin's call (2026-11-23): no follow-up yet.** First do everything possible with what we already have (scrutinise our own tests, analyse results, more iterations), then send one email with the findings and a specific ask. Not a search for more free data.
-- Test scrutiny done 2026-11-23 (`TEST_SCRUTINY.md`): the Kd-free test cannot see reserve on hyperbolic steps (cyanide separates no model pair). Protocol amendment 7 active (Kd window); amendment 8 (paired curves) proposed, NOT active, pending Dr. Beard's view.
+- Test scrutiny done 2026-11-23 (`TEST_SCRUTINY.md`, run 3 after an independent review): with Kd free the test separates 2 of 32 model pairs; paired curves (respiration + the target's own activity per dose) would separate 26. Protocol amendments 7 (Kd window) and 9 (tails to 1e-10, complex III cliff levels) active; amendment 8 (paired curves) proposed, NOT active, pending Dr. Beard's view.

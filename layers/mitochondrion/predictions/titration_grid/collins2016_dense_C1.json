@@ -1,0 +1,38 @@
+{
+ "1.0": {
+  "jo2": 0.00115501213,
+  "settled_rel_diff": 0.003553876096521998,
+  "seconds": 77.5,
+  "start": "cold"
+ },
+ "0.7": {
+  "jo2": null,
+  "failed": "timeout 1800 s",
+  "seconds": 9069.4,
+  "start": "cold"
+ },
+ "0.6": {
+  "jo2": 0.001125286671,
+  "settled_rel_diff": 0.004897128120341819,
+  "seconds": 100.9,
+  "start": "cold"
+ },
+ "0.5": {
+  "jo2": null,
+  "failed": "timeout 1800 s",
+  "seconds": 8968.5,
+  "start": "cold"
+ },
+ "0.35": {
+  "jo2": 0.001068480965,
+  "settled_rel_diff": 0.007923599275350638,
+  "seconds": 2010.7,
+  "start": "cold"
+ },
+ "0.2": {
+  "jo2": 0.0009687919361,
+  "settled_rel_diff": 0.01331687323073296,
+  "seconds": 2026.1,
+  "start": "cold"
+ }
+}
