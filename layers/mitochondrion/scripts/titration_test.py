@@ -105,8 +105,17 @@ def grid_curves(name: str, conds: list[dict], pool) -> dict:
     return out
 
 
+def kd_grid(I: np.ndarray) -> np.ndarray:
+    """Kd search grid (protocol amendment item 7, 2026-11-23): from max(I) * A_LOG_MIN, where the top dose reaches
+    the lowest solved activity, up to 1e3 * median nonzero I; same density as the original 400 points over 6 decades.
+    The original lower end (1e-3 * median) excluded the true Kd of strongly thresholded models (TEST_SCRUTINY.md)."""
+    lo = np.log10(np.max(I) * G.A_LOG_MIN)
+    hi = np.log10(np.median(I[I > 0]) * 1e3)
+    return np.logspace(lo, hi, int(np.ceil((hi - lo) * 399 / 6)) + 1)
+
+
 def best_kd(I: np.ndarray, y: np.ndarray, curve_of_a) -> tuple[float, float]:
-    grid = np.median(I[I > 0]) * np.logspace(-3, 3, 400)
+    grid = kd_grid(I)
 
     def err(kd):
         m = curve_of_a(1.0 / (1.0 + I / kd))

@@ -43,3 +43,11 @@ fitted with the truth's own curve, noise-free. Reported; flagged if self RMSE > 
 
 ## Not done here
 No search for new data, no use of Tepp/Rossignol values, no model change, no Gate 2 work.
+
+## Deviation 2026-11-23 (after run 1, before run 2)
+Run 1 (`predictions/test_scrutiny/results_run1_window_1e-3.json`) fired D2, D3 and D4. Every firing case is a curve whose
+correct Kd lies below the protocol's Kd search window (1e-3 x median dose): those models only lose respiration below
+about 1e-3 of activity, so the true model failed its own **noise-free** curve (beard2005 C1 0.36, F1 0.62; wu2007 F1 0.37).
+That is one fitter artifact, not noise, binding law or residual rate, so the triggers are not acted on as written.
+Fix: protocol amendment item 7 (window down to max dose x 1e-6). Run 2 uses the same rules, data, seed and designs
+with the widened window; its decisions are the ones applied. The Morrison grid's K range follows the same window.
