@@ -38,3 +38,8 @@ Reproduction (not a new candidate): the FIT_PLAN refit re-run on 2026-10-31; see
 ## 2026-11-23 — Complex IV grid levels (no scoring; count unchanged)
 - Harness numerics only, no model or parameter change: levels 0.85 / 0.65 / 0.55 added for step C4 (`curve_grid.STEP_LEVELS`, protocol amendment item 6). Octave warm chains for the new Beard-lab model and Collins 2016 (2 workers, logs in `predictions/titration_grid/chainlogs/*_C4_levels_2026-11-23.log`); Python C4 grids filled the same levels.
 - C4 accuracy check: new Beard-lab model 1.03e-3 -> 1.86e-4, Collins 2.5e-3 -> 1.80e-4 (limit 1e-3). Both now usable for C4; Python C4 checks unchanged. 0 admitted curves, every engine CANNOT_VERIFY.
+
+## 2026-11-23 — Test scrutiny (no scoring; count unchanged)
+- Model-vs-model synthetic analysis of the titration test (`TEST_SCRUTINY_PLAN.md` committed first; `TEST_SCRUTINY.md`). No measured data read, no model parameter changed, so no candidate.
+- Run 1 found a fitter artifact (Kd window excluded the true Kd of thresholded models); protocol amendment 7 widens it. Run 2: D2 pass mark kept, D3 binding law not triggered (open risk at E/K = 100), D4 harmless.
+- Finding: with Kd free, hyperbolic reserve is absorbed into Kd; cyanide separates no model pair. Protocol sentence corrected; paired-curve scoring written as proposed amendment 8 (not active).

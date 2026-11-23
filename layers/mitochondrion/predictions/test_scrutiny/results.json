@@ -1,0 +1,3990 @@
+{
+ "plan": "TEST_SCRUTINY_PLAN.md",
+ "seed": 20261123,
+ "reps": 200,
+ "pass_mark": 0.1,
+ "fitter_check_max_abs_drmse": 0.0,
+ "curves": {
+  "beard2005/C1": {
+   "provisional": false,
+   "check": 2.964877541677957e-05,
+   "floor": 1e-06,
+   "y_at_floor": 0.3557326780311821
+  },
+  "beard2005/C3": {
+   "provisional": false,
+   "check": 7.451236876776512e-05,
+   "floor": 1e-06,
+   "y_at_floor": 0.059920230585916154
+  },
+  "beard2005/C4": {
+   "provisional": false,
+   "check": 0.0006376083297147672,
+   "floor": 0.0001,
+   "y_at_floor": 0.054149518366226605
+  },
+  "beard2005/F1": {
+   "provisional": false,
+   "check": 0.00011465311834291114,
+   "floor": 1e-06,
+   "y_at_floor": 0.14396269956138996
+  },
+  "beard2005/ANT": {
+   "provisional": false,
+   "check": 0.0001274386682797446,
+   "floor": 1e-06,
+   "y_at_floor": 0.11561943671945348
+  },
+  "wu2007/C1": {
+   "provisional": false,
+   "check": 0.00012269737506509504,
+   "floor": 1e-06,
+   "y_at_floor": 0.17833849225972406
+  },
+  "wu2007/C3": {
+   "provisional": false,
+   "check": 0.0004761851027876851,
+   "floor": 0.0001,
+   "y_at_floor": 0.05787939966020313
+  },
+  "wu2007/C4": {
+   "provisional": false,
+   "check": 0.0002713187114395943,
+   "floor": 1e-05,
+   "y_at_floor": 0.05167422545302239
+  },
+  "wu2007/F1": {
+   "provisional": false,
+   "check": 8.977655006958685e-06,
+   "floor": 1e-06,
+   "y_at_floor": 0.5014085483970792
+  },
+  "wu2007/ANT": {
+   "provisional": false,
+   "check": 0.0001537645938863852,
+   "floor": 1e-06,
+   "y_at_floor": 0.3448830002951004
+  },
+  "beardlab/C1": {
+   "provisional": false,
+   "check": 0.0003796562566055206,
+   "floor": 1e-06,
+   "y_at_floor": 2.23810018281945e-05
+  },
+  "beardlab/C3": {
+   "provisional": false,
+   "check": 0.00019993482198943369,
+   "floor": 1e-06,
+   "y_at_floor": 3.509405606902457e-06
+  },
+  "beardlab/C4": {
+   "provisional": false,
+   "check": 0.00018559920731493762,
+   "floor": 1e-06,
+   "y_at_floor": 1.2917376161992507e-06
+  },
+  "beardlab/F1": {
+   "provisional": false,
+   "check": 0.0001898922425070948,
+   "floor": 1e-06,
+   "y_at_floor": 0.056340768239101974
+  },
+  "beardlab/ANT": {
+   "provisional": false,
+   "check": 0.0006411079965837341,
+   "floor": 1e-06,
+   "y_at_floor": 0.049133240684677844
+  },
+  "collins2016/C4": {
+   "provisional": false,
+   "check": 0.00018046232996599826,
+   "floor": 1e-06,
+   "y_at_floor": 1.2667301416133178e-06
+  }
+ },
+ "D1": {
+  "C1/L": {
+   "noise_free": {
+    "beard2005": {
+     "beard2005": 4.255792498391834e-09,
+     "wu2007": 0.027335275754370635,
+     "beardlab": 0.09971007005798727,
+     "proportional": 0.11171264585141659
+    },
+    "wu2007": {
+     "beard2005": 0.15732149457902977,
+     "wu2007": 1.3516467627300656e-09,
+     "beardlab": 0.09492939424172332,
+     "proportional": 0.10328675214871949
+    },
+    "beardlab": {
+     "beard2005": 0.2702894348548245,
+     "wu2007": 0.09490616961493827,
+     "beardlab": 2.9730205609479876e-09,
+     "proportional": 0.0032925364062978773
+    }
+   },
+   "noisy_pass_rate": {
+    "beard2005": {
+     "0.02": {
+      "beard2005": 1.0,
+      "wu2007": 1.0,
+      "beardlab": 0.41,
+      "proportional": 0.015
+     },
+     "0.05": {
+      "beard2005": 1.0,
+      "wu2007": 1.0,
+      "beardlab": 0.285,
+      "proportional": 0.085
+     },
+     "0.1": {
+      "beard2005": 0.735,
+      "wu2007": 0.68,
+      "beardlab": 0.115,
+      "proportional": 0.075
+     }
+    },
+    "wu2007": {
+     "0.02": {
+      "beard2005": 0.0,
+      "wu2007": 1.0,
+      "beardlab": 0.735,
+      "proportional": 0.215
+     },
+     "0.05": {
+      "beard2005": 0.0,
+      "wu2007": 1.0,
+      "beardlab": 0.42,
+      "proportional": 0.28
+     },
+     "0.1": {
+      "beard2005": 0.0,
+      "wu2007": 0.755,
+      "beardlab": 0.175,
+      "proportional": 0.135
+     }
+    },
+    "beardlab": {
+     "0.02": {
+      "beard2005": 0.0,
+      "wu2007": 0.685,
+      "beardlab": 1.0,
+      "proportional": 1.0
+     },
+     "0.05": {
+      "beard2005": 0.0,
+      "wu2007": 0.405,
+      "beardlab": 1.0,
+      "proportional": 1.0
+     },
+     "0.1": {
+      "beard2005": 0.0,
+      "wu2007": 0.105,
+      "beardlab": 0.75,
+      "proportional": 0.75
+     }
+    }
+   },
+   "pairs": {
+    "beard2005|wu2007": "one-way",
+    "beard2005|beardlab": "one-way",
+    "wu2007|beardlab": "inseparable"
+   },
+   "proportional_passes": {
+    "beard2005": false,
+    "wu2007": false,
+    "beardlab": true
+   }
+  },
+  "C1/G": {
+   "noise_free": {
+    "beard2005": {
+     "beard2005": 4.123264206655676e-09,
+     "wu2007": 0.08807123991161654,
+     "beardlab": 0.18229181619757398,
+     "proportional": 0.1850829779591054
+    },
+    "wu2007": {
+     "beard2005": 0.1624348853415869,
+     "wu2007": 8.607188450722885e-09,
+     "beardlab": 0.15320790928086106,
+     "proportional": 0.15909415912202568
+    },
+    "beardlab": {
+     "beard2005": 0.19807479776942338,
+     "wu2007": 0.1224296686780202,
+     "beardlab": 2.066634934055091e-09,
+     "proportional": 0.011383694648043237
+    }
+   },
+   "noisy_pass_rate": {
+    "beard2005": {
+     "0.02": {
+      "beard2005": 1.0,
+      "wu2007": 0.945,
+      "beardlab": 0.0,
+      "proportional": 0.0
+     },
+     "0.05": {
+      "beard2005": 1.0,
+      "wu2007": 0.615,
+      "beardlab": 0.0,
+      "proportional": 0.0
+     },
+     "0.1": {
+      "beard2005": 0.715,
+      "wu2007": 0.14,
+      "beardlab": 0.0,
+      "proportional": 0.0
+     }
+    },
+    "wu2007": {
+     "0.02": {
+      "beard2005": 0.0,
+      "wu2007": 1.0,
+      "beardlab": 0.0,
+      "proportional": 0.0
+     },
+     "0.05": {
+      "beard2005": 0.0,
+      "wu2007": 1.0,
+      "beardlab": 0.0,
+      "proportional": 0.0
+     },
+     "0.1": {
+      "beard2005": 0.0,
+      "wu2007": 0.7,
+      "beardlab": 0.0,
+      "proportional": 0.0
+     }
+    },
+    "beardlab": {
+     "0.02": {
+      "beard2005": 0.0,
+      "wu2007": 0.0,
+      "beardlab": 1.0,
+      "proportional": 1.0
+     },
+     "0.05": {
+      "beard2005": 0.0,
+      "wu2007": 0.025,
+      "beardlab": 1.0,
+      "proportional": 1.0
+     },
+     "0.1": {
+      "beard2005": 0.0,
+      "wu2007": 0.03,
+      "beardlab": 0.695,
+      "proportional": 0.685
+     }
+    }
+   },
+   "pairs": {
+    "beard2005|wu2007": "one-way",
+    "beard2005|beardlab": "separable",
+    "wu2007|beardlab": "separable"
+   },
+   "proportional_passes": {
+    "beard2005": false,
+    "wu2007": false,
+    "beardlab": true
+   }
+  },
+  "C3/L": {
+   "noise_free": {
+    "beard2005": {
+     "beard2005": 1.923665672961361e-09,
+     "wu2007": 0.009655982908942498,
+     "beardlab": 0.11216397163454483,
+     "proportional": 0.05313070680760304
+    },
+    "wu2007": {
+     "beard2005": 0.01088090045350745,
+     "wu2007": 1.2960332605917447e-09,
+     "beardlab": 0.10010873233312331,
+     "proportional": 0.058331155673780596
+    },
+    "beardlab": {
+     "beard2005": 0.20573542542963308,
+     "wu2007": 0.18199319702928482,
+     "beardlab": 9.352404739006391e-08,
+     "proportional": 0.1737142840634739
+    }
+   },
+   "noisy_pass_rate": {
+    "beard2005": {
+     "0.02": {
+      "beard2005": 1.0,
+      "wu2007": 1.0,
+      "beardlab": 0.01,
+      "proportional": 1.0
+     },
+     "0.05": {
+      "beard2005": 1.0,
+      "wu2007": 1.0,
+      "beardlab": 0.06,
+      "proportional": 0.985
+     },
+     "0.1": {
+      "beard2005": 0.74,
+      "wu2007": 0.75,
+      "beardlab": 0.05,
+      "proportional": 0.475
+     }
+    },
+    "wu2007": {
+     "0.02": {
+      "beard2005": 1.0,
+      "wu2007": 1.0,
+      "beardlab": 0.38,
+      "proportional": 1.0
+     },
+     "0.05": {
+      "beard2005": 1.0,
+      "wu2007": 1.0,
+      "beardlab": 0.3,
+      "proportional": 0.95
+     },
+     "0.1": {
+      "beard2005": 0.715,
+      "wu2007": 0.735,
+      "beardlab": 0.105,
+      "proportional": 0.42
+     }
+    },
+    "beardlab": {
+     "0.02": {
+      "beard2005": 0.0,
+      "wu2007": 0.0,
+      "beardlab": 1.0,
+      "proportional": 0.0
+     },
+     "0.05": {
+      "beard2005": 0.0,
+      "wu2007": 0.0,
+      "beardlab": 1.0,
+      "proportional": 0.0
+     },
+     "0.1": {
+      "beard2005": 0.0,
+      "wu2007": 0.0,
+      "beardlab": 0.695,
+      "proportional": 0.0
+     }
+    }
+   },
+   "pairs": {
+    "beard2005|wu2007": "inseparable",
+    "beard2005|beardlab": "separable",
+    "wu2007|beardlab": "separable"
+   },
+   "proportional_passes": {
+    "beard2005": true,
+    "wu2007": true,
+    "beardlab": false
+   }
+  },
+  "C3/G": {
+   "noise_free": {
+    "beard2005": {
+     "beard2005": 9.806950154161593e-09,
+     "wu2007": 0.05425985866000548,
+     "beardlab": 0.20571614669996133,
+     "proportional": 0.11109459505422377
+    },
+    "wu2007": {
+     "beard2005": 0.054982049323360725,
+     "wu2007": 4.33608173884167e-09,
+     "beardlab": 0.15686408733670157,
+     "proportional": 0.06763926455677963
+    },
+    "beardlab": {
+     "beard2005": 0.16372685051653,
+     "wu2007": 0.13817673483476314,
+     "beardlab": 1.4336065547893823e-08,
+     "proportional": 0.12850332040084322
+    }
+   },
+   "noisy_pass_rate": {
+    "beard2005": {
+     "0.02": {
+      "beard2005": 1.0,
+      "wu2007": 1.0,
+      "beardlab": 0.0,
+      "proportional": 0.01
+     },
+     "0.05": {
+      "beard2005": 1.0,
+      "wu2007": 0.99,
+      "beardlab": 0.0,
+      "proportional": 0.1
+     },
+     "0.1": {
+      "beard2005": 0.7,
+      "wu2007": 0.425,
+      "beardlab": 0.0,
+      "proportional": 0.06
+     }
+    },
+    "wu2007": {
+     "0.02": {
+      "beard2005": 1.0,
+      "wu2007": 1.0,
+      "beardlab": 0.0,
+      "proportional": 1.0
+     },
+     "0.05": {
+      "beard2005": 0.985,
+      "wu2007": 1.0,
+      "beardlab": 0.0,
+      "proportional": 0.94
+     },
+     "0.1": {
+      "beard2005": 0.46,
+      "wu2007": 0.795,
+      "beardlab": 0.005,
+      "proportional": 0.375
+     }
+    },
+    "beardlab": {
+     "0.02": {
+      "beard2005": 0.0,
+      "wu2007": 0.0,
+      "beardlab": 1.0,
+      "proportional": 0.0
+     },
+     "0.05": {
+      "beard2005": 0.0,
+      "wu2007": 0.0,
+      "beardlab": 1.0,
+      "proportional": 0.01
+     },
+     "0.1": {
+      "beard2005": 0.0,
+      "wu2007": 0.005,
+      "beardlab": 0.68,
+      "proportional": 0.01
+     }
+    }
+   },
+   "pairs": {
+    "beard2005|wu2007": "inseparable",
+    "beard2005|beardlab": "separable",
+    "wu2007|beardlab": "separable"
+   },
+   "proportional_passes": {
+    "beard2005": false,
+    "wu2007": true,
+    "beardlab": false
+   }
+  },
+  "C4/L": {
+   "noise_free": {
+    "beard2005": {
+     "beard2005": 4.593219798825008e-09,
+     "wu2007": 0.040728733190057674,
+     "beardlab": 0.020685429422789163,
+     "collins2016": 0.02072088787932015,
+     "proportional": 0.015623804230302041
+    },
+    "wu2007": {
+     "beard2005": 0.033937857651145924,
+     "wu2007": 2.963593135930301e-09,
+     "beardlab": 0.057149731993529976,
+     "collins2016": 0.057018842546592126,
+     "proportional": 0.055598842457080105
+    },
+    "beardlab": {
+     "beard2005": 0.02275900025255938,
+     "wu2007": 0.06266679505486003,
+     "beardlab": 1.5713657566176755e-09,
+     "collins2016": 0.0001680599753497517,
+     "proportional": 0.004053235259557219
+    },
+    "collins2016": {
+     "beard2005": 0.02260298138361399,
+     "wu2007": 0.06251292056554034,
+     "beardlab": 0.0001680393675584026,
+     "collins2016": 1.4133451567652503e-08,
+     "proportional": 0.0038919060222928825
+    }
+   },
+   "noisy_pass_rate": {
+    "beard2005": {
+     "0.02": {
+      "beard2005": 1.0,
+      "wu2007": 1.0,
+      "beardlab": 1.0,
+      "collins2016": 1.0,
+      "proportional": 1.0
+     },
+     "0.05": {
+      "beard2005": 1.0,
+      "wu2007": 1.0,
+      "beardlab": 1.0,
+      "collins2016": 1.0,
+      "proportional": 1.0
+     },
+     "0.1": {
+      "beard2005": 0.77,
+      "wu2007": 0.545,
+      "beardlab": 0.74,
+      "collins2016": 0.74,
+      "proportional": 0.77
+     }
+    },
+    "wu2007": {
+     "0.02": {
+      "beard2005": 1.0,
+      "wu2007": 1.0,
+      "beardlab": 1.0,
+      "collins2016": 1.0,
+      "proportional": 1.0
+     },
+     "0.05": {
+      "beard2005": 0.995,
+      "wu2007": 1.0,
+      "beardlab": 0.97,
+      "collins2016": 0.97,
+      "proportional": 0.97
+     },
+     "0.1": {
+      "beard2005": 0.615,
+      "wu2007": 0.715,
+      "beardlab": 0.455,
+      "collins2016": 0.455,
+      "proportional": 0.455
+     }
+    },
+    "beardlab": {
+     "0.02": {
+      "beard2005": 1.0,
+      "wu2007": 1.0,
+      "beardlab": 1.0,
+      "collins2016": 1.0,
+      "proportional": 1.0
+     },
+     "0.05": {
+      "beard2005": 1.0,
+      "wu2007": 0.96,
+      "beardlab": 1.0,
+      "collins2016": 1.0,
+      "proportional": 1.0
+     },
+     "0.1": {
+      "beard2005": 0.655,
+      "wu2007": 0.395,
+      "beardlab": 0.715,
+      "collins2016": 0.715,
+      "proportional": 0.71
+     }
+    },
+    "collins2016": {
+     "0.02": {
+      "beard2005": 1.0,
+      "wu2007": 1.0,
+      "beardlab": 1.0,
+      "collins2016": 1.0,
+      "proportional": 1.0
+     },
+     "0.05": {
+      "beard2005": 1.0,
+      "wu2007": 0.97,
+      "beardlab": 1.0,
+      "collins2016": 1.0,
+      "proportional": 1.0
+     },
+     "0.1": {
+      "beard2005": 0.67,
+      "wu2007": 0.435,
+      "beardlab": 0.69,
+      "collins2016": 0.69,
+      "proportional": 0.695
+     }
+    }
+   },
+   "pairs": {
+    "beard2005|wu2007": "inseparable",
+    "beard2005|beardlab": "inseparable",
+    "beard2005|collins2016": "inseparable",
+    "wu2007|beardlab": "inseparable",
+    "wu2007|collins2016": "inseparable",
+    "beardlab|collins2016": "inseparable"
+   },
+   "proportional_passes": {
+    "beard2005": true,
+    "wu2007": true,
+    "beardlab": true,
+    "collins2016": true
+   }
+  },
+  "C4/G": {
+   "noise_free": {
+    "beard2005": {
+     "beard2005": 1.2893710505072559e-09,
+     "wu2007": 0.08664902195147174,
+     "beardlab": 0.01576276943102538,
+     "collins2016": 0.013859129221279954,
+     "proportional": 0.023448680837240714
+    },
+    "wu2007": {
+     "beard2005": 0.08198731343007916,
+     "wu2007": 5.56194104811983e-09,
+     "beardlab": 0.0983784774188982,
+     "collins2016": 0.1010297707620813,
+     "proportional": 0.08815276567251688
+    },
+    "beardlab": {
+     "beard2005": 0.01757916004003734,
+     "wu2007": 0.09025203206717188,
+     "beardlab": 8.928067771855035e-09,
+     "collins2016": 0.005368523632427493,
+     "proportional": 0.014839174034638487
+    },
+    "collins2016": {
+     "beard2005": 0.015805668379030458,
+     "wu2007": 0.0943703283106747,
+     "beardlab": 0.00537503014576093,
+     "collins2016": 1.086415195250843e-08,
+     "proportional": 0.019847064416248006
+    }
+   },
+   "noisy_pass_rate": {
+    "beard2005": {
+     "0.02": {
+      "beard2005": 1.0,
+      "wu2007": 0.98,
+      "beardlab": 1.0,
+      "collins2016": 1.0,
+      "proportional": 1.0
+     },
+     "0.05": {
+      "beard2005": 1.0,
+      "wu2007": 0.585,
+      "beardlab": 1.0,
+      "collins2016": 1.0,
+      "proportional": 1.0
+     },
+     "0.1": {
+      "beard2005": 0.68,
+      "wu2007": 0.18,
+      "beardlab": 0.63,
+      "collins2016": 0.665,
+      "proportional": 0.605
+     }
+    },
+    "wu2007": {
+     "0.02": {
+      "beard2005": 0.99,
+      "wu2007": 1.0,
+      "beardlab": 0.51,
+      "collins2016": 0.37,
+      "proportional": 0.945
+     },
+     "0.05": {
+      "beard2005": 0.71,
+      "wu2007": 1.0,
+      "beardlab": 0.345,
+      "collins2016": 0.29,
+      "proportional": 0.555
+     },
+     "0.1": {
+      "beard2005": 0.26,
+      "wu2007": 0.74,
+      "beardlab": 0.17,
+      "collins2016": 0.14,
+      "proportional": 0.205
+     }
+    },
+    "beardlab": {
+     "0.02": {
+      "beard2005": 1.0,
+      "wu2007": 0.935,
+      "beardlab": 1.0,
+      "collins2016": 1.0,
+      "proportional": 1.0
+     },
+     "0.05": {
+      "beard2005": 1.0,
+      "wu2007": 0.545,
+      "beardlab": 1.0,
+      "collins2016": 1.0,
+      "proportional": 1.0
+     },
+     "0.1": {
+      "beard2005": 0.72,
+      "wu2007": 0.15,
+      "beardlab": 0.77,
+      "collins2016": 0.75,
+      "proportional": 0.75
+     }
+    },
+    "collins2016": {
+     "0.02": {
+      "beard2005": 1.0,
+      "wu2007": 0.715,
+      "beardlab": 1.0,
+      "collins2016": 1.0,
+      "proportional": 1.0
+     },
+     "0.05": {
+      "beard2005": 1.0,
+      "wu2007": 0.475,
+      "beardlab": 1.0,
+      "collins2016": 1.0,
+      "proportional": 1.0
+     },
+     "0.1": {
+      "beard2005": 0.695,
+      "wu2007": 0.085,
+      "beardlab": 0.68,
+      "collins2016": 0.695,
+      "proportional": 0.645
+     }
+    }
+   },
+   "pairs": {
+    "beard2005|wu2007": "inseparable",
+    "beard2005|beardlab": "inseparable",
+    "beard2005|collins2016": "inseparable",
+    "wu2007|beardlab": "inseparable",
+    "wu2007|collins2016": "one-way",
+    "beardlab|collins2016": "inseparable"
+   },
+   "proportional_passes": {
+    "beard2005": true,
+    "wu2007": true,
+    "beardlab": true,
+    "collins2016": true
+   }
+  },
+  "F1/L": {
+   "noise_free": {
+    "beard2005": {
+     "beard2005": 1.6043406350698266e-09,
+     "wu2007": 0.3210612044987281,
+     "beardlab": 0.013801011734862301,
+     "proportional": 0.07048266720214078
+    },
+    "wu2007": {
+     "beard2005": 0.04165720380726198,
+     "wu2007": 6.5827166878340715e-09,
+     "beardlab": 0.0424114799839582,
+     "proportional": 0.07164412245117564
+    },
+    "beardlab": {
+     "beard2005": 0.03118105797546859,
+     "wu2007": 0.4183755727677583,
+     "beardlab": 1.5548167979657578e-09,
+     "proportional": 0.047138278071439714
+    }
+   },
+   "noisy_pass_rate": {
+    "beard2005": {
+     "0.02": {
+      "beard2005": 1.0,
+      "wu2007": 0.0,
+      "beardlab": 1.0,
+      "proportional": 1.0
+     },
+     "0.05": {
+      "beard2005": 1.0,
+      "wu2007": 0.0,
+      "beardlab": 1.0,
+      "proportional": 0.91
+     },
+     "0.1": {
+      "beard2005": 0.745,
+      "wu2007": 0.0,
+      "beardlab": 0.74,
+      "proportional": 0.395
+     }
+    },
+    "wu2007": {
+     "0.02": {
+      "beard2005": 1.0,
+      "wu2007": 1.0,
+      "beardlab": 1.0,
+      "proportional": 1.0
+     },
+     "0.05": {
+      "beard2005": 0.995,
+      "wu2007": 1.0,
+      "beardlab": 0.995,
+      "proportional": 0.905
+     },
+     "0.1": {
+      "beard2005": 0.58,
+      "wu2007": 0.73,
+      "beardlab": 0.58,
+      "proportional": 0.33
+     }
+    },
+    "beardlab": {
+     "0.02": {
+      "beard2005": 1.0,
+      "wu2007": 0.0,
+      "beardlab": 1.0,
+      "proportional": 1.0
+     },
+     "0.05": {
+      "beard2005": 1.0,
+      "wu2007": 0.0,
+      "beardlab": 1.0,
+      "proportional": 1.0
+     },
+     "0.1": {
+      "beard2005": 0.515,
+      "wu2007": 0.0,
+      "beardlab": 0.745,
+      "proportional": 0.565
+     }
+    }
+   },
+   "pairs": {
+    "beard2005|wu2007": "one-way",
+    "beard2005|beardlab": "inseparable",
+    "wu2007|beardlab": "one-way"
+   },
+   "proportional_passes": {
+    "beard2005": true,
+    "wu2007": true,
+    "beardlab": true
+   }
+  },
+  "F1/G": {
+   "noise_free": {
+    "beard2005": {
+     "beard2005": 4.3410814595942745e-09,
+     "wu2007": 0.24682172691156828,
+     "beardlab": 0.013176265886265828,
+     "proportional": 0.08089641991721977
+    },
+    "wu2007": {
+     "beard2005": 0.04522820169250278,
+     "wu2007": 6.51263812423341e-10,
+     "beardlab": 0.04411307237885735,
+     "proportional": 0.0712569197157476
+    },
+    "beardlab": {
+     "beard2005": 0.019281463281912728,
+     "wu2007": 0.3666941932434603,
+     "beardlab": 9.76268093451325e-09,
+     "proportional": 0.07656989809732825
+    }
+   },
+   "noisy_pass_rate": {
+    "beard2005": {
+     "0.02": {
+      "beard2005": 1.0,
+      "wu2007": 0.0,
+      "beardlab": 1.0,
+      "proportional": 1.0
+     },
+     "0.05": {
+      "beard2005": 1.0,
+      "wu2007": 0.0,
+      "beardlab": 1.0,
+      "proportional": 0.76
+     },
+     "0.1": {
+      "beard2005": 0.765,
+      "wu2007": 0.0,
+      "beardlab": 0.755,
+      "proportional": 0.245
+     }
+    },
+    "wu2007": {
+     "0.02": {
+      "beard2005": 1.0,
+      "wu2007": 1.0,
+      "beardlab": 1.0,
+      "proportional": 1.0
+     },
+     "0.05": {
+      "beard2005": 0.995,
+      "wu2007": 1.0,
+      "beardlab": 0.995,
+      "proportional": 0.915
+     },
+     "0.1": {
+      "beard2005": 0.545,
+      "wu2007": 0.725,
+      "beardlab": 0.55,
+      "proportional": 0.355
+     }
+    },
+    "beardlab": {
+     "0.02": {
+      "beard2005": 1.0,
+      "wu2007": 0.0,
+      "beardlab": 1.0,
+      "proportional": 1.0
+     },
+     "0.05": {
+      "beard2005": 1.0,
+      "wu2007": 0.0,
+      "beardlab": 1.0,
+      "proportional": 0.82
+     },
+     "0.1": {
+      "beard2005": 0.66,
+      "wu2007": 0.0,
+      "beardlab": 0.72,
+      "proportional": 0.275
+     }
+    }
+   },
+   "pairs": {
+    "beard2005|wu2007": "one-way",
+    "beard2005|beardlab": "inseparable",
+    "wu2007|beardlab": "one-way"
+   },
+   "proportional_passes": {
+    "beard2005": true,
+    "wu2007": true,
+    "beardlab": true
+   }
+  },
+  "ANT/L": {
+   "noise_free": {
+    "beard2005": {
+     "beard2005": 1.689748120464385e-09,
+     "wu2007": 0.13632896150812357,
+     "beardlab": 0.03179759446489317,
+     "proportional": 0.04777373753147531
+    },
+    "wu2007": {
+     "beard2005": 0.08011639022178269,
+     "wu2007": 3.3151436073531047e-09,
+     "beardlab": 0.09943227973903587,
+     "proportional": 0.10218252174045472
+    },
+    "beardlab": {
+     "beard2005": 0.03458071038909384,
+     "wu2007": 0.18794861475706168,
+     "beardlab": 1.5455264745412875e-09,
+     "proportional": 0.020288143153733274
+    }
+   },
+   "noisy_pass_rate": {
+    "beard2005": {
+     "0.02": {
+      "beard2005": 1.0,
+      "wu2007": 0.0,
+      "beardlab": 1.0,
+      "proportional": 1.0
+     },
+     "0.05": {
+      "beard2005": 1.0,
+      "wu2007": 0.0,
+      "beardlab": 1.0,
+      "proportional": 0.99
+     },
+     "0.1": {
+      "beard2005": 0.685,
+      "wu2007": 0.01,
+      "beardlab": 0.625,
+      "proportional": 0.53
+     }
+    },
+    "wu2007": {
+     "0.02": {
+      "beard2005": 1.0,
+      "wu2007": 1.0,
+      "beardlab": 0.46,
+      "proportional": 0.255
+     },
+     "0.05": {
+      "beard2005": 0.715,
+      "wu2007": 1.0,
+      "beardlab": 0.275,
+      "proportional": 0.215
+     },
+     "0.1": {
+      "beard2005": 0.29,
+      "wu2007": 0.785,
+      "beardlab": 0.165,
+      "proportional": 0.145
+     }
+    },
+    "beardlab": {
+     "0.02": {
+      "beard2005": 1.0,
+      "wu2007": 0.0,
+      "beardlab": 1.0,
+      "proportional": 1.0
+     },
+     "0.05": {
+      "beard2005": 1.0,
+      "wu2007": 0.0,
+      "beardlab": 1.0,
+      "proportional": 1.0
+     },
+     "0.1": {
+      "beard2005": 0.64,
+      "wu2007": 0.0,
+      "beardlab": 0.76,
+      "proportional": 0.725
+     }
+    }
+   },
+   "pairs": {
+    "beard2005|wu2007": "one-way",
+    "beard2005|beardlab": "inseparable",
+    "wu2007|beardlab": "one-way"
+   },
+   "proportional_passes": {
+    "beard2005": true,
+    "wu2007": false,
+    "beardlab": true
+   }
+  },
+  "ANT/G": {
+   "noise_free": {
+    "beard2005": {
+     "beard2005": 1.4330540843617585e-08,
+     "wu2007": 0.09446702180500796,
+     "beardlab": 0.025996265543984397,
+     "proportional": 0.03780878632546176
+    },
+    "wu2007": {
+     "beard2005": 0.07244390355441185,
+     "wu2007": 1.4752385753569226e-09,
+     "beardlab": 0.09037035298075637,
+     "proportional": 0.0960184913130375
+    },
+    "beardlab": {
+     "beard2005": 0.027139901482970352,
+     "wu2007": 0.12459796763896676,
+     "beardlab": 5.965813243335291e-09,
+     "proportional": 0.013792272355050449
+    }
+   },
+   "noisy_pass_rate": {
+    "beard2005": {
+     "0.02": {
+      "beard2005": 1.0,
+      "wu2007": 0.74,
+      "beardlab": 1.0,
+      "proportional": 1.0
+     },
+     "0.05": {
+      "beard2005": 1.0,
+      "wu2007": 0.39,
+      "beardlab": 1.0,
+      "proportional": 1.0
+     },
+     "0.1": {
+      "beard2005": 0.755,
+      "wu2007": 0.13,
+      "beardlab": 0.69,
+      "proportional": 0.645
+     }
+    },
+    "wu2007": {
+     "0.02": {
+      "beard2005": 1.0,
+      "wu2007": 1.0,
+      "beardlab": 0.89,
+      "proportional": 0.65
+     },
+     "0.05": {
+      "beard2005": 0.855,
+      "wu2007": 1.0,
+      "beardlab": 0.5,
+      "proportional": 0.405
+     },
+     "0.1": {
+      "beard2005": 0.3,
+      "wu2007": 0.73,
+      "beardlab": 0.175,
+      "proportional": 0.145
+     }
+    },
+    "beardlab": {
+     "0.02": {
+      "beard2005": 1.0,
+      "wu2007": 0.0,
+      "beardlab": 1.0,
+      "proportional": 1.0
+     },
+     "0.05": {
+      "beard2005": 1.0,
+      "wu2007": 0.015,
+      "beardlab": 1.0,
+      "proportional": 1.0
+     },
+     "0.1": {
+      "beard2005": 0.63,
+      "wu2007": 0.035,
+      "beardlab": 0.7,
+      "proportional": 0.68
+     }
+    }
+   },
+   "pairs": {
+    "beard2005|wu2007": "inseparable",
+    "beard2005|beardlab": "inseparable",
+    "wu2007|beardlab": "one-way"
+   },
+   "proportional_passes": {
+    "beard2005": true,
+    "wu2007": true,
+    "beardlab": true
+   }
+  }
+ },
+ "D2": {
+  "C1/L": {
+   "beard2005": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.735
+   },
+   "wu2007": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.755
+   },
+   "beardlab": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.75
+   }
+  },
+  "C1/G": {
+   "beard2005": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.715
+   },
+   "wu2007": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.7
+   },
+   "beardlab": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.695
+   }
+  },
+  "C3/L": {
+   "beard2005": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.74
+   },
+   "wu2007": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.735
+   },
+   "beardlab": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.695
+   }
+  },
+  "C3/G": {
+   "beard2005": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.7
+   },
+   "wu2007": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.795
+   },
+   "beardlab": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.68
+   }
+  },
+  "C4/L": {
+   "beard2005": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.77
+   },
+   "wu2007": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.715
+   },
+   "beardlab": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.715
+   },
+   "collins2016": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.69
+   }
+  },
+  "C4/G": {
+   "beard2005": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.68
+   },
+   "wu2007": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.74
+   },
+   "beardlab": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.77
+   },
+   "collins2016": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.695
+   }
+  },
+  "F1/L": {
+   "beard2005": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.745
+   },
+   "wu2007": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.73
+   },
+   "beardlab": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.745
+   }
+  },
+  "F1/G": {
+   "beard2005": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.765
+   },
+   "wu2007": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.725
+   },
+   "beardlab": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.72
+   }
+  },
+  "ANT/L": {
+   "beard2005": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.685
+   },
+   "wu2007": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.785
+   },
+   "beardlab": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.76
+   }
+  },
+  "ANT/G": {
+   "beard2005": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.755
+   },
+   "wu2007": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.73
+   },
+   "beardlab": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.7
+   }
+  }
+ },
+ "D3": {
+  "C1/L": {
+   "1.0": {
+    "beard2005": {
+     "beard2005": {
+      "simple_rmse": 2.861345887189724e-07,
+      "morrison_rmse": 5.480882219305859e-13,
+      "morrison_E_over_K": 0.9999998463398815
+     },
+     "wu2007": {
+      "simple_rmse": 0.027335029255145936,
+      "morrison_rmse": 0.02733502925514588,
+      "morrison_E_over_K": 3.7028524085469427e-14
+     },
+     "beardlab": {
+      "simple_rmse": 0.09970980168028384,
+      "morrison_rmse": 0.09970980168028376,
+      "morrison_E_over_K": 3.939476702657582e-16
+     },
+     "proportional": {
+      "simple_rmse": 0.11171237164564322,
+      "morrison_rmse": 0.11171237164564173,
+      "morrison_E_over_K": 1.626173524768042e-15
+     }
+    },
+    "wu2007": {
+     "beard2005": {
+      "simple_rmse": 0.1573176975233717,
+      "morrison_rmse": 0.11321732480747657,
+      "morrison_E_over_K": 987.2665306200996
+     },
+     "wu2007": {
+      "simple_rmse": 4.230488003939686e-06,
+      "morrison_rmse": 4.2830016067524954e-12,
+      "morrison_E_over_K": 0.9999990555648633
+     },
+     "beardlab": {
+      "simple_rmse": 0.09492528000066826,
+      "morrison_rmse": 0.09492528000066777,
+      "morrison_E_over_K": 6.007064394405157e-16
+     },
+     "proportional": {
+      "simple_rmse": 0.10328291272776877,
+      "morrison_rmse": 0.10328291272776877,
+      "morrison_E_over_K": 0.0
+     }
+    },
+    "beardlab": {
+     "beard2005": {
+      "simple_rmse": 0.2693764056327718,
+      "morrison_rmse": 0.23611030629076876,
+      "morrison_E_over_K": 4927.895820728405
+     },
+     "wu2007": {
+      "simple_rmse": 0.0958175843299642,
+      "morrison_rmse": 0.0841702990473733,
+      "morrison_E_over_K": 332651.8691217478
+     },
+     "beardlab": {
+      "simple_rmse": 0.0015438082292642985,
+      "morrison_rmse": 1.1858702940010414e-09,
+      "morrison_E_over_K": 1.0000006275663658
+     },
+     "proportional": {
+      "simple_rmse": 0.0019822306152804748,
+      "morrison_rmse": 0.001982230615250685,
+      "morrison_E_over_K": 6.13985843605962e-16
+     }
+    }
+   },
+   "10.0": {
+    "beard2005": {
+     "beard2005": {
+      "simple_rmse": 2.861372638984293e-06,
+      "morrison_rmse": 1.2487829728162005e-12,
+      "morrison_E_over_K": 10.000003466082624
+     },
+     "wu2007": {
+      "simple_rmse": 0.02733281058230919,
+      "morrison_rmse": 0.027332810582308957,
+      "morrison_E_over_K": 1.1662790882211614e-14
+     },
+     "beardlab": {
+      "simple_rmse": 0.09970738610194028,
+      "morrison_rmse": 0.09970738610194005,
+      "morrison_E_over_K": 3.4006262160296364e-17
+     },
+     "proportional": {
+      "simple_rmse": 0.1117099036169614,
+      "morrison_rmse": 0.11170990361696137,
+      "morrison_E_over_K": 4.485451407158562e-16
+     }
+    },
+    "wu2007": {
+     "beard2005": {
+      "simple_rmse": 0.1572834614314895,
+      "morrison_rmse": 0.11319696836061613,
+      "morrison_E_over_K": 986.6556646912941
+     },
+     "wu2007": {
+      "simple_rmse": 4.241800314705608e-05,
+      "morrison_rmse": 3.322929224583085e-11,
+      "morrison_E_over_K": 10.000006615798885
+     },
+     "beardlab": {
+      "simple_rmse": 0.09488815467824871,
+      "morrison_rmse": 0.09488815467824821,
+      "morrison_E_over_K": 6.248749000953132e-15
+     },
+     "proportional": {
+      "simple_rmse": 0.10324826363332189,
+      "morrison_rmse": 0.10324826363332174,
+      "morrison_E_over_K": 8.840561187022452e-16
+     }
+    },
+    "beardlab": {
+     "beard2005": {
+      "simple_rmse": 0.26122442534065116,
+      "morrison_rmse": 0.2322392570516582,
+      "morrison_E_over_K": 429755.3826743182
+     },
+     "wu2007": {
+      "simple_rmse": 0.10980114628790447,
+      "morrison_rmse": 0.08388471055888425,
+      "morrison_E_over_K": 250685.57629375986
+     },
+     "beardlab": {
+      "simple_rmse": 0.020013964107325623,
+      "morrison_rmse": 1.554611072536663e-10,
+      "morrison_E_over_K": 10.000000059889254
+     },
+     "proportional": {
+      "simple_rmse": 0.015180264812820699,
+      "morrison_rmse": 0.0007130824715174819,
+      "morrison_E_over_K": 1.180005069037123
+     }
+    }
+   },
+   "100.0": {
+    "beard2005": {
+     "beard2005": {
+      "simple_rmse": 2.8635105339572283e-05,
+      "morrison_rmse": 2.0407598305896412e-11,
+      "morrison_E_over_K": 99.99993147250017
+     },
+     "wu2007": {
+      "simple_rmse": 0.02731060603592392,
+      "morrison_rmse": 0.027310606035923907,
+      "morrison_E_over_K": 2.3652849556552397e-14
+     },
+     "beardlab": {
+      "simple_rmse": 0.0996832125794023,
+      "morrison_rmse": 0.09968321257940077,
+      "morrison_E_over_K": 4.310201021768915e-15
+     },
+     "proportional": {
+      "simple_rmse": 0.11168520581888056,
+      "morrison_rmse": 0.11168520581888015,
+      "morrison_E_over_K": 1.071163537395526e-15
+     }
+    },
+    "wu2007": {
+     "beard2005": {
+      "simple_rmse": 0.15693476658684286,
+      "morrison_rmse": 0.11299127404080049,
+      "morrison_E_over_K": 980.5815751734115
+     },
+     "wu2007": {
+      "simple_rmse": 0.00043584070354371266,
+      "morrison_rmse": 8.602552020963133e-11,
+      "morrison_E_over_K": 99.9999817961908
+     },
+     "beardlab": {
+      "simple_rmse": 0.09450701651951574,
+      "morrison_rmse": 0.09450701651951472,
+      "morrison_E_over_K": 4.9028286295426384e-15
+     },
+     "proportional": {
+      "simple_rmse": 0.10289217131389015,
+      "morrison_rmse": 0.10289217131388875,
+      "morrison_E_over_K": 7.065581872155065e-16
+     }
+    },
+    "beardlab": {
+     "beard2005": {
+      "simple_rmse": 0.288974535526181,
+      "morrison_rmse": 0.20505899084791182,
+      "morrison_E_over_K": 2815989.2784324256
+     },
+     "wu2007": {
+      "simple_rmse": 0.26736260780702126,
+      "morrison_rmse": 0.08156265370615769,
+      "morrison_E_over_K": 763060.9683085713
+     },
+     "beardlab": {
+      "simple_rmse": 0.19007074200054594,
+      "morrison_rmse": 1.690997515191525e-10,
+      "morrison_E_over_K": 99.99999971537073
+     },
+     "proportional": {
+      "simple_rmse": 0.17673582825326167,
+      "morrison_rmse": 0.07971056344370257,
+      "morrison_E_over_K": 66.8360610421172
+     }
+    }
+   },
+   "simple_truth_morrison_fit": {
+    "beard2005": {
+     "beard2005": 4.734006883291518e-17,
+     "wu2007": 0.02733527575437044,
+     "beardlab": 0.09971007005798699,
+     "proportional": 0.11171264585141509
+    },
+    "wu2007": {
+     "beard2005": 0.1132195842515179,
+     "wu2007": 1.6737241846796126e-17,
+     "beardlab": 0.0949293942417231,
+     "proportional": 0.10328675214871912
+    },
+    "beardlab": {
+     "beard2005": 0.23657743211647084,
+     "wu2007": 0.0842683864159571,
+     "beardlab": 3.6776732788286617e-17,
+     "proportional": 0.0032925364062978027
+    }
+   }
+  },
+  "C1/G": {
+   "1.0": {
+    "beard2005": {
+     "beard2005": {
+      "simple_rmse": 2.876937316081993e-05,
+      "morrison_rmse": 2.400796438849856e-11,
+      "morrison_E_over_K": 0.9999993475687536
+     },
+     "wu2007": {
+      "simple_rmse": 0.08804980767227322,
+      "morrison_rmse": 0.08804980767227293,
+      "morrison_E_over_K": 3.2680577465977373e-15
+     },
+     "beardlab": {
+      "simple_rmse": 0.18227435549747922,
+      "morrison_rmse": 0.182274355497479,
+      "morrison_E_over_K": 6.708250556506642e-16
+     },
+     "proportional": {
+      "simple_rmse": 0.18506607305188025,
+      "morrison_rmse": 0.18506607305188008,
+      "morrison_E_over_K": 3.590327377443284e-16
+     }
+    },
+    "wu2007": {
+     "beard2005": {
+      "simple_rmse": 0.16192173097907536,
+      "morrison_rmse": 0.06925999182226536,
+      "morrison_E_over_K": 15091.443693677335
+     },
+     "wu2007": {
+      "simple_rmse": 0.0013794769052878704,
+      "morrison_rmse": 8.609761195541578e-11,
+      "morrison_E_over_K": 1.0000000205716242
+     },
+     "beardlab": {
+      "simple_rmse": 0.15231671953847473,
+      "morrison_rmse": 0.15231671953847456,
+      "morrison_E_over_K": 3.0720553770862027e-15
+     },
+     "proportional": {
+      "simple_rmse": 0.15822519095872653,
+      "morrison_rmse": 0.15822519095872653,
+      "morrison_E_over_K": 0.0
+     }
+    },
+    "beardlab": {
+     "beard2005": {
+      "simple_rmse": 0.20801898852091905,
+      "morrison_rmse": 0.14119590147657782,
+      "morrison_E_over_K": 42711.9672912416
+     },
+     "wu2007": {
+      "simple_rmse": 0.1310093200572948,
+      "morrison_rmse": 0.08785731785170597,
+      "morrison_E_over_K": 323.1534258446309
+     },
+     "beardlab": {
+      "simple_rmse": 0.014805223351612776,
+      "morrison_rmse": 1.0184216096274138e-10,
+      "morrison_E_over_K": 1.0000000077112352
+     },
+     "proportional": {
+      "simple_rmse": 0.016165548245393527,
+      "morrison_rmse": 0.014959238216449495,
+      "morrison_E_over_K": 0.20035332941539855
+     }
+    }
+   },
+   "10.0": {
+    "beard2005": {
+     "beard2005": {
+      "simple_rmse": 0.00028939859257534514,
+      "morrison_rmse": 8.502856150394825e-11,
+      "morrison_E_over_K": 10.000000479242072
+     },
+     "wu2007": {
+      "simple_rmse": 0.08785610980939468,
+      "morrison_rmse": 0.08785610980939465,
+      "morrison_E_over_K": 5.436211095482978e-15
+     },
+     "beardlab": {
+      "simple_rmse": 0.18211670234587923,
+      "morrison_rmse": 0.18211670234587915,
+      "morrison_E_over_K": 8.834874427517115e-16
+     },
+     "proportional": {
+      "simple_rmse": 0.18491344522225894,
+      "morrison_rmse": 0.18491344522225883,
+      "morrison_E_over_K": 3.042416621954712e-16
+     }
+    },
+    "wu2007": {
+     "beard2005": {
+      "simple_rmse": 0.1583744747056632,
+      "morrison_rmse": 0.0712856431160128,
+      "morrison_E_over_K": 13988.230703773595
+     },
+     "wu2007": {
+      "simple_rmse": 0.016623642120006905,
+      "morrison_rmse": 1.2800888483645476e-10,
+      "morrison_E_over_K": 9.999999947167014
+     },
+     "beardlab": {
+      "simple_rmse": 0.14388498857415563,
+      "morrison_rmse": 0.14388498857415558,
+      "morrison_E_over_K": 1.6188979553730929e-15
+     },
+     "proportional": {
+      "simple_rmse": 0.15014983051061492,
+      "morrison_rmse": 0.15014983051061434,
+      "morrison_E_over_K": 2.565722767005924e-16
+     }
+    },
+    "beardlab": {
+     "beard2005": {
+      "simple_rmse": 0.23829562177707683,
+      "morrison_rmse": 0.1263147339855041,
+      "morrison_E_over_K": 271792.65220720856
+     },
+     "wu2007": {
+      "simple_rmse": 0.16365425376238918,
+      "morrison_rmse": 0.0737343648672905,
+      "morrison_E_over_K": 1389.4959020461183
+     },
+     "beardlab": {
+      "simple_rmse": 0.07002278467042888,
+      "morrison_rmse": 1.0282183622139823e-10,
+      "morrison_E_over_K": 10.000000023467065
+     },
+     "proportional": {
+      "simple_rmse": 0.0645630310732903,
+      "morrison_rmse": 0.033547298606447874,
+      "morrison_E_over_K": 4.22997697002881
+     }
+    }
+   },
+   "100.0": {
+    "beard2005": {
+     "beard2005": {
+      "simple_rmse": 0.0030793939572716523,
+      "morrison_rmse": 6.26487873353417e-11,
+      "morrison_E_over_K": 99.99999811758853
+     },
+     "wu2007": {
+      "simple_rmse": 0.08583598503794704,
+      "morrison_rmse": 0.08583598503794694,
+      "morrison_E_over_K": 5.606172687021038e-15
+     },
+     "beardlab": {
+      "simple_rmse": 0.18048793915475095,
+      "morrison_rmse": 0.1804879391547507,
+      "morrison_E_over_K": 4.283965950980659e-16
+     },
+     "proportional": {
+      "simple_rmse": 0.1833373754541776,
+      "morrison_rmse": 0.18333737545417753,
+      "morrison_E_over_K": 1.1991972924604169e-15
+     }
+    },
+    "wu2007": {
+     "beard2005": {
+      "simple_rmse": 0.17328699831995054,
+      "morrison_rmse": 0.06684376228316205,
+      "morrison_E_over_K": 93429.91509706526
+     },
+     "wu2007": {
+      "simple_rmse": 0.09179524240418842,
+      "morrison_rmse": 1.943009691092123e-10,
+      "morrison_E_over_K": 99.99999989924173
+     },
+     "beardlab": {
+      "simple_rmse": 0.11192019289755145,
+      "morrison_rmse": 0.11192019289755141,
+      "morrison_E_over_K": 1.2974796683641496e-15
+     },
+     "proportional": {
+      "simple_rmse": 0.11998743549009148,
+      "morrison_rmse": 0.11998743549009121,
+      "morrison_E_over_K": 6.249358996219296e-16
+     }
+    },
+    "beardlab": {
+     "beard2005": {
+      "simple_rmse": 0.24437260181436307,
+      "morrison_rmse": 0.10603437425986487,
+      "morrison_E_over_K": 867903.6833715021
+     },
+     "wu2007": {
+      "simple_rmse": 0.1910944018404922,
+      "morrison_rmse": 0.03918586112531809,
+      "morrison_E_over_K": 366384.61283166724
+     },
+     "beardlab": {
+      "simple_rmse": 0.1407042265375705,
+      "morrison_rmse": 6.657931460486998e-11,
+      "morrison_E_over_K": 99.99999979886726
+     },
+     "proportional": {
+      "simple_rmse": 0.13452337374757195,
+      "morrison_rmse": 0.07265421107841019,
+      "morrison_E_over_K": 2.48410072778353e+16
+     }
+    }
+   },
+   "simple_truth_morrison_fit": {
+    "beard2005": {
+     "beard2005": 6.69489673871845e-17,
+     "wu2007": 0.08807123991161643,
+     "beardlab": 0.18229181619757387,
+     "proportional": 0.18508297795910533
+    },
+    "wu2007": {
+     "beard2005": 0.06909441597125364,
+     "wu2007": 0.0,
+     "beardlab": 0.15320790928086106,
+     "proportional": 0.15909415912202562
+    },
+    "beardlab": {
+     "beard2005": 0.1393123616106565,
+     "wu2007": 0.09435019300812944,
+     "beardlab": 0.0,
+     "proportional": 0.011383694648038277
+    }
+   }
+  },
+  "C3/L": {
+   "1.0": {
+    "beard2005": {
+     "beard2005": {
+      "simple_rmse": 2.7139673820669713e-06,
+      "morrison_rmse": 3.9928248115199734e-12,
+      "morrison_E_over_K": 1.0000014644750732
+     },
+     "wu2007": {
+      "simple_rmse": 0.009657488171726616,
+      "morrison_rmse": 0.007117254914842771,
+      "morrison_E_over_K": 32.331041996417255
+     },
+     "beardlab": {
+      "simple_rmse": 0.1121649263572524,
+      "morrison_rmse": 0.11216492635723187,
+      "morrison_E_over_K": 2.4990622469622926e-13
+     },
+     "proportional": {
+      "simple_rmse": 0.05312883209377693,
+      "morrison_rmse": 0.05312883209377692,
+      "morrison_E_over_K": 3.754674097708053e-16
+     }
+    },
+    "wu2007": {
+     "beard2005": {
+      "simple_rmse": 0.010823935508804733,
+      "morrison_rmse": 0.010823935508804094,
+      "morrison_E_over_K": 2.31856521475857e-12
+     },
+     "wu2007": {
+      "simple_rmse": 6.570243102349932e-05,
+      "morrison_rmse": 4.6711495803169546e-11,
+      "morrison_E_over_K": 1.0000001130250555
+     },
+     "beardlab": {
+      "simple_rmse": 0.10012668290944118,
+      "morrison_rmse": 0.10012668290943666,
+      "morrison_E_over_K": 2.444135776906897e-14
+     },
+     "proportional": {
+      "simple_rmse": 0.05828977595360366,
+      "morrison_rmse": 0.058289775953603594,
+      "morrison_E_over_K": 1.9566069533474337e-16
+     }
+    },
+    "beardlab": {
+     "beard2005": {
+      "simple_rmse": 0.2062637900007527,
+      "morrison_rmse": 0.14408789997306265,
+      "morrison_E_over_K": 9980.389264763025
+     },
+     "wu2007": {
+      "simple_rmse": 0.18255861961401493,
+      "morrison_rmse": 0.061926675049178925,
+      "morrison_E_over_K": 4222.749047772101
+     },
+     "beardlab": {
+      "simple_rmse": 0.0021989134838300527,
+      "morrison_rmse": 8.560751340699751e-10,
+      "morrison_E_over_K": 1.0000002881405188
+     },
+     "proportional": {
+      "simple_rmse": 0.17431222988639408,
+      "morrison_rmse": 0.12555413158383277,
+      "morrison_E_over_K": 1.088563456897087e+16
+     }
+    }
+   },
+   "10.0": {
+    "beard2005": {
+     "beard2005": {
+      "simple_rmse": 2.716290002907064e-05,
+      "morrison_rmse": 5.5396364149363976e-11,
+      "morrison_E_over_K": 9.999988863080338
+     },
+     "wu2007": {
+      "simple_rmse": 0.00967104843284017,
+      "morrison_rmse": 0.00712185460249001,
+      "morrison_E_over_K": 32.36825370630302
+     },
+     "beardlab": {
+      "simple_rmse": 0.11217352137466191,
+      "morrison_rmse": 0.11217352137464089,
+      "morrison_E_over_K": 1.4429047709369537e-14
+     },
+     "proportional": {
+      "simple_rmse": 0.053111943328992384,
+      "morrison_rmse": 0.05311194332899218,
+      "morrison_E_over_K": 3.160633352642651e-16
+     }
+    },
+    "wu2007": {
+     "beard2005": {
+      "simple_rmse": 0.010283594030597424,
+      "morrison_rmse": 0.010283594030597006,
+      "morrison_E_over_K": 1.1515350899298824e-13
+     },
+     "wu2007": {
+      "simple_rmse": 0.000695120485892524,
+      "morrison_rmse": 5.958234067086084e-11,
+      "morrison_E_over_K": 9.999999425178284
+     },
+     "beardlab": {
+      "simple_rmse": 0.10028991946217156,
+      "morrison_rmse": 0.10028991946216963,
+      "morrison_E_over_K": 5.11571262290863e-13
+     },
+     "proportional": {
+      "simple_rmse": 0.05788962010207313,
+      "morrison_rmse": 0.05788962010207283,
+      "morrison_E_over_K": 2.9086424608086308e-15
+     }
+    },
+    "beardlab": {
+     "beard2005": {
+      "simple_rmse": 0.2112519640006918,
+      "morrison_rmse": 0.13854700780296697,
+      "morrison_E_over_K": 7698.594710139618
+     },
+     "wu2007": {
+      "simple_rmse": 0.18806509062782353,
+      "morrison_rmse": 0.04514111134485569,
+      "morrison_E_over_K": 112717.97365250462
+     },
+     "beardlab": {
+      "simple_rmse": 0.021260998619036943,
+      "morrison_rmse": 8.466751849612453e-11,
+      "morrison_E_over_K": 10.00000003229954
+     },
+     "proportional": {
+      "simple_rmse": 0.1801627844427347,
+      "morrison_rmse": 0.13476591451240028,
+      "morrison_E_over_K": 5023508565801714.0
+     }
+    }
+   },
+   "100.0": {
+    "beard2005": {
+     "beard2005": {
+      "simple_rmse": 0.00027396533375149317,
+      "morrison_rmse": 8.750956525740985e-11,
+      "morrison_E_over_K": 99.99999489237001
+     },
+     "wu2007": {
+      "simple_rmse": 0.009807936203587287,
+      "morrison_rmse": 0.007167933792077408,
+      "morrison_E_over_K": 32.738345127511764
+     },
+     "beardlab": {
+      "simple_rmse": 0.11225972145334617,
+      "morrison_rmse": 0.11225972145332594,
+      "morrison_E_over_K": 2.5295978789277063e-13
+     },
+     "proportional": {
+      "simple_rmse": 0.05294143292418303,
+      "morrison_rmse": 0.052941432924182956,
+      "morrison_E_over_K": 1.3675288971907002e-16
+     }
+    },
+    "wu2007": {
+     "beard2005": {
+      "simple_rmse": 0.010801696051609412,
+      "morrison_rmse": 0.007622336675990757,
+      "morrison_E_over_K": 3421.4986842138446
+     },
+     "wu2007": {
+      "simple_rmse": 0.015950944616444487,
+      "morrison_rmse": 1.2190191657190542e-10,
+      "morrison_E_over_K": 100.0000006059846
+     },
+     "beardlab": {
+      "simple_rmse": 0.1020968490107589,
+      "morrison_rmse": 0.10209684901075487,
+      "morrison_E_over_K": 9.728689208008968e-14
+     },
+     "proportional": {
+      "simple_rmse": 0.04740668522030591,
+      "morrison_rmse": 0.0474066852203056,
+      "morrison_E_over_K": 9.234686126208439e-16
+     }
+    },
+    "beardlab": {
+     "beard2005": {
+      "simple_rmse": 0.2266982462816022,
+      "morrison_rmse": 0.10072137938508591,
+      "morrison_E_over_K": 13040.178456656302
+     },
+     "wu2007": {
+      "simple_rmse": 0.2127468766310096,
+      "morrison_rmse": 0.037668385096812355,
+      "morrison_E_over_K": 4.503964436571693e+17
+     },
+     "beardlab": {
+      "simple_rmse": 0.1100170214725288,
+      "morrison_rmse": 1.1243434118190692e-10,
+      "morrison_E_over_K": 100.00000016877374
+     },
+     "proportional": {
+      "simple_rmse": 0.20777276609395764,
+      "morrison_rmse": 0.18478843905468004,
+      "morrison_E_over_K": 501369806915543.2
+     }
+    }
+   },
+   "simple_truth_morrison_fit": {
+    "beard2005": {
+     "beard2005": 2.092155230849516e-17,
+     "wu2007": 0.007116743929305547,
+     "beardlab": 0.11216397163453339,
+     "proportional": 0.053130706807602866
+    },
+    "wu2007": {
+     "beard2005": 0.010880900453506724,
+     "wu2007": 2.367003441645759e-17,
+     "beardlab": 0.10010873233310666,
+     "proportional": 0.0583311556737803
+    },
+    "beardlab": {
+     "beard2005": 0.14486432821387382,
+     "wu2007": 0.06335936118470455,
+     "beardlab": 1.0389083380434467e-15,
+     "proportional": 0.12460727794514787
+    }
+   }
+  },
+  "C3/G": {
+   "1.0": {
+    "beard2005": {
+     "beard2005": {
+      "simple_rmse": 0.0005644169269133998,
+      "morrison_rmse": 1.6575220081670869e-10,
+      "morrison_E_over_K": 1.0000001378572168
+     },
+     "wu2007": {
+      "simple_rmse": 0.05382057405623915,
+      "morrison_rmse": 0.05382057405623889,
+      "morrison_E_over_K": 1.4255684359453972e-16
+     },
+     "beardlab": {
+      "simple_rmse": 0.20536233453870287,
+      "morrison_rmse": 0.20536233453868732,
+      "morrison_E_over_K": 3.0639590706053943e-15
+     },
+     "proportional": {
+      "simple_rmse": 0.11071002440335556,
+      "morrison_rmse": 0.11071002440335478,
+      "morrison_E_over_K": 4.0963240791890814e-16
+     }
+    },
+    "wu2007": {
+     "beard2005": {
+      "simple_rmse": 0.06785870740472835,
+      "morrison_rmse": 0.03808017757612336,
+      "morrison_E_over_K": 135.43785487373884
+     },
+     "wu2007": {
+      "simple_rmse": 0.012920788328152088,
+      "morrison_rmse": 7.726975577772111e-11,
+      "morrison_E_over_K": 0.9999999937824613
+     },
+     "beardlab": {
+      "simple_rmse": 0.14849923911998927,
+      "morrison_rmse": 0.14849923911998925,
+      "morrison_E_over_K": 4.765869637909821e-15
+     },
+     "proportional": {
+      "simple_rmse": 0.06218455144292921,
+      "morrison_rmse": 0.06218455144292741,
+      "morrison_E_over_K": 5.363502076297169e-16
+     }
+    },
+    "beardlab": {
+     "beard2005": {
+      "simple_rmse": 0.1648316881018433,
+      "morrison_rmse": 0.03636594301882484,
+      "morrison_E_over_K": 904308.1640977169
+     },
+     "wu2007": {
+      "simple_rmse": 0.13921384856456318,
+      "morrison_rmse": 0.019147209308738443,
+      "morrison_E_over_K": 19262.750980070254
+     },
+     "beardlab": {
+      "simple_rmse": 0.0026437041572547997,
+      "morrison_rmse": 1.4387302932284275e-10,
+      "morrison_E_over_K": 1.0000000082819032
+     },
+     "proportional": {
+      "simple_rmse": 0.1295354534612691,
+      "morrison_rmse": 0.06557818863384207,
+      "morrison_E_over_K": 6.261426955858373e+16
+     }
+    }
+   },
+   "10.0": {
+    "beard2005": {
+     "beard2005": {
+      "simple_rmse": 0.006007622243761138,
+      "morrison_rmse": 8.376395094963739e-10,
+      "morrison_E_over_K": 9.999998913663449
+     },
+     "wu2007": {
+      "simple_rmse": 0.049742597156660705,
+      "morrison_rmse": 0.04974259715665923,
+      "morrison_E_over_K": 1.6630564949807911e-15
+     },
+     "beardlab": {
+      "simple_rmse": 0.2021205242131613,
+      "morrison_rmse": 0.20212052421316054,
+      "morrison_E_over_K": 1.1531895093555452e-14
+     },
+     "proportional": {
+      "simple_rmse": 0.10715892603788817,
+      "morrison_rmse": 0.10715892603788721,
+      "morrison_E_over_K": 3.946443739636257e-16
+     }
+    },
+    "wu2007": {
+     "beard2005": {
+      "simple_rmse": 0.12010393868030414,
+      "morrison_rmse": 0.03829638226092097,
+      "morrison_E_over_K": 950.282422386367
+     },
+     "wu2007": {
+      "simple_rmse": 0.06401355073213164,
+      "morrison_rmse": 7.024840986912394e-11,
+      "morrison_E_over_K": 10.000000019921623
+     },
+     "beardlab": {
+      "simple_rmse": 0.11423468500793749,
+      "morrison_rmse": 0.11423468500793747,
+      "morrison_E_over_K": 1.8530932390229724e-14
+     },
+     "proportional": {
+      "simple_rmse": 0.06275587257433148,
+      "morrison_rmse": 0.06086086593617612,
+      "morrison_E_over_K": 0.5772897351127311
+     }
+    },
+    "beardlab": {
+     "beard2005": {
+      "simple_rmse": 0.17276346602857262,
+      "morrison_rmse": 0.022931644615754684,
+      "morrison_E_over_K": 911164.8532617212
+     },
+     "wu2007": {
+      "simple_rmse": 0.14743906275679933,
+      "morrison_rmse": 0.0078085087914275125,
+      "morrison_E_over_K": 22432.928969712284
+     },
+     "beardlab": {
+      "simple_rmse": 0.01861764181696498,
+      "morrison_rmse": 1.6408039329472996e-10,
+      "morrison_E_over_K": 10.000000102233088
+     },
+     "proportional": {
+      "simple_rmse": 0.13796851583375577,
+      "morrison_rmse": 0.07615643561497086,
+      "morrison_E_over_K": 4.633109187480309e+16
+     }
+    }
+   },
+   "100.0": {
+    "beard2005": {
+     "beard2005": {
+      "simple_rmse": 0.07079709798326371,
+      "morrison_rmse": 7.185103081412415e-11,
+      "morrison_E_over_K": 100.0000000451621
+     },
+     "wu2007": {
+      "simple_rmse": 0.04124900813179096,
+      "morrison_rmse": 0.038044761642064856,
+      "morrison_E_over_K": 1.050227476654281
+     },
+     "beardlab": {
+      "simple_rmse": 0.17779620676335536,
+      "morrison_rmse": 0.17779620676333352,
+      "morrison_E_over_K": 2.514411239916309e-14
+     },
+     "proportional": {
+      "simple_rmse": 0.08380551295540248,
+      "morrison_rmse": 0.08380551295540233,
+      "morrison_E_over_K": 7.710771384841016e-16
+     }
+    },
+    "wu2007": {
+     "beard2005": {
+      "simple_rmse": 0.1767397394524357,
+      "morrison_rmse": 0.016958904693641367,
+      "morrison_E_over_K": 4264.471427101454
+     },
+     "wu2007": {
+      "simple_rmse": 0.1258994384844477,
+      "morrison_rmse": 5.26939082554462e-11,
+      "morrison_E_over_K": 100.00000020354103
+     },
+     "beardlab": {
+      "simple_rmse": 0.06303157697689368,
+      "morrison_rmse": 0.06095157783118025,
+      "morrison_E_over_K": 8.892057476715824
+     },
+     "proportional": {
+      "simple_rmse": 0.10638349009894277,
+      "morrison_rmse": 0.07694015777006774,
+      "morrison_E_over_K": 9.753097055332685
+     }
+    },
+    "beardlab": {
+     "beard2005": {
+      "simple_rmse": 0.19769629650714782,
+      "morrison_rmse": 0.0030118391627602012,
+      "morrison_E_over_K": 1.413082457087113e+16
+     },
+     "wu2007": {
+      "simple_rmse": 0.17761820291418215,
+      "morrison_rmse": 0.022476388555254172,
+      "morrison_E_over_K": 339561511456.1708
+     },
+     "beardlab": {
+      "simple_rmse": 0.06618161704492731,
+      "morrison_rmse": 1.5114093115357498e-10,
+      "morrison_E_over_K": 99.99999949602106
+     },
+     "proportional": {
+      "simple_rmse": 0.17035407838865746,
+      "morrison_rmse": 0.12350160960331386,
+      "morrison_E_over_K": 5.791528519135675e+17
+     }
+    }
+   },
+   "simple_truth_morrison_fit": {
+    "beard2005": {
+     "beard2005": 0.0,
+     "wu2007": 0.0542598586600049,
+     "beardlab": 0.20571614669995358,
+     "proportional": 0.11109459505422305
+    },
+    "wu2007": {
+     "beard2005": 0.03434724597380535,
+     "wu2007": 4.825582231507994e-17,
+     "beardlab": 0.15686408733669494,
+     "proportional": 0.06763926455677953
+    },
+    "beardlab": {
+     "beard2005": 0.03829613990160077,
+     "wu2007": 0.02107510575683737,
+     "beardlab": 3.347448369359225e-17,
+     "proportional": 0.06444776464769775
+    }
+   }
+  },
+  "C4/L": {
+   "1.0": {
+    "beard2005": {
+     "beard2005": {
+      "simple_rmse": 0.00020629416335735478,
+      "morrison_rmse": 9.180671148931691e-11,
+      "morrison_E_over_K": 1.000000158683939
+     },
+     "wu2007": {
+      "simple_rmse": 0.040933161187494724,
+      "morrison_rmse": 0.021831774111304308,
+      "morrison_E_over_K": 192.7863020750023
+     },
+     "beardlab": {
+      "simple_rmse": 0.020501512646084758,
+      "morrison_rmse": 0.02050151264608317,
+      "morrison_E_over_K": 2.6164422723307313e-15
+     },
+     "collins2016": {
+      "simple_rmse": 0.02053775922240744,
+      "morrison_rmse": 0.02053775922240682,
+      "morrison_E_over_K": 1.1997254935391016e-16
+     },
+     "proportional": {
+      "simple_rmse": 0.015453228828162338,
+      "morrison_rmse": 0.01545322882815917,
+      "morrison_E_over_K": 1.4008958816507884e-16
+     }
+    },
+    "wu2007": {
+     "beard2005": {
+      "simple_rmse": 0.03393421005007051,
+      "morrison_rmse": 0.03393421005007009,
+      "morrison_E_over_K": 1.2512585454735938e-13
+     },
+     "wu2007": {
+      "simple_rmse": 6.524064858506968e-06,
+      "morrison_rmse": 8.613918665601431e-12,
+      "morrison_E_over_K": 0.9999995364848536
+     },
+     "beardlab": {
+      "simple_rmse": 0.057146080334563566,
+      "morrison_rmse": 0.05714608033456343,
+      "morrison_E_over_K": 3.222036165847043e-15
+     },
+     "collins2016": {
+      "simple_rmse": 0.05701520264961398,
+      "morrison_rmse": 0.05701520264961387,
+      "morrison_E_over_K": 1.1828964378532671e-15
+     },
+     "proportional": {
+      "simple_rmse": 0.05559491299432418,
+      "morrison_rmse": 0.05559491299432342,
+      "morrison_E_over_K": 3.698249885752739e-15
+     }
+    },
+    "beardlab": {
+     "beard2005": {
+      "simple_rmse": 0.033237565404876136,
+      "morrison_rmse": 0.015014231887545772,
+      "morrison_E_over_K": 229.5405802393595
+     },
+     "wu2007": {
+      "simple_rmse": 0.07284026523479584,
+      "morrison_rmse": 0.03915179731534681,
+      "morrison_E_over_K": 2281.2122014362412
+     },
+     "beardlab": {
+      "simple_rmse": 0.01172252111316115,
+      "morrison_rmse": 8.6750850977944e-11,
+      "morrison_E_over_K": 1.0000000036387546
+     },
+     "collins2016": {
+      "simple_rmse": 0.011856867929161592,
+      "morrison_rmse": 6.716756252905021e-05,
+      "morrison_E_over_K": 0.9957694592678188
+     },
+     "proportional": {
+      "simple_rmse": 0.016453252928026147,
+      "morrison_rmse": 0.0010098491743056705,
+      "morrison_E_over_K": 1.2856080661753058
+     }
+    },
+    "collins2016": {
+     "beard2005": {
+      "simple_rmse": 0.033251366288642906,
+      "morrison_rmse": 0.01495773260678578,
+      "morrison_E_over_K": 230.50305597958888
+     },
+     "wu2007": {
+      "simple_rmse": 0.07285000989363505,
+      "morrison_rmse": 0.039043668116941044,
+      "morrison_E_over_K": 2297.730815350968
+     },
+     "beardlab": {
+      "simple_rmse": 0.011753626508578635,
+      "morrison_rmse": 6.701186994677832e-05,
+      "morrison_E_over_K": 1.0042527098566885
+     },
+     "collins2016": {
+      "simple_rmse": 0.011887694847821957,
+      "morrison_rmse": 9.715225498939052e-11,
+      "morrison_E_over_K": 0.9999999960923296
+     },
+     "proportional": {
+      "simple_rmse": 0.01648008863144486,
+      "morrison_rmse": 0.001073907907104578,
+      "morrison_E_over_K": 1.2894166055997496
+     }
+    }
+   },
+   "10.0": {
+    "beard2005": {
+     "beard2005": {
+      "simple_rmse": 0.002123659582819173,
+      "morrison_rmse": 2.0224921041094687e-10,
+      "morrison_E_over_K": 10.000000678460319
+     },
+     "wu2007": {
+      "simple_rmse": 0.04284437555724437,
+      "morrison_rmse": 0.022085497228432782,
+      "morrison_E_over_K": 194.98312377981918
+     },
+     "beardlab": {
+      "simple_rmse": 0.018843828482776614,
+      "morrison_rmse": 0.018843828482776447,
+      "morrison_E_over_K": 4.482673568783135e-16
+     },
+     "collins2016": {
+      "simple_rmse": 0.01888397759960224,
+      "morrison_rmse": 0.018883977599601767,
+      "morrison_E_over_K": 1.2686140084589902e-15
+     },
+     "proportional": {
+      "simple_rmse": 0.013972075874136914,
+      "morrison_rmse": 0.013972075874136914,
+      "morrison_E_over_K": 0.0
+     }
+    },
+    "wu2007": {
+     "beard2005": {
+      "simple_rmse": 0.033901123220156315,
+      "morrison_rmse": 0.033901123220156267,
+      "morrison_E_over_K": 2.421048563978284e-13
+     },
+     "wu2007": {
+      "simple_rmse": 6.562159589261855e-05,
+      "morrison_rmse": 7.61035470959943e-11,
+      "morrison_E_over_K": 9.999994198626483
+     },
+     "beardlab": {
+      "simple_rmse": 0.057112962381257876,
+      "morrison_rmse": 0.05711296238125766,
+      "morrison_E_over_K": 4.40488398067262e-15
+     },
+     "collins2016": {
+      "simple_rmse": 0.05698218949468463,
+      "morrison_rmse": 0.05698218949468454,
+      "morrison_E_over_K": 4.307635558510693e-15
+     },
+     "proportional": {
+      "simple_rmse": 0.055559279532545025,
+      "morrison_rmse": 0.055559279532545,
+      "morrison_E_over_K": 1.0283657276163883e-16
+     }
+    },
+    "beardlab": {
+     "beard2005": {
+      "simple_rmse": 0.10311598316907247,
+      "morrison_rmse": 0.0628266846431459,
+      "morrison_E_over_K": 145.34961287654576
+     },
+     "wu2007": {
+      "simple_rmse": 0.15281020156411587,
+      "morrison_rmse": 0.06913728108245498,
+      "morrison_E_over_K": 733.0532558050642
+     },
+     "beardlab": {
+      "simple_rmse": 0.0898324114547457,
+      "morrison_rmse": 6.257907292014345e-11,
+      "morrison_E_over_K": 9.999999982558206
+     },
+     "collins2016": {
+      "simple_rmse": 0.08896698023496097,
+      "morrison_rmse": 0.0029507543851010213,
+      "morrison_E_over_K": 9.558865216782397
+     },
+     "proportional": {
+      "simple_rmse": 0.09951315254312698,
+      "morrison_rmse": 0.016406939887168345,
+      "morrison_E_over_K": 13.959984107297991
+     }
+    },
+    "collins2016": {
+     "beard2005": {
+      "simple_rmse": 0.10539556345144542,
+      "morrison_rmse": 0.060937290219801654,
+      "morrison_E_over_K": 518.4008641957496
+     },
+     "wu2007": {
+      "simple_rmse": 0.1555806898933901,
+      "morrison_rmse": 0.06714810949915197,
+      "morrison_E_over_K": 725.7517700603254
+     },
+     "beardlab": {
+      "simple_rmse": 0.09247064329677002,
+      "morrison_rmse": 0.0029896920207900324,
+      "morrison_E_over_K": 10.444532358673818
+     },
+     "collins2016": {
+      "simple_rmse": 0.09154713553761948,
+      "morrison_rmse": 2.57783620862487e-10,
+      "morrison_E_over_K": 9.999999964099807
+     },
+     "proportional": {
+      "simple_rmse": 0.10226473256376699,
+      "morrison_rmse": 0.019300674363251277,
+      "morrison_E_over_K": 14.57291948569066
+     }
+    }
+   },
+   "100.0": {
+    "beard2005": {
+     "beard2005": {
+      "simple_rmse": 0.030687721247350006,
+      "morrison_rmse": 1.7330575669515879e-10,
+      "morrison_E_over_K": 99.99999992900909
+     },
+     "wu2007": {
+      "simple_rmse": 0.07268329986503623,
+      "morrison_rmse": 0.025110451370628346,
+      "morrison_E_over_K": 214.46902386538721
+     },
+     "beardlab": {
+      "simple_rmse": 0.021220877465552332,
+      "morrison_rmse": 0.016484615178827367,
+      "morrison_E_over_K": 0.7082797186291017
+     },
+     "collins2016": {
+      "simple_rmse": 0.020612417356557243,
+      "morrison_rmse": 0.016044609920721837,
+      "morrison_E_over_K": 0.6684634997844764
+     },
+     "proportional": {
+      "simple_rmse": 0.02686042024697873,
+      "morrison_rmse": 0.018317057332859404,
+      "morrison_E_over_K": 1.0365515410668595
+     }
+    },
+    "wu2007": {
+     "beard2005": {
+      "simple_rmse": 0.03354319027723444,
+      "morrison_rmse": 0.033543190277234416,
+      "morrison_E_over_K": 1.380601604911974e-14
+     },
+     "wu2007": {
+      "simple_rmse": 0.0006965546883788121,
+      "morrison_rmse": 9.68590644506578e-11,
+      "morrison_E_over_K": 99.99999484448392
+     },
+     "beardlab": {
+      "simple_rmse": 0.05675524743280252,
+      "morrison_rmse": 0.05675524743280215,
+      "morrison_E_over_K": 9.427370684921247e-16
+     },
+     "collins2016": {
+      "simple_rmse": 0.056625404921827036,
+      "morrison_rmse": 0.05662540492182697,
+      "morrison_E_over_K": 4.05630194405279e-15
+     },
+     "proportional": {
+      "simple_rmse": 0.05517479897601773,
+      "morrison_rmse": 0.05517479897601707,
+      "morrison_E_over_K": 1.1304105011091989e-15
+     }
+    },
+    "beardlab": {
+     "beard2005": {
+      "simple_rmse": 0.14526619125787218,
+      "morrison_rmse": 0.09582845808995909,
+      "morrison_E_over_K": 251.24528783455273
+     },
+     "wu2007": {
+      "simple_rmse": 0.20338658521163025,
+      "morrison_rmse": 0.09011873437712895,
+      "morrison_E_over_K": 472.22016369757364
+     },
+     "beardlab": {
+      "simple_rmse": 0.14461114123564012,
+      "morrison_rmse": 2.1764022980249023e-10,
+      "morrison_E_over_K": 100.00000034508138
+     },
+     "collins2016": {
+      "simple_rmse": 0.14233623038258397,
+      "morrison_rmse": 0.004892293786340411,
+      "morrison_E_over_K": 97.5652304712883
+     },
+     "proportional": {
+      "simple_rmse": 0.15613233408622448,
+      "morrison_rmse": 0.03768046008870412,
+      "morrison_E_over_K": 690.5982875417133
+     }
+    },
+    "collins2016": {
+     "beard2005": {
+      "simple_rmse": 0.14742039671840004,
+      "morrison_rmse": 0.0931341808741182,
+      "morrison_E_over_K": 258.74355244685427
+     },
+     "wu2007": {
+      "simple_rmse": 0.20640419890190773,
+      "morrison_rmse": 0.08726464182686022,
+      "morrison_E_over_K": 480.9111509493586
+     },
+     "beardlab": {
+      "simple_rmse": 0.14714723471799723,
+      "morrison_rmse": 0.0048952876132207085,
+      "morrison_E_over_K": 102.30413781061313
+     },
+     "collins2016": {
+      "simple_rmse": 0.14476548267959768,
+      "morrison_rmse": 6.087286361455735e-11,
+      "morrison_E_over_K": 99.99999971258082
+     },
+     "proportional": {
+      "simple_rmse": 0.15886299680523278,
+      "morrison_rmse": 0.04135240939278956,
+      "morrison_E_over_K": 715.232829833189
+     }
+    }
+   },
+   "simple_truth_morrison_fit": {
+    "beard2005": {
+     "beard2005": 6.69489673871845e-17,
+     "wu2007": 0.021804091573562067,
+     "beardlab": 0.020685429422785923,
+     "collins2016": 0.020720887879317598,
+     "proportional": 0.01562380423030092
+    },
+    "wu2007": {
+     "beard2005": 0.03393785765114592,
+     "wu2007": 8.462244207249363e-17,
+     "beardlab": 0.05714973199352996,
+     "collins2016": 0.05701884254659121,
+     "proportional": 0.055598842457080085
+    },
+    "beardlab": {
+     "beard2005": 0.012578974909887365,
+     "wu2007": 0.03242881964603271,
+     "beardlab": 7.595416779967881e-17,
+     "collins2016": 7.694323675555643e-05,
+     "proportional": 0.000478899683060014
+    },
+    "collins2016": {
+     "beard2005": 0.012483446574899379,
+     "wu2007": 0.032204743075506616,
+     "beardlab": 0.00016803936735975138,
+     "collins2016": 4.308011290871578e-17,
+     "proportional": 0.0005452071470979394
+    }
+   }
+  },
+  "C4/G": {
+   "1.0": {
+    "beard2005": {
+     "beard2005": {
+      "simple_rmse": 0.0015290137263236057,
+      "morrison_rmse": 1.7165801266887189e-10,
+      "morrison_E_over_K": 0.9999998880933139
+     },
+     "wu2007": {
+      "simple_rmse": 0.08789238414603358,
+      "morrison_rmse": 0.03004936565902535,
+      "morrison_E_over_K": 35.4250645198014
+     },
+     "beardlab": {
+      "simple_rmse": 0.01636624351783361,
+      "morrison_rmse": 0.016257454432844654,
+      "morrison_E_over_K": 0.06254995784949197
+     },
+     "collins2016": {
+      "simple_rmse": 0.014029054523069408,
+      "morrison_rmse": 0.014029054523069127,
+      "morrison_E_over_K": 4.4234135433994896e-15
+     },
+     "proportional": {
+      "simple_rmse": 0.02463422424137255,
+      "morrison_rmse": 0.020215287896517026,
+      "morrison_E_over_K": 0.5284653340544122
+     }
+    },
+    "wu2007": {
+     "beard2005": {
+      "simple_rmse": 0.08026145522659653,
+      "morrison_rmse": 0.08026145522659624,
+      "morrison_E_over_K": 2.575030152010552e-14
+     },
+     "wu2007": {
+      "simple_rmse": 0.0023396106891869933,
+      "morrison_rmse": 1.1223328035946172e-10,
+      "morrison_E_over_K": 1.0000000458877092
+     },
+     "beardlab": {
+      "simple_rmse": 0.09678622709360919,
+      "morrison_rmse": 0.09678622709360907,
+      "morrison_E_over_K": 5.689705190179472e-16
+     },
+     "collins2016": {
+      "simple_rmse": 0.09941968906876941,
+      "morrison_rmse": 0.09941968906876927,
+      "morrison_E_over_K": 3.679761422600123e-16
+     },
+     "proportional": {
+      "simple_rmse": 0.08662412277062705,
+      "morrison_rmse": 0.08662412277062685,
+      "morrison_E_over_K": 4.272901184688767e-16
+     }
+    },
+    "beardlab": {
+     "beard2005": {
+      "simple_rmse": 0.026868789435638408,
+      "morrison_rmse": 0.025103266343468093,
+      "morrison_E_over_K": 8.256333124379513
+     },
+     "wu2007": {
+      "simple_rmse": 0.10738810637415262,
+      "morrison_rmse": 0.04890620787261365,
+      "morrison_E_over_K": 84.64232686590965
+     },
+     "beardlab": {
+      "simple_rmse": 0.021305685119310813,
+      "morrison_rmse": 1.168794482317982e-10,
+      "morrison_E_over_K": 0.9999999977926698
+     },
+     "collins2016": {
+      "simple_rmse": 0.01744968531230572,
+      "morrison_rmse": 0.0033549648361349514,
+      "morrison_E_over_K": 0.7696450870704822
+     },
+     "proportional": {
+      "simple_rmse": 0.03595568905386328,
+      "morrison_rmse": 0.008015832901136966,
+      "morrison_E_over_K": 2.0241234366865357
+     }
+    },
+    "collins2016": {
+     "beard2005": {
+      "simple_rmse": 0.028913545244186732,
+      "morrison_rmse": 0.024631959397175707,
+      "morrison_E_over_K": 14.487728290529146
+     },
+     "wu2007": {
+      "simple_rmse": 0.1113100917213539,
+      "morrison_rmse": 0.04596769222122294,
+      "morrison_E_over_K": 89.68992051972043
+     },
+     "beardlab": {
+      "simple_rmse": 0.025612713156978818,
+      "morrison_rmse": 0.003416381816098942,
+      "morrison_E_over_K": 1.2478617411894828
+     },
+     "collins2016": {
+      "simple_rmse": 0.02127676084441569,
+      "morrison_rmse": 1.4799038421390599e-09,
+      "morrison_E_over_K": 1.0000000765719959
+     },
+     "proportional": {
+      "simple_rmse": 0.040437265614705196,
+      "morrison_rmse": 0.011988659369923611,
+      "morrison_E_over_K": 2.342774470477337
+     }
+    }
+   },
+   "10.0": {
+    "beard2005": {
+     "beard2005": {
+      "simple_rmse": 0.012719566109769233,
+      "morrison_rmse": 1.4298720571615433e-10,
+      "morrison_E_over_K": 10.000000012601262
+     },
+     "wu2007": {
+      "simple_rmse": 0.09782999216324631,
+      "morrison_rmse": 0.0256858949610685,
+      "morrison_E_over_K": 56.03094474116987
+     },
+     "beardlab": {
+      "simple_rmse": 0.023878614041285978,
+      "morrison_rmse": 0.021252238992708766,
+      "morrison_E_over_K": 0.396004957884806
+     },
+     "collins2016": {
+      "simple_rmse": 0.01952406462172453,
+      "morrison_rmse": 0.018380655008713293,
+      "morrison_E_over_K": 0.22934336390734075
+     },
+     "proportional": {
+      "simple_rmse": 0.034873008092786824,
+      "morrison_rmse": 0.026818761774199906,
+      "morrison_E_over_K": 0.9270442203203788
+     }
+    },
+    "wu2007": {
+     "beard2005": {
+      "simple_rmse": 0.06272226337483357,
+      "morrison_rmse": 0.06272226337483275,
+      "morrison_E_over_K": 1.6493898898560196e-14
+     },
+     "wu2007": {
+      "simple_rmse": 0.02914045830599405,
+      "morrison_rmse": 2.585244840675363e-10,
+      "morrison_E_over_K": 9.999999933755706
+     },
+     "beardlab": {
+      "simple_rmse": 0.0819800215492233,
+      "morrison_rmse": 0.08198002154922325,
+      "morrison_E_over_K": 2.3169366798302343e-16
+     },
+     "collins2016": {
+      "simple_rmse": 0.08404874382002496,
+      "morrison_rmse": 0.08404874382002493,
+      "morrison_E_over_K": 1.2515034661588481e-16
+     },
+     "proportional": {
+      "simple_rmse": 0.07326706735520186,
+      "morrison_rmse": 0.0732670673552017,
+      "morrison_E_over_K": 9.524348139885848e-16
+     }
+    },
+    "beardlab": {
+     "beard2005": {
+      "simple_rmse": 0.06773129156369169,
+      "morrison_rmse": 0.047056524261956285,
+      "morrison_E_over_K": 95.42648898592505
+     },
+     "wu2007": {
+      "simple_rmse": 0.1383144739221845,
+      "morrison_rmse": 0.05179285389448655,
+      "morrison_E_over_K": 4770.104031124986
+     },
+     "beardlab": {
+      "simple_rmse": 0.06745853353698529,
+      "morrison_rmse": 4.8911650648232506e-11,
+      "morrison_E_over_K": 9.999999986401743
+     },
+     "collins2016": {
+      "simple_rmse": 0.06415736662785025,
+      "morrison_rmse": 0.004265880081644548,
+      "morrison_E_over_K": 9.13922452867818
+     },
+     "proportional": {
+      "simple_rmse": 0.08037230059252527,
+      "morrison_rmse": 0.015929309371364803,
+      "morrison_E_over_K": 19.549318601234607
+     }
+    },
+    "collins2016": {
+     "beard2005": {
+      "simple_rmse": 0.07027673051097402,
+      "morrison_rmse": 0.04526196950802382,
+      "morrison_E_over_K": 100.65544401108572
+     },
+     "wu2007": {
+      "simple_rmse": 0.1415167620258273,
+      "morrison_rmse": 0.04719503719854724,
+      "morrison_E_over_K": 4756.101103541375
+     },
+     "beardlab": {
+      "simple_rmse": 0.0707486300210609,
+      "morrison_rmse": 0.004280398233851395,
+      "morrison_E_over_K": 10.872093202845193
+     },
+     "collins2016": {
+      "simple_rmse": 0.06726522069107514,
+      "morrison_rmse": 4.157226028480563e-11,
+      "morrison_E_over_K": 10.000000013873528
+     },
+     "proportional": {
+      "simple_rmse": 0.08382811082820922,
+      "morrison_rmse": 0.020011192826162347,
+      "morrison_E_over_K": 22.013926931431655
+     }
+    }
+   },
+   "100.0": {
+    "beard2005": {
+     "beard2005": {
+      "simple_rmse": 0.06337902795088524,
+      "morrison_rmse": 1.459122392653272e-10,
+      "morrison_E_over_K": 99.9999998715247
+     },
+     "wu2007": {
+      "simple_rmse": 0.14155041444998384,
+      "morrison_rmse": 0.017762206007280092,
+      "morrison_E_over_K": 189.39880844665288
+     },
+     "beardlab": {
+      "simple_rmse": 0.07131239202279034,
+      "morrison_rmse": 0.04684217249479985,
+      "morrison_E_over_K": 3.7043911252243817
+     },
+     "collins2016": {
+      "simple_rmse": 0.06637531938472085,
+      "morrison_rmse": 0.04327541413653723,
+      "morrison_E_over_K": 3.3246051279524473
+     },
+     "proportional": {
+      "simple_rmse": 0.08438791827225657,
+      "morrison_rmse": 0.057986214254537,
+      "morrison_E_over_K": 5.217828069463182
+     }
+    },
+    "wu2007": {
+     "beard2005": {
+      "simple_rmse": 0.05011798066908469,
+      "morrison_rmse": 0.03370057190386753,
+      "morrison_E_over_K": 48.89413665189776
+     },
+     "wu2007": {
+      "simple_rmse": 0.1172200373591642,
+      "morrison_rmse": 1.483205531979166e-10,
+      "morrison_E_over_K": 100.0000004067993
+     },
+     "beardlab": {
+      "simple_rmse": 0.07015794097804931,
+      "morrison_rmse": 0.06740928702568424,
+      "morrison_E_over_K": 0.8031594871028778
+     },
+     "collins2016": {
+      "simple_rmse": 0.06694640817770464,
+      "morrison_rmse": 0.06506985241919351,
+      "morrison_E_over_K": 0.6227128625331709
+     },
+     "proportional": {
+      "simple_rmse": 0.07700362271395957,
+      "morrison_rmse": 0.07270351797925198,
+      "morrison_E_over_K": 1.063813677797056
+     }
+    },
+    "beardlab": {
+     "beard2005": {
+      "simple_rmse": 0.09000183262664771,
+      "morrison_rmse": 0.051312074462265475,
+      "morrison_E_over_K": 8512.339723006966
+     },
+     "wu2007": {
+      "simple_rmse": 0.1438307927618161,
+      "morrison_rmse": 0.03751704811169717,
+      "morrison_E_over_K": 90573.1884233746
+     },
+     "beardlab": {
+      "simple_rmse": 0.09296152117425838,
+      "morrison_rmse": 5.0086484092047474e-11,
+      "morrison_E_over_K": 99.99999972614087
+     },
+     "collins2016": {
+      "simple_rmse": 0.09014783424174354,
+      "morrison_rmse": 0.004398921328224354,
+      "morrison_E_over_K": 95.72432763593477
+     },
+     "proportional": {
+      "simple_rmse": 0.1031702404403601,
+      "morrison_rmse": 0.01734823609527154,
+      "morrison_E_over_K": 6.7577126066972456e+16
+     }
+    },
+    "collins2016": {
+     "beard2005": {
+      "simple_rmse": 0.0917606889978182,
+      "morrison_rmse": 0.04710681123243835,
+      "morrison_E_over_K": 8510.109357905092
+     },
+     "wu2007": {
+      "simple_rmse": 0.14635812578572188,
+      "morrison_rmse": 0.033295823172356596,
+      "morrison_E_over_K": 90531.2146200957
+     },
+     "beardlab": {
+      "simple_rmse": 0.09523335131158124,
+      "morrison_rmse": 0.004391705775700103,
+      "morrison_E_over_K": 104.52617204330959
+     },
+     "collins2016": {
+      "simple_rmse": 0.0922618233516731,
+      "morrison_rmse": 1.3651984998435764e-10,
+      "morrison_E_over_K": 99.99999880223353
+     },
+     "proportional": {
+      "simple_rmse": 0.10564563866252852,
+      "morrison_rmse": 0.021768074995568893,
+      "morrison_E_over_K": 2.6860434107477356e+16
+     }
+    }
+   },
+   "simple_truth_morrison_fit": {
+    "beard2005": {
+     "beard2005": 0.0,
+     "wu2007": 0.03038116643187108,
+     "beardlab": 0.015743764861215037,
+     "collins2016": 0.013859129221279912,
+     "proportional": 0.019473339345876185
+    },
+    "wu2007": {
+     "beard2005": 0.08198731343007916,
+     "wu2007": 7.40280089863538e-17,
+     "beardlab": 0.09837847741889817,
+     "collins2016": 0.10102977076208078,
+     "proportional": 0.08815276567251673
+    },
+    "beardlab": {
+     "beard2005": 0.017579160040034205,
+     "wu2007": 0.048195810253046846,
+     "beardlab": 1.039571702968024e-16,
+     "collins2016": 0.005368523632407411,
+     "proportional": 0.003791750774610754
+    },
+    "collins2016": {
+     "beard2005": 0.01580566837902963,
+     "wu2007": 0.04636762087832568,
+     "beardlab": 0.0029539813770837866,
+     "collins2016": 6.951498626201384e-17,
+     "proportional": 0.007528530161535073
+    }
+   }
+  },
+  "F1/L": {
+   "1.0": {
+    "beard2005": {
+     "beard2005": {
+      "simple_rmse": 8.675335986916484e-07,
+      "morrison_rmse": 7.182118967334029e-13,
+      "morrison_E_over_K": 0.9999992320101407
+     },
+     "wu2007": {
+      "simple_rmse": 0.3210605491488487,
+      "morrison_rmse": 0.25195364638655116,
+      "morrison_E_over_K": 0.02567470112930603
+     },
+     "beardlab": {
+      "simple_rmse": 0.013800236989954176,
+      "morrison_rmse": 0.01380023698995371,
+      "morrison_E_over_K": 1.0860105264616396e-14
+     },
+     "proportional": {
+      "simple_rmse": 0.07048187797962197,
+      "morrison_rmse": 0.07048187797962054,
+      "morrison_E_over_K": 3.6233066059154006e-16
+     }
+    },
+    "wu2007": {
+     "beard2005": {
+      "simple_rmse": 0.04165690804183228,
+      "morrison_rmse": 0.04165690804183098,
+      "morrison_E_over_K": 4.5231640071094914e-13
+     },
+     "wu2007": {
+      "simple_rmse": 3.1435263353957955e-07,
+      "morrison_rmse": 1.9600720025108265e-13,
+      "morrison_E_over_K": 1.0000006199949019
+     },
+     "beardlab": {
+      "simple_rmse": 0.042411181733556284,
+      "morrison_rmse": 0.04241118173355264,
+      "morrison_E_over_K": 1.4487060189657258e-16
+     },
+     "proportional": {
+      "simple_rmse": 0.07164382079115882,
+      "morrison_rmse": 0.07164382079115758,
+      "morrison_E_over_K": 8.679772486546098e-16
+     }
+    },
+    "beardlab": {
+     "beard2005": {
+      "simple_rmse": 0.031087660974188358,
+      "morrison_rmse": 0.022316982292620267,
+      "morrison_E_over_K": 96410.73502818728
+     },
+     "wu2007": {
+      "simple_rmse": 0.41822267685771214,
+      "morrison_rmse": 0.34456999021496554,
+      "morrison_E_over_K": 8748.949132507396
+     },
+     "beardlab": {
+      "simple_rmse": 0.00018508889200730027,
+      "morrison_rmse": 9.490031386843761e-11,
+      "morrison_E_over_K": 1.000000393368155
+     },
+     "proportional": {
+      "simple_rmse": 0.04699564695492209,
+      "morrison_rmse": 0.04699564695492054,
+      "morrison_E_over_K": 3.242912741943143e-15
+     }
+    }
+   },
+   "10.0": {
+    "beard2005": {
+     "beard2005": {
+      "simple_rmse": 8.676424235526176e-06,
+      "morrison_rmse": 9.311701367083394e-12,
+      "morrison_E_over_K": 10.000010030170639
+     },
+     "wu2007": {
+      "simple_rmse": 0.3210546503770333,
+      "morrison_rmse": 0.25195011072995915,
+      "morrison_E_over_K": 0.025671394466166144
+     },
+     "beardlab": {
+      "simple_rmse": 0.013793263860560795,
+      "morrison_rmse": 0.013793263860560779,
+      "morrison_E_over_K": 1.747071120160529e-17
+     },
+     "proportional": {
+      "simple_rmse": 0.07047477374975891,
+      "morrison_rmse": 0.07047477374975872,
+      "morrison_E_over_K": 4.526036425558023e-17
+     }
+    },
+    "wu2007": {
+     "beard2005": {
+      "simple_rmse": 0.041654246016348526,
+      "morrison_rmse": 0.04165424601634848,
+      "morrison_E_over_K": 1.1970454723308046e-13
+     },
+     "wu2007": {
+      "simple_rmse": 3.1424845852356398e-06,
+      "morrison_rmse": 4.155526924667523e-12,
+      "morrison_E_over_K": 10.000010258923435
+     },
+     "beardlab": {
+      "simple_rmse": 0.04240849735276473,
+      "morrison_rmse": 0.04240849735276349,
+      "morrison_E_over_K": 2.643977086235906e-15
+     },
+     "proportional": {
+      "simple_rmse": 0.07164110573480169,
+      "morrison_rmse": 0.07164110573479966,
+      "morrison_E_over_K": 3.330171399722975e-15
+     }
+    },
+    "beardlab": {
+     "beard2005": {
+      "simple_rmse": 0.03033066669072032,
+      "morrison_rmse": 0.022248609571008215,
+      "morrison_E_over_K": 113731.23539314677
+     },
+     "wu2007": {
+      "simple_rmse": 0.41678618082957297,
+      "morrison_rmse": 0.34350892338060274,
+      "morrison_E_over_K": 8722.435053283223
+     },
+     "beardlab": {
+      "simple_rmse": 0.001975837150104749,
+      "morrison_rmse": 9.268307819033508e-11,
+      "morrison_E_over_K": 9.999999922872195
+     },
+     "proportional": {
+      "simple_rmse": 0.045617546050898704,
+      "morrison_rmse": 0.045617546050898614,
+      "morrison_E_over_K": 6.362471490625983e-16
+     }
+    }
+   },
+   "100.0": {
+    "beard2005": {
+     "beard2005": {
+      "simple_rmse": 8.691720282741886e-05,
+      "morrison_rmse": 4.109099200933721e-11,
+      "morrison_E_over_K": 99.99995739877922
+     },
+     "wu2007": {
+      "simple_rmse": 0.320995600923803,
+      "morrison_rmse": 0.2519147406419589,
+      "morrison_E_over_K": 0.02563835655158827
+     },
+     "beardlab": {
+      "simple_rmse": 0.013723491067740333,
+      "morrison_rmse": 0.013723491067738769,
+      "morrison_E_over_K": 1.8376497164089252e-14
+     },
+     "proportional": {
+      "simple_rmse": 0.07040360977887576,
+      "morrison_rmse": 0.07040360977887351,
+      "morrison_E_over_K": 5.67249020776434e-16
+     }
+    },
+    "wu2007": {
+     "beard2005": {
+      "simple_rmse": 0.041627612229713694,
+      "morrison_rmse": 0.04162761222971104,
+      "morrison_E_over_K": 2.6314494129414625e-13
+     },
+     "wu2007": {
+      "simple_rmse": 3.1442607152356204e-05,
+      "morrison_rmse": 2.3430267326944842e-11,
+      "morrison_E_over_K": 100.00006856624147
+     },
+     "beardlab": {
+      "simple_rmse": 0.042381640951677575,
+      "morrison_rmse": 0.042381640951676056,
+      "morrison_E_over_K": 1.3001210178375172e-15
+     },
+     "proportional": {
+      "simple_rmse": 0.07161394366232642,
+      "morrison_rmse": 0.07161394366232635,
+      "morrison_E_over_K": 3.714839842644763e-16
+     }
+    },
+    "beardlab": {
+     "beard2005": {
+      "simple_rmse": 0.07019997923862252,
+      "morrison_rmse": 0.022173033144494654,
+      "morrison_E_over_K": 170016.6486778003
+     },
+     "wu2007": {
+      "simple_rmse": 0.39068735439344315,
+      "morrison_rmse": 0.32894482192020175,
+      "morrison_E_over_K": 8473.638045676375
+     },
+     "beardlab": {
+      "simple_rmse": 0.057206697839331834,
+      "morrison_rmse": 1.6093832971857405e-10,
+      "morrison_E_over_K": 100.00000041202291
+     },
+     "proportional": {
+      "simple_rmse": 0.028749814251044812,
+      "morrison_rmse": 0.02841801134963625,
+      "morrison_E_over_K": 0.26266873963475773
+     }
+    }
+   },
+   "simple_truth_morrison_fit": {
+    "beard2005": {
+     "beard2005": 6.69489673871845e-17,
+     "wu2007": 0.25195403922206955,
+     "beardlab": 0.013801011734862255,
+     "proportional": 0.07048266720214044
+    },
+    "wu2007": {
+     "beard2005": 0.041657203807258916,
+     "wu2007": 6.69489673871845e-17,
+     "beardlab": 0.0424114799839554,
+     "proportional": 0.07164412245117399
+    },
+    "beardlab": {
+     "beard2005": 0.022325239094484015,
+     "wu2007": 0.344683885068547,
+     "beardlab": 4.1608123431172983e-16,
+     "proportional": 0.04713827807143925
+    }
+   }
+  },
+  "F1/G": {
+   "1.0": {
+    "beard2005": {
+     "beard2005": {
+      "simple_rmse": 4.661060021143017e-05,
+      "morrison_rmse": 1.223836505671254e-10,
+      "morrison_E_over_K": 1.0000015384749006
+     },
+     "wu2007": {
+      "simple_rmse": 0.24680761868758283,
+      "morrison_rmse": 0.14544505054732526,
+      "morrison_E_over_K": 22662.900970452036
+     },
+     "beardlab": {
+      "simple_rmse": 0.013174181027748878,
+      "morrison_rmse": 0.013174181027748125,
+      "morrison_E_over_K": 1.0820179236211988e-16
+     },
+     "proportional": {
+      "simple_rmse": 0.08087735188923079,
+      "morrison_rmse": 0.08087735188923074,
+      "morrison_E_over_K": 4.176113578849455e-16
+     }
+    },
+    "wu2007": {
+     "beard2005": {
+      "simple_rmse": 0.045226327561629635,
+      "morrison_rmse": 0.045226327561629504,
+      "morrison_E_over_K": 3.5981362012073786e-13
+     },
+     "wu2007": {
+      "simple_rmse": 4.3849690179174876e-06,
+      "morrison_rmse": 8.62863712965086e-12,
+      "morrison_E_over_K": 1.0000019286669282
+     },
+     "beardlab": {
+      "simple_rmse": 0.04411130608353168,
+      "morrison_rmse": 0.04411130608353163,
+      "morrison_E_over_K": 4.2372623166344074e-16
+     },
+     "proportional": {
+      "simple_rmse": 0.07125528058263111,
+      "morrison_rmse": 0.07125528058263071,
+      "morrison_E_over_K": 1.739575004125552e-16
+     }
+    },
+    "beardlab": {
+     "beard2005": {
+      "simple_rmse": 0.026187951085156185,
+      "morrison_rmse": 0.021365400430341387,
+      "morrison_E_over_K": 479.3417195254611
+     },
+     "wu2007": {
+      "simple_rmse": 0.35980572849500614,
+      "morrison_rmse": 0.2136037781149927,
+      "morrison_E_over_K": 34988.06349959582
+     },
+     "beardlab": {
+      "simple_rmse": 0.01346819204812736,
+      "morrison_rmse": 1.486137734918369e-10,
+      "morrison_E_over_K": 0.9999999892701524
+     },
+     "proportional": {
+      "simple_rmse": 0.06798998989118288,
+      "morrison_rmse": 0.06798998989118214,
+      "morrison_E_over_K": 3.254081586293636e-16
+     }
+    }
+   },
+   "10.0": {
+    "beard2005": {
+     "beard2005": {
+      "simple_rmse": 0.0004664990707369656,
+      "morrison_rmse": 1.4669067290381576e-10,
+      "morrison_E_over_K": 9.999996864060646
+     },
+     "wu2007": {
+      "simple_rmse": 0.24668101130643208,
+      "morrison_rmse": 0.1454338302650723,
+      "morrison_E_over_K": 22738.24237952475
+     },
+     "beardlab": {
+      "simple_rmse": 0.013163073272636275,
+      "morrison_rmse": 0.013163073272630015,
+      "morrison_E_over_K": 4.662097258015974e-16
+     },
+     "proportional": {
+      "simple_rmse": 0.08070675371226656,
+      "morrison_rmse": 0.08070675371226549,
+      "morrison_E_over_K": 9.11485410982405e-16
+     }
+    },
+    "wu2007": {
+     "beard2005": {
+      "simple_rmse": 0.0452094764783929,
+      "morrison_rmse": 0.04520947647839287,
+      "morrison_E_over_K": 1.2864547419625159e-13
+     },
+     "wu2007": {
+      "simple_rmse": 4.3847233140010704e-05,
+      "morrison_rmse": 4.3973320293715436e-11,
+      "morrison_E_over_K": 10.000007634644586
+     },
+     "beardlab": {
+      "simple_rmse": 0.04409542650332533,
+      "morrison_rmse": 0.04409542650332394,
+      "morrison_E_over_K": 1.3274405497113805e-15
+     },
+     "proportional": {
+      "simple_rmse": 0.07124053914172483,
+      "morrison_rmse": 0.07124053914172425,
+      "morrison_E_over_K": 2.9304760536785653e-16
+     }
+    },
+    "beardlab": {
+     "beard2005": {
+      "simple_rmse": 0.07368754946641928,
+      "morrison_rmse": 0.031644466260158106,
+      "morrison_E_over_K": 7670.130421620127
+     },
+     "wu2007": {
+      "simple_rmse": 0.3228535151222738,
+      "morrison_rmse": 0.209427668938092,
+      "morrison_E_over_K": 576677.6735497909
+     },
+     "beardlab": {
+      "simple_rmse": 0.06597868842910559,
+      "morrison_rmse": 1.8294324731908524e-10,
+      "morrison_E_over_K": 9.999999949105955
+     },
+     "proportional": {
+      "simple_rmse": 0.04774845388354968,
+      "morrison_rmse": 0.047748453883547745,
+      "morrison_E_over_K": 2.7333412186549812e-15
+     }
+    }
+   },
+   "100.0": {
+    "beard2005": {
+     "beard2005": {
+      "simple_rmse": 0.004678805369714761,
+      "morrison_rmse": 6.07944798625147e-10,
+      "morrison_E_over_K": 99.99998733895836
+     },
+     "wu2007": {
+      "simple_rmse": 0.24545263821774527,
+      "morrison_rmse": 0.14536492770198517,
+      "morrison_E_over_K": 23414.84067428658
+     },
+     "beardlab": {
+      "simple_rmse": 0.01379642171347321,
+      "morrison_rmse": 0.013753481235958254,
+      "morrison_E_over_K": 0.059880638978143275
+     },
+     "proportional": {
+      "simple_rmse": 0.07910609596903927,
+      "morrison_rmse": 0.07910609596903893,
+      "morrison_E_over_K": 1.465913840598233e-16
+     }
+    },
+    "wu2007": {
+     "beard2005": {
+      "simple_rmse": 0.04504256727492632,
+      "morrison_rmse": 0.04504256727492584,
+      "morrison_E_over_K": 1.0300690291648363e-13
+     },
+     "wu2007": {
+      "simple_rmse": 0.0004381906487380796,
+      "morrison_rmse": 3.383130204486223e-10,
+      "morrison_E_over_K": 100.0000487985305
+     },
+     "beardlab": {
+      "simple_rmse": 0.04393832932246105,
+      "morrison_rmse": 0.04393832932246105,
+      "morrison_E_over_K": 0.0
+     },
+     "proportional": {
+      "simple_rmse": 0.07109419366771376,
+      "morrison_rmse": 0.07109419366771348,
+      "morrison_E_over_K": 3.10188907565116e-15
+     }
+    },
+    "beardlab": {
+     "beard2005": {
+      "simple_rmse": 0.134017652409963,
+      "morrison_rmse": 0.03679173742308108,
+      "morrison_E_over_K": 157246.02359844136
+     },
+     "wu2007": {
+      "simple_rmse": 0.23721469431610598,
+      "morrison_rmse": 0.18388155388602756,
+      "morrison_E_over_K": 833797.368809074
+     },
+     "beardlab": {
+      "simple_rmse": 0.1291650708329447,
+      "morrison_rmse": 1.010092898644018e-10,
+      "morrison_E_over_K": 99.99999986469601
+     },
+     "proportional": {
+      "simple_rmse": 0.08289267626497147,
+      "morrison_rmse": 0.05465374956348435,
+      "morrison_E_over_K": 5.916022951260962
+     }
+    }
+   },
+   "simple_truth_morrison_fit": {
+    "beard2005": {
+     "beard2005": 2.2579773728747175e-16,
+     "wu2007": 0.14544634232261613,
+     "beardlab": 0.013176265886260773,
+     "proportional": 0.08089641991721883
+    },
+    "wu2007": {
+     "beard2005": 0.045228201692502634,
+     "wu2007": 5.797950651443767e-17,
+     "beardlab": 0.04411307237885702,
+     "proportional": 0.07125691971574749
+    },
+    "beardlab": {
+     "beard2005": 0.019052869405979708,
+     "wu2007": 0.21306262813676233,
+     "beardlab": 3.347448369359225e-17,
+     "proportional": 0.0765698980973281
+    }
+   }
+  },
+  "ANT/L": {
+   "1.0": {
+    "beard2005": {
+     "beard2005": {
+      "simple_rmse": 0.011528381619327057,
+      "morrison_rmse": 2.1134885887871164e-10,
+      "morrison_E_over_K": 0.999999991617316
+     },
+     "wu2007": {
+      "simple_rmse": 0.13829835090611836,
+      "morrison_rmse": 0.13162179691816628,
+      "morrison_E_over_K": 1865325.504724666
+     },
+     "beardlab": {
+      "simple_rmse": 0.021420087017795304,
+      "morrison_rmse": 0.02142008701779349,
+      "morrison_E_over_K": 8.394434966958521e-15
+     },
+     "proportional": {
+      "simple_rmse": 0.036331269025480235,
+      "morrison_rmse": 0.0363312690254794,
+      "morrison_E_over_K": 7.805908869831993e-16
+     }
+    },
+    "wu2007": {
+     "beard2005": {
+      "simple_rmse": 0.0734685020084509,
+      "morrison_rmse": 0.07346850200844984,
+      "morrison_E_over_K": 3.1096507221188382e-18
+     },
+     "wu2007": {
+      "simple_rmse": 0.005641154914820677,
+      "morrison_rmse": 1.3229280523263643e-10,
+      "morrison_E_over_K": 0.9999999755420587
+     },
+     "beardlab": {
+      "simple_rmse": 0.09255734825232932,
+      "morrison_rmse": 0.09255734825232677,
+      "morrison_E_over_K": 1.5470292974166945e-15
+     },
+     "proportional": {
+      "simple_rmse": 0.09522353158231474,
+      "morrison_rmse": 0.09522353158231422,
+      "morrison_E_over_K": 7.87352145013404e-16
+     }
+    },
+    "beardlab": {
+     "beard2005": {
+      "simple_rmse": 0.035470659392513496,
+      "morrison_rmse": 0.020919733401324293,
+      "morrison_E_over_K": 6.503501880334285
+     },
+     "wu2007": {
+      "simple_rmse": 0.18782709143471024,
+      "morrison_rmse": 0.18724663840499464,
+      "morrison_E_over_K": 1253837.5600282587
+     },
+     "beardlab": {
+      "simple_rmse": 0.0011793562834143097,
+      "morrison_rmse": 1.7747316622713926e-10,
+      "morrison_E_over_K": 0.9999998573891072
+     },
+     "proportional": {
+      "simple_rmse": 0.019262847195912938,
+      "morrison_rmse": 0.019262847195908466,
+      "morrison_E_over_K": 6.869574686270848e-16
+     }
+    }
+   },
+   "10.0": {
+    "beard2005": {
+     "beard2005": {
+      "simple_rmse": 0.07447582681522774,
+      "morrison_rmse": 1.7704658240869712e-10,
+      "morrison_E_over_K": 9.999999940478668
+     },
+     "wu2007": {
+      "simple_rmse": 0.1660413859011056,
+      "morrison_rmse": 0.11799216400827509,
+      "morrison_E_over_K": 267416.5979347594
+     },
+     "beardlab": {
+      "simple_rmse": 0.051858512052781545,
+      "morrison_rmse": 0.019486692278026067,
+      "morrison_E_over_K": 10.609529676977212
+     },
+     "proportional": {
+      "simple_rmse": 0.047224060089343455,
+      "morrison_rmse": 0.01841384702628313,
+      "morrison_E_over_K": 2.2913203106656463
+     }
+    },
+    "wu2007": {
+     "beard2005": {
+      "simple_rmse": 0.03295615297051966,
+      "morrison_rmse": 0.032956152970517974,
+      "morrison_E_over_K": 2.7879183404570637e-15
+     },
+     "wu2007": {
+      "simple_rmse": 0.054255010145613035,
+      "morrison_rmse": 1.0731992367055351e-10,
+      "morrison_E_over_K": 10.00000001071973
+     },
+     "beardlab": {
+      "simple_rmse": 0.04443572698259212,
+      "morrison_rmse": 0.04443572698259082,
+      "morrison_E_over_K": 7.874375806867127e-15
+     },
+     "proportional": {
+      "simple_rmse": 0.046153250800733625,
+      "morrison_rmse": 0.04615325080072691,
+      "morrison_E_over_K": 2.182505187311615e-16
+     }
+    },
+    "beardlab": {
+     "beard2005": {
+      "simple_rmse": 0.04619243090790726,
+      "morrison_rmse": 0.020918051344830636,
+      "morrison_E_over_K": 8.495350286192464
+     },
+     "wu2007": {
+      "simple_rmse": 0.1882779918776377,
+      "morrison_rmse": 0.18482533786414088,
+      "morrison_E_over_K": 1842007.3278882764
+     },
+     "beardlab": {
+      "simple_rmse": 0.014773898576071781,
+      "morrison_rmse": 1.1063878241757362e-10,
+      "morrison_E_over_K": 9.999999952195132
+     },
+     "proportional": {
+      "simple_rmse": 0.01298191401541318,
+      "morrison_rmse": 0.012981914015412413,
+      "morrison_E_over_K": 2.282524219712659e-15
+     }
+    }
+   },
+   "100.0": {
+    "beard2005": {
+     "beard2005": {
+      "simple_rmse": 0.11116950245547076,
+      "morrison_rmse": 1.4592165818040467e-10,
+      "morrison_E_over_K": 100.0000006127705
+     },
+     "wu2007": {
+      "simple_rmse": 0.16247731757666925,
+      "morrison_rmse": 0.08367374067076055,
+      "morrison_E_over_K": 1584.969954190007
+     },
+     "beardlab": {
+      "simple_rmse": 0.09594993897734407,
+      "morrison_rmse": 0.05203060479818328,
+      "morrison_E_over_K": 20.643698158383224
+     },
+     "proportional": {
+      "simple_rmse": 0.09459677744091886,
+      "morrison_rmse": 0.006810810788361621,
+      "morrison_E_over_K": 29.559766641663174
+     }
+    },
+    "wu2007": {
+     "beard2005": {
+      "simple_rmse": 0.07105999168763587,
+      "morrison_rmse": 0.02124736668410234,
+      "morrison_E_over_K": 30.3248375621467
+     },
+     "wu2007": {
+      "simple_rmse": 0.09992133356562984,
+      "morrison_rmse": 3.782135115640933e-10,
+      "morrison_E_over_K": 100.00000106586998
+     },
+     "beardlab": {
+      "simple_rmse": 0.06316701250752456,
+      "morrison_rmse": 0.020150349641393624,
+      "morrison_E_over_K": 11.480416152061828
+     },
+     "proportional": {
+      "simple_rmse": 0.06364674518147463,
+      "morrison_rmse": 0.02276638987493669,
+      "morrison_E_over_K": 23.56498929144551
+     }
+    },
+    "beardlab": {
+     "beard2005": {
+      "simple_rmse": 0.1788771633786939,
+      "morrison_rmse": 0.07476477885266064,
+      "morrison_E_over_K": 744.6605347452628
+     },
+     "wu2007": {
+      "simple_rmse": 0.25879757845137447,
+      "morrison_rmse": 0.17386102372346895,
+      "morrison_E_over_K": 1.0410589093330382e+16
+     },
+     "beardlab": {
+      "simple_rmse": 0.15824720456029845,
+      "morrison_rmse": 9.348988329391875e-11,
+      "morrison_E_over_K": 99.99999997689416
+     },
+     "proportional": {
+      "simple_rmse": 0.15387839988229504,
+      "morrison_rmse": 0.08461225132634623,
+      "morrison_E_over_K": 20.440150308292104
+     }
+    }
+   },
+   "simple_truth_morrison_fit": {
+    "beard2005": {
+     "beard2005": 8.57528465810393e-17,
+     "wu2007": 0.134261775027,
+     "beardlab": 0.031797594464889,
+     "proportional": 0.04777373753147487
+    },
+    "wu2007": {
+     "beard2005": 0.08011639022178253,
+     "wu2007": 1.071706389369956e-16,
+     "beardlab": 0.09943227973903587,
+     "proportional": 0.10218252174045472
+    },
+    "beardlab": {
+     "beard2005": 0.0208537497051511,
+     "wu2007": 0.1875111441273273,
+     "beardlab": 0.0,
+     "proportional": 0.020288143153732882
+    }
+   }
+  },
+  "ANT/G": {
+   "1.0": {
+    "beard2005": {
+     "beard2005": {
+      "simple_rmse": 0.019249493811744955,
+      "morrison_rmse": 1.1198754693977663e-10,
+      "morrison_E_over_K": 1.0000000019939814
+     },
+     "wu2007": {
+      "simple_rmse": 0.10081726603625388,
+      "morrison_rmse": 0.07634765486969575,
+      "morrison_E_over_K": 21.747112073250648
+     },
+     "beardlab": {
+      "simple_rmse": 0.014671182594018676,
+      "morrison_rmse": 0.0137329767608313,
+      "morrison_E_over_K": 0.45358874707282004
+     },
+     "proportional": {
+      "simple_rmse": 0.023211887255285325,
+      "morrison_rmse": 0.02321188725527993,
+      "morrison_E_over_K": 1.674928994537518e-16
+     }
+    },
+    "wu2007": {
+     "beard2005": {
+      "simple_rmse": 0.05686087703025911,
+      "morrison_rmse": 0.05686087703025853,
+      "morrison_E_over_K": 5.846902919414241e-16
+     },
+     "wu2007": {
+      "simple_rmse": 0.014467969568459135,
+      "morrison_rmse": 6.808563751962075e-11,
+      "morrison_E_over_K": 1.0000000062550096
+     },
+     "beardlab": {
+      "simple_rmse": 0.07394512107684459,
+      "morrison_rmse": 0.07394512107684409,
+      "morrison_E_over_K": 4.0162431728087497e-16
+     },
+     "proportional": {
+      "simple_rmse": 0.07854124117108312,
+      "morrison_rmse": 0.07854124117108181,
+      "morrison_E_over_K": 3.3554548229189354e-16
+     }
+    },
+    "beardlab": {
+     "beard2005": {
+      "simple_rmse": 0.032712759917621466,
+      "morrison_rmse": 0.016022866684765182,
+      "morrison_E_over_K": 1.8067934463336763
+     },
+     "wu2007": {
+      "simple_rmse": 0.12790833231535664,
+      "morrison_rmse": 0.10491957151131134,
+      "morrison_E_over_K": 133.30600011033255
+     },
+     "beardlab": {
+      "simple_rmse": 0.010432107904307706,
+      "morrison_rmse": 6.85270495323751e-11,
+      "morrison_E_over_K": 1.0000000073559348
+     },
+     "proportional": {
+      "simple_rmse": 0.013483453741781863,
+      "morrison_rmse": 0.013481151570094893,
+      "morrison_E_over_K": 0.00784115946723887
+     }
+    }
+   },
+   "10.0": {
+    "beard2005": {
+     "beard2005": {
+      "simple_rmse": 0.05668898921032359,
+      "morrison_rmse": 7.588164039955961e-11,
+      "morrison_E_over_K": 9.999999982059032
+     },
+     "wu2007": {
+      "simple_rmse": 0.10947164940387881,
+      "morrison_rmse": 0.06286925491227624,
+      "morrison_E_over_K": 1233421.797105625
+     },
+     "beardlab": {
+      "simple_rmse": 0.0429505482378702,
+      "morrison_rmse": 0.02009316441166346,
+      "morrison_E_over_K": 6.581985785751353
+     },
+     "proportional": {
+      "simple_rmse": 0.04030530996750421,
+      "morrison_rmse": 0.014356925278782915,
+      "morrison_E_over_K": 2.744671260164079
+     }
+    },
+    "wu2007": {
+     "beard2005": {
+      "simple_rmse": 0.025496959295865006,
+      "morrison_rmse": 0.025248741008419142,
+      "morrison_E_over_K": 0.14185837979862678
+     },
+     "wu2007": {
+      "simple_rmse": 0.046614967504508914,
+      "morrison_rmse": 1.0787195458048118e-10,
+      "morrison_E_over_K": 9.999999982834225
+     },
+     "beardlab": {
+      "simple_rmse": 0.03135000223127447,
+      "morrison_rmse": 0.030992453552991284,
+      "morrison_E_over_K": 0.4062727775819501
+     },
+     "proportional": {
+      "simple_rmse": 0.031903553007331255,
+      "morrison_rmse": 0.03190355300733066,
+      "morrison_E_over_K": 9.789166525476491e-18
+     }
+    },
+    "beardlab": {
+     "beard2005": {
+      "simple_rmse": 0.07113286585302021,
+      "morrison_rmse": 0.024611512695781115,
+      "morrison_E_over_K": 10.272393984842806
+     },
+     "wu2007": {
+      "simple_rmse": 0.14681077504503529,
+      "morrison_rmse": 0.10005531114884683,
+      "morrison_E_over_K": 908685.5067675837
+     },
+     "beardlab": {
+      "simple_rmse": 0.05447758982868085,
+      "morrison_rmse": 3.6640306212419364e-10,
+      "morrison_E_over_K": 9.999999897797768
+     },
+     "proportional": {
+      "simple_rmse": 0.05126072007584416,
+      "morrison_rmse": 0.03286623438085458,
+      "morrison_E_over_K": 2.2217919476585037
+     }
+    }
+   },
+   "100.0": {
+    "beard2005": {
+     "beard2005": {
+      "simple_rmse": 0.07524790916802529,
+      "morrison_rmse": 2.9269675076087974e-10,
+      "morrison_E_over_K": 99.99999898884892
+     },
+     "wu2007": {
+      "simple_rmse": 0.10723417054352909,
+      "morrison_rmse": 0.057331388285805134,
+      "morrison_E_over_K": 1286223.4053786916
+     },
+     "beardlab": {
+      "simple_rmse": 0.06585018464645334,
+      "morrison_rmse": 0.03903721887477779,
+      "morrison_E_over_K": 13.382046994663106
+     },
+     "proportional": {
+      "simple_rmse": 0.06464458450530164,
+      "morrison_rmse": 0.0018353612348126645,
+      "morrison_E_over_K": 26.02792762719924
+     }
+    },
+    "wu2007": {
+     "beard2005": {
+      "simple_rmse": 0.04495661817928097,
+      "morrison_rmse": 0.0050152049488932865,
+      "morrison_E_over_K": 50.99928781865222
+     },
+     "wu2007": {
+      "simple_rmse": 0.06428843749477019,
+      "morrison_rmse": 2.403904550763546e-09,
+      "morrison_E_over_K": 100.00002695947234
+     },
+     "beardlab": {
+      "simple_rmse": 0.040483812499942144,
+      "morrison_rmse": 0.014033868795667745,
+      "morrison_E_over_K": 8.27515674612635
+     },
+     "proportional": {
+      "simple_rmse": 0.039975924395067315,
+      "morrison_rmse": 0.005642226962268916,
+      "morrison_E_over_K": 50.78813105955254
+     }
+    },
+    "beardlab": {
+     "beard2005": {
+      "simple_rmse": 0.1329655371652591,
+      "morrison_rmse": 0.060868162713532306,
+      "morrison_E_over_K": 2.0117489259526708e+16
+     },
+     "wu2007": {
+      "simple_rmse": 0.17105559870576284,
+      "morrison_rmse": 0.0900070727789656,
+      "morrison_E_over_K": 3.6493999267153314e+20
+     },
+     "beardlab": {
+      "simple_rmse": 0.12240205543335583,
+      "morrison_rmse": 1.7628100448848404e-10,
+      "morrison_E_over_K": 100.00000048554851
+     },
+     "proportional": {
+      "simple_rmse": 0.12112169650613809,
+      "morrison_rmse": 0.06826673157167813,
+      "morrison_E_over_K": 113.60372784066504
+     }
+    }
+   },
+   "simple_truth_morrison_fit": {
+    "beard2005": {
+     "beard2005": 4.184310461699032e-17,
+     "wu2007": 0.07955740504604607,
+     "beardlab": 0.02599626554398055,
+     "proportional": 0.037808786325461516
+    },
+    "wu2007": {
+     "beard2005": 0.07244390355441147,
+     "wu2007": 3.347448369359225e-17,
+     "beardlab": 0.09037035298075577,
+     "proportional": 0.0960184913130375
+    },
+    "beardlab": {
+     "beard2005": 0.018644677794445286,
+     "wu2007": 0.10756555658929748,
+     "beardlab": 5.35853194684978e-17,
+     "proportional": 0.013792272355041149
+    }
+   }
+  }
+ },
+ "D4": {
+  "C1/L": {
+   "0.02": {
+    "beard2005": 0.0012669968001730364,
+    "wu2007": 0.0051969830755340595,
+    "beardlab": 0.00846345327139459
+   },
+   "0.05": {
+    "beard2005": 0.0031774177803041057,
+    "wu2007": 0.012411700951426997,
+    "beardlab": 0.020242517063387415
+   }
+  },
+  "C1/G": {
+   "0.02": {
+    "beard2005": 0.0027069565590774375,
+    "wu2007": 0.00836605339326096,
+    "beardlab": 0.007161109587340213
+   },
+   "0.05": {
+    "beard2005": 0.006652220303704211,
+    "wu2007": 0.020685979814856863,
+    "beardlab": 0.01758319480799669
+   }
+  },
+  "C3/L": {
+   "0.02": {
+    "beard2005": 0.0045167411334184815,
+    "wu2007": 0.005963428438888878,
+    "beardlab": 0.00524620369200654
+   },
+   "0.05": {
+    "beard2005": 0.011472899651624678,
+    "wu2007": 0.01889522428414594,
+    "beardlab": 0.012492779414897013
+   }
+  },
+  "C3/G": {
+   "0.02": {
+    "beard2005": 0.008091531644484581,
+    "wu2007": 0.010372751495306608,
+    "beardlab": 0.00013150686958179363
+   },
+   "0.05": {
+    "beard2005": 0.01998299552288937,
+    "wu2007": 0.025733045480780318,
+    "beardlab": 0.0011222367641540018
+   }
+  },
+  "C4/L": {
+   "0.02": {
+    "beard2005": 0.008858439569466182,
+    "wu2007": 0.0056122235597755345,
+    "beardlab": 0.009712560765483855,
+    "collins2016": 0.009725561937317767
+   },
+   "0.05": {
+    "beard2005": 0.021772938644128315,
+    "wu2007": 0.01812657237846965,
+    "beardlab": 0.023562223060265907,
+    "collins2016": 0.023630086712761067
+   }
+  },
+  "C4/G": {
+   "0.02": {
+    "beard2005": 0.006629953796926399,
+    "wu2007": 0.009893623810752308,
+    "beardlab": 0.007191172789036922,
+    "collins2016": 0.007291524936696636
+   },
+   "0.05": {
+    "beard2005": 0.016403821786421368,
+    "wu2007": 0.024491204060319696,
+    "beardlab": 0.017679840979410215,
+    "collins2016": 0.01793721524794541
+   }
+  },
+  "F1/L": {
+   "0.02": {
+    "beard2005": 0.005316517474188897,
+    "wu2007": 0.001186141059973307,
+    "beardlab": 0.0062724185279627925
+   },
+   "0.05": {
+    "beard2005": 0.01323779623240434,
+    "wu2007": 0.0030035095337377585,
+    "beardlab": 0.015258731506168749
+   }
+  },
+  "F1/G": {
+   "0.02": {
+    "beard2005": 0.006156189401373615,
+    "wu2007": 0.0017459443199377587,
+    "beardlab": 0.008110672886707684
+   },
+   "0.05": {
+    "beard2005": 0.015179272586351092,
+    "wu2007": 0.004300973936314352,
+    "beardlab": 0.01997926131949233
+   }
+  },
+  "ANT/L": {
+   "0.02": {
+    "beard2005": 0.008132815959881207,
+    "wu2007": 0.006017164073172359,
+    "beardlab": 0.009086990566929604
+   },
+   "0.05": {
+    "beard2005": 0.019944268520041112,
+    "wu2007": 0.014533898778500805,
+    "beardlab": 0.02217026496999456
+   }
+  },
+  "ANT/G": {
+   "0.02": {
+    "beard2005": 0.006265047498746589,
+    "wu2007": 0.004669809225045907,
+    "beardlab": 0.006753835628026608
+   },
+   "0.05": {
+    "beard2005": 0.015391741697456775,
+    "wu2007": 0.011507890984011173,
+    "beardlab": 0.016591962741513977
+   }
+  }
+ },
+ "decisions": {
+  "D2_too_strict": [],
+  "D2_rule_triggered": false,
+  "D3_triggered_tight": [],
+  "D3_rule_triggered": false,
+  "D3_cyanide_triggered_at_1": [],
+  "D4_flagged": []
+ },
+ "seconds": 4.8
+}
