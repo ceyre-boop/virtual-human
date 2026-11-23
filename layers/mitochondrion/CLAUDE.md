@@ -37,3 +37,4 @@ Dr. Beard's unpublished paper (in review) lives in `~/private/beard/`, outside t
 
 ## Status
 - Dr. Beard was emailed Fri 2026-11-13 asking for raw isolated-heart inhibitor titrations. Still no reply on Mon 2026-11-23. **Colin's call (2026-11-23): no follow-up yet.** First do everything possible with what we already have (scrutinise our own tests, analyse results, more iterations), then send one email with the findings and a specific ask. Not a search for more free data.
+- Test scrutiny done 2026-11-23 (`TEST_SCRUTINY.md`): the Kd-free test cannot see reserve on hyperbolic steps (cyanide separates no model pair). Protocol amendment 7 active (Kd window); amendment 8 (paired curves) proposed, NOT active, pending Dr. Beard's view.

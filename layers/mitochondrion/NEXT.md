@@ -3,7 +3,13 @@
 ## FIRST TASK next session (in order)
 1. **Papers check:** look in `~/Downloads/mito-papers/` (list in `PAPERS_NEEDED.md`); screen, commit the admitted list, then score. Empty on 2026-11-23.
 2. **Beard follow-up: on hold (Colin, 2026-11-23).** First exhaust in-house work on what we have (test scrutiny, analysis, iterations), then one email with findings and a specific ask. Send only with Colin's OK.
-3. **Collins cold re-solve** of C1, C3, F1, ANT, one step at a time: `octave_chain.py collins2016 <step> --cold --jobs 2` (archive the warm file as `_warm.json` first, as `scripts/titration/finish_grids.sh` does). ~40 min per step; state the ETA first.
+3. **Collins cold re-solve** of C1, C3, F1, ANT: started 2026-11-23 13:27 (2 workers, ETA ~2.5 h). When done: rerun `scripts/titration_test.py`, `scripts/test_scrutiny.py`, `scripts/test_scrutiny_explore.py`; add Collins to `TEST_SCRUTINY.md`; compare cold vs archived warm (`*_warm.json`) in MODELS.md.
+4. **Then the one email to Dr. Beard** (Colin's OK before sending): what the test can and cannot separate (`TEST_SCRUTINY.md`), and the specific asks: paired curves (respiration + the target's own activity per dose, RCR >= 10), rotenone and antimycin first; his view on proposed amendment 8 and on tight-binding E/K for CAT and antimycin.
+
+## Done 2026-11-23 (test scrutiny, `TEST_SCRUTINY.md`)
+- Kd search window could fail a correct thresholded model: fixed (protocol amendment 7).
+- With Kd free, hyperbolic reserve is absorbed into Kd: cyanide separates no model pair; "all control" passes 24 of 32 model curves. Paired curves would separate 31 of 36 pairs (proposed amendment 8, NOT active).
+- Pass mark 0.10 kept; binding law kept (risk at E/K = 100); residual rate harmless.
 
 ## Done 2026-11-23
 - Complex IV levels 0.85 / 0.65 / 0.55 added for step C4 only (`curve_grid.STEP_LEVELS`; other steps keep `LEVELS`, so their grids stay valid). Octave warm chains, 2 workers, six solves of 14-20 s. Python C4 grids filled the same levels.
