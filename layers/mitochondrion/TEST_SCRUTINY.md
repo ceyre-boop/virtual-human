@@ -1,5 +1,7 @@
 # Scrutiny of the Gate 1 titration test: results (2026-11-23)
 
+> **Superseded, being redone (run 3).** An independent review found that some separations below come from numerical limits (unfinished curve tails at 1e-6, an unprobed complex III cliff, a capped K in the exploration). See `TEST_SCRUTINY_PLAN.md`, Deviation 2. Section 2's algebra and the fitter fix (section 1) stand; the counts will change.
+
 Plan: `TEST_SCRUTINY_PLAN.md` (committed e4ddbaf before any result, deviation logged aade0f0 before run 2).
 Everything is **model-vs-model on synthetic curves**: no measured data read or scored, no model parameter changed.
 Script `scripts/test_scrutiny.py` (results `predictions/test_scrutiny/results.json`; run 1 kept as
