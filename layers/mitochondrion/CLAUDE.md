@@ -11,13 +11,13 @@ Take one mitochondrial disease (Complex I deficiency) from a validated model to 
 1. Read `NEXT.md` (first task), then `MODELS.md` (mapping, grid status) and `TITRATION_DATA.md` (admission record).
 2. Check `~/Downloads/mito-papers/` for new PDFs. If present, screen them against the `TITRATION_DATA.md` admission rules, **commit the admitted list BEFORE scoring**, then run the titration test (2 workers max). Wanted papers: `PAPERS_NEEDED.md`.
 
-## Engine status (2026-11-16). No admitted data, so every engine is CANNOT_VERIFY.
+## Engine status (2026-11-23). No admitted data, so every engine is CANNOT_VERIFY.
 | Engine | Ready to score | Not ready |
 |---|---|---|
 | beard2005 (Python) | all 5 steps | — |
 | wu2007 (Python) | all 5 steps | — |
-| new Beard-lab model (Octave, de0d991) | C1, C3, F1, ANT | C4: accuracy check 1.03e-3 > 1e-3 (fix queued) |
-| collins2016 (Octave, upstream 3ecca6b) | none | C1, C3, F1, ANT: multistability flag, cold re-solve deferred; C4: accuracy check 2.5e-3 |
+| new Beard-lab model (Octave, de0d991) | all 5 steps | — |
+| collins2016 (Octave, upstream 3ecca6b) | C4 | C1, C3, F1, ANT: multistability flag, cold re-solve deferred |
 Run: `uv run python scripts/titration_test.py` (grid mode, about 1 s once curves exist); `TITRATION_MODE=direct` is the reference mode. Synthetic checks go through `TITRATION_DATA` / `TITRATION_OUT` env, never the real files.
 
 ## Rules (non-negotiable)
@@ -36,4 +36,4 @@ Dr. Beard's unpublished paper (in review) lives in `~/private/beard/`, outside t
 **Max 2 parallel Octave/Python workers.** The Mac overheats above that (2026-11-13). One Octave state-3 solve is about 50 s warm-started, about 140 s cold. Pause long jobs (SIGSTOP) rather than kill them, and state an ETA before starting one.
 
 ## Status
-- Dr. Beard was emailed Fri 2026-11-13 asking for raw isolated-heart inhibitor titrations. No reply yet. **Polite follow-up only if no reply by Mon 2026-11-23.**
+- Dr. Beard was emailed Fri 2026-11-13 asking for raw isolated-heart inhibitor titrations. Still no reply on Mon 2026-11-23, so the polite follow-up is due; it goes out only with Colin's OK.

@@ -175,8 +175,8 @@
      "why": "flagged, cold re-solve deferred"
     },
     "C4|{}": {
-     "check_max_abs_err": 0.002496345933468591,
-     "check_ok": false,
+     "check_max_abs_err": 0.00018046232996599826,
+     "check_ok": true,
      "floor": 1e-06
     },
     "F1|{}": {
@@ -246,8 +246,8 @@
      "floor": 1e-06
     },
     "C4|{}": {
-     "check_max_abs_err": 0.0010282506990069162,
-     "check_ok": false,
+     "check_max_abs_err": 0.00018559920731493762,
+     "check_ok": true,
      "floor": 1e-06
     },
     "F1|{}": {
@@ -260,5 +260,5 @@
    "data_verdict": "CANNOT_VERIFY"
   }
  },
- "seconds": 0.2
+ "seconds": 3.8
 }

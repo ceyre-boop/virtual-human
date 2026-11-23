@@ -34,3 +34,7 @@ Reproduction (not a new candidate): the FIT_PLAN refit re-run on 2026-10-31; see
 
 ## 2026-11-13 (later) — Harness method amendment (no scoring; count unchanged)
 - Pre-solved curve per step with held-out accuracy check; Octave warm starts with warm/cold multistability check. Synthetic-only verification (invented curve, kept out of the repo). Collins C1/C3/F1/ANT flagged (C3 likely bistable), cold re-solve deferred; Octave C4 grids fail the accuracy check at a = 0.6, levels queued.
+
+## 2026-11-23 — Complex IV grid levels (no scoring; count unchanged)
+- Harness numerics only, no model or parameter change: levels 0.85 / 0.65 / 0.55 added for step C4 (`curve_grid.STEP_LEVELS`, protocol amendment item 6). Octave warm chains for the new Beard-lab model and Collins 2016 (2 workers, logs in `predictions/titration_grid/chainlogs/*_C4_levels_2026-11-23.log`); Python C4 grids filled the same levels.
+- C4 accuracy check: new Beard-lab model 1.03e-3 -> 1.86e-4, Collins 2.5e-3 -> 1.80e-4 (limit 1e-3). Both now usable for C4; Python C4 checks unchanged. 0 admitted curves, every engine CANNOT_VERIFY.

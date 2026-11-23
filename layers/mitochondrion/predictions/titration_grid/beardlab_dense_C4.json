@@ -178,5 +178,23 @@
   "settled_rel_diff": 3.392090740653841e-08,
   "seconds": 6.2,
   "start": "warm"
+ },
+ "0.85": {
+  "jo2": 0.001068297948,
+  "settled_rel_diff": 1.9853075670269497e-05,
+  "seconds": 18.6,
+  "start": "warm"
+ },
+ "0.65": {
+  "jo2": 0.0008868642668,
+  "settled_rel_diff": 8.975443366819698e-07,
+  "seconds": 13.7,
+  "start": "warm"
+ },
+ "0.55": {
+  "jo2": 0.0007733133949,
+  "settled_rel_diff": 6.138520335248731e-07,
+  "seconds": 14.5,
+  "start": "warm"
  }
 }

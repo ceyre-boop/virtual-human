@@ -1,7 +1,7 @@
 """Gate 1 titration test, implementing TITRATION_PROTOCOL.md (with its 2026-11-13 amendment).
 
 Model curve J(I)/J(0) under one binding law a = 1/(1 + I/Kd); only Kd is fitted. Two modes:
-- grid (default): J(a)/J(1) is solved once per step on curve_grid.LEVELS and interpolated; held-out CHECK levels must
+- grid (default): J(a)/J(1) is solved once per step on curve_grid.levels(step) and interpolated; held-out CHECK levels must
   agree within curve_grid.TOL or that step refuses to score (CANNOT_VERIFY). Valid because the law only scales one
   activity (no concentration-dependent term), so the curve depends on a alone for fixed conditions.
 - direct (TITRATION_MODE=direct): reference mode, solves the model at every activity the Kd search asks for (Python
@@ -89,17 +89,17 @@ def grid_curves(name: str, conds: list[dict], pool) -> dict:
                     out[(p, _cond_key(c))] = (None, {"why": "flagged, cold re-solve deferred"})
                 else:
                     pts = G.octave_points(name, p, __import__("pathlib").Path(GRID_DIR))
-                    out[(p, _cond_key(c))] = G.from_points(pts) if pts else (None, {"why": "no dense grid"})
+                    out[(p, _cond_key(c))] = G.from_points(pts, p) if pts else (None, {"why": "no dense grid"})
         return out
     cache_f = os.path.join(CACHE_DIR, f"{name}_curves.json")
     cache = json.load(open(cache_f)) if os.path.exists(cache_f) else {}
     for c in conds:
         for p in pars:
             k = f"{p}|{_cond_key(c)}"
-            want = {repr(a) for a in set(G.LEVELS) | set(G.CHECK)}
+            want = {repr(a) for a in set(G.levels(p)) | set(G.CHECK)}
             if not want <= set(cache.get(k, {})):
                 cache[k] = G.python_points(get_engine(name), p, c, pool, cache.get(k))
-            out[(p, _cond_key(c))] = G.from_points(cache[k])
+            out[(p, _cond_key(c))] = G.from_points(cache[k], p)
     os.makedirs(CACHE_DIR, exist_ok=True)
     json.dump(cache, open(cache_f, "w"), indent=0)
     return out

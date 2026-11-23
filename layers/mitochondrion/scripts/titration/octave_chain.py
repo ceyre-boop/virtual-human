@@ -1,6 +1,6 @@
 """Dense, warm-started activity grid for the Octave engines (Gate 1 harness, amendment 2026-11-13).
 
-For each engine and step, walk down LEVELS (plus held-out CHECK levels) from full activity, starting each solve from
+For each engine and step, walk down curve_grid.levels(step) (plus held-out CHECK levels) from full activity, starting each solve from
 the previous level's settled state. Every solve has a hard timeout; a warm solve that times out is retried cold.
 Output: predictions/titration_grid/<engine>_dense.json, per level: jo2, start (warm|cold), seconds, settled_rel_diff.
 
@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from model.engine.curve_grid import CHECK, LEVELS  # noqa: E402
+from model.engine.curve_grid import CHECK, levels  # noqa: E402
 
 OUT = ROOT / "predictions" / "titration_grid"
 STATES = ROOT / "model" / "engine" / "cache" / "octave_states"
@@ -49,7 +49,8 @@ def main() -> None:
     prev = STATES / f"{engine}_{key}_1.0.txt"
     if "1.0" not in res:
         res["1.0"] = {**solve(engine, key, 1.0, None, prev, TIMEOUT_COLD), "start": "cold"}
-    todo = [a for a in sorted(set(LEVELS) | set(CHECK), reverse=True)
+    grid = sorted(set(levels(key)) | set(CHECK), reverse=True)
+    todo = [a for a in grid
             if a != 1.0 and (repr(a) not in res or res[repr(a)].get("jo2") is None)]
     if cold:  # independent solves: run them in parallel (--jobs N, default 2)
         from concurrent.futures import ThreadPoolExecutor
@@ -60,7 +61,7 @@ def main() -> None:
                 f.write_text(json.dumps(res, indent=1))
                 print(engine, key, a, res[repr(a)], flush=True)
         return
-    for a in sorted(set(LEVELS) | set(CHECK), reverse=True):
+    for a in grid:
         if a == 1.0:
             continue
         xout = STATES / f"{engine}_{key}_{a!r}.txt"
