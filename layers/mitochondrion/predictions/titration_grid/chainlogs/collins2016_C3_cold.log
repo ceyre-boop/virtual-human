@@ -1,0 +1,31 @@
+collins2016 C3 0.7 {'jo2': 0.001148774009, 'settled_rel_diff': 0.003681606623117891, 'seconds': 1171.8, 'start': 'cold'}
+collins2016 C3 0.6 {'jo2': 0.001145375376, 'settled_rel_diff': 0.0037529408175438947, 'seconds': 73.6, 'start': 'cold'}
+collins2016 C3 0.5 {'jo2': None, 'failed': 'timeout 1800 s', 'seconds': 1800.0, 'start': 'cold'}
+collins2016 C3 0.35 {'jo2': 0.001128974374, 'settled_rel_diff': 0.004100489884104354, 'seconds': 215.8, 'start': 'cold'}
+collins2016 C3 0.2 {'jo2': 0.001101274707, 'settled_rel_diff': 0.004671028915222317, 'seconds': 76.6, 'start': 'cold'}
+collins2016 C3 0.14 {'jo2': None, 'failed': 'timeout 1800 s', 'seconds': 1800.0, 'start': 'cold'}
+collins2016 C3 0.1 {'jo2': 0.001040467272, 'settled_rel_diff': 0.005621921186195736, 'seconds': 77.9, 'start': 'cold'}
+collins2016 C3 0.07 {'jo2': None, 'failed': 'timeout 1800 s', 'seconds': 1800.0, 'start': 'cold'}
+collins2016 C3 0.05 {'jo2': 1.824499635e-05, 'settled_rel_diff': 0.009817469763429116, 'seconds': 66.5, 'start': 'cold'}
+collins2016 C3 0.035 {'jo2': 1.170124214e-05, 'settled_rel_diff': 0.00970005052813985, 'seconds': 95.5, 'start': 'cold'}
+collins2016 C3 0.03 {'jo2': 9.777191864e-06, 'settled_rel_diff': 0.009648674416153505, 'seconds': 82.0, 'start': 'cold'}
+collins2016 C3 0.02 {'jo2': None, 'failed': 'timeout 1800 s', 'seconds': 1816.7, 'start': 'cold'}
+collins2016 C3 0.014 {'jo2': None, 'failed': 'timeout 1800 s', 'seconds': 1816.7, 'start': 'cold'}
+collins2016 C3 0.013 {'jo2': 3.936840575e-06, 'settled_rel_diff': 0.010239143351645573, 'seconds': 97.6, 'start': 'cold'}
+collins2016 C3 0.012 {'jo2': 3.621100387e-06, 'settled_rel_diff': 0.010340927894303105, 'seconds': 75.7, 'start': 'cold'}
+collins2016 C3 0.011 {'jo2': 3.30793572e-06, 'settled_rel_diff': 0.010456474649997178, 'seconds': 79.4, 'start': 'cold'}
+collins2016 C3 0.01 {'jo2': 2.99725985e-06, 'settled_rel_diff': 0.010588206758249449, 'seconds': 77.7, 'start': 'cold'}
+collins2016 C3 0.007 {'jo2': 2.079222536e-06, 'settled_rel_diff': 0.011121710927819517, 'seconds': 84.7, 'start': 'cold'}
+collins2016 C3 0.005 {'jo2': 1.477747418e-06, 'settled_rel_diff': 0.011683440478188612, 'seconds': 66.1, 'start': 'cold'}
+collins2016 C3 0.0035 {'jo2': 1.031341258e-06, 'settled_rel_diff': 0.012369967652355698, 'seconds': 77.3, 'start': 'cold'}
+collins2016 C3 0.003 {'jo2': None, 'failed': 'timeout 1800 s', 'seconds': 1800.0, 'start': 'cold'}
+collins2016 C3 0.002 {'jo2': 5.880468145e-07, 'settled_rel_diff': 0.01381863025124849, 'seconds': 1400.7, 'start': 'cold'}
+collins2016 C3 0.0014 {'jo2': 4.112903811e-07, 'settled_rel_diff': 0.015127294451574552, 'seconds': 101.2, 'start': 'cold'}
+collins2016 C3 0.001 {'jo2': 2.936016028e-07, 'settled_rel_diff': 0.01651135468528838, 'seconds': 79.5, 'start': 'cold'}
+collins2016 C3 0.0007 {'jo2': 2.054412568e-07, 'settled_rel_diff': 0.01791317361138732, 'seconds': 102.9, 'start': 'cold'}
+collins2016 C3 0.0005 {'jo2': 1.46703229e-07, 'settled_rel_diff': 0.01919823932437098, 'seconds': 90.2, 'start': 'cold'}
+collins2016 C3 0.0003 {'jo2': 8.797499495e-08, 'settled_rel_diff': 0.021194525911137907, 'seconds': 83.6, 'start': 'cold'}
+collins2016 C3 0.0002 {'jo2': 5.861133403e-08, 'settled_rel_diff': 0.022876852953281977, 'seconds': 81.5, 'start': 'cold'}
+collins2016 C3 0.0001 {'jo2': 2.926086356e-08, 'settled_rel_diff': 0.025822275492678636, 'seconds': 97.0, 'start': 'cold'}
+collins2016 C3 1e-05 {'jo2': 2.913630775e-09, 'settled_rel_diff': 0.032617981597204894, 'seconds': 302.7, 'start': 'cold'}
+collins2016 C3 1e-06 {'jo2': 2.909676798e-10, 'settled_rel_diff': 0.034816830882946785, 'seconds': 85.2, 'start': 'cold'}

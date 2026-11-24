@@ -17,7 +17,7 @@ Take one mitochondrial disease (Complex I deficiency) from a validated model to 
 | beard2005 (Python) | all 5 steps | — |
 | wu2007 (Python) | all 5 steps | — |
 | new Beard-lab model (Octave, de0d991) | C1, C4, F1, ANT | C3: bistable near 1.3% activity (warm 0.646 vs cold 0.065), cold-only re-solve queued |
-| collins2016 (Octave, upstream 3ecca6b) | C4 | C1, C3, F1, ANT: multistability flag, cold re-solve running (2026-11-23) |
+| collins2016 (Octave, upstream 3ecca6b) | C4, F1, ANT (F1 and ANT cold-only, 2026-11-23) | C1: 5 cold levels timed out (0.7 0.5 0.14 0.1 0.07); C3: bistable (warm vs cold 0.74), 6 cold levels timed out; one retry queued |
 Run: `uv run python scripts/titration_test.py` (grid mode, about 1 s once curves exist); `TITRATION_MODE=direct` is the reference mode. Synthetic checks go through `TITRATION_DATA` / `TITRATION_OUT` env, never the real files.
 
 ## Rules (non-negotiable)
