@@ -16,8 +16,8 @@ Take one mitochondrial disease (Complex I deficiency) from a validated model to 
 |---|---|---|
 | beard2005 (Python) | all 5 steps | — |
 | wu2007 (Python) | all 5 steps | — |
-| new Beard-lab model (Octave, de0d991) | C1, C4, F1, ANT | C3: bistable near 1.3% activity (warm 0.646 vs cold 0.065), cold-only re-solve queued |
-| collins2016 (Octave, upstream 3ecca6b) | C4, F1, ANT (F1 and ANT cold-only, 2026-11-23) | C1: 5 cold levels timed out (0.7 0.5 0.14 0.1 0.07); C3: bistable (warm vs cold 0.74), 6 cold levels timed out; one retry queued |
+| new Beard-lab model (Octave, de0d991) | C1, C4, F1, ANT | C3: bistable near 1.3% activity (warm 0.646 vs cold 0.065); cold-only grid timed out at 0.6 and 0.5 twice |
+| collins2016 (Octave, upstream 3ecca6b) | C4, F1, ANT (F1 and ANT cold-only, 2026-11-23) | C1: 5 cold levels timed out twice (0.7 0.5 0.14 0.1 0.07); C3: bistable (warm vs cold 0.74), 6 cold levels timed out twice |
 Run: `uv run python scripts/titration_test.py` (grid mode, about 1 s once curves exist); `TITRATION_MODE=direct` is the reference mode. Synthetic checks go through `TITRATION_DATA` / `TITRATION_OUT` env, never the real files.
 
 ## Rules (non-negotiable)
@@ -37,4 +37,4 @@ Dr. Beard's unpublished paper (in review) lives in `~/private/beard/`, outside t
 
 ## Status
 - Dr. Beard was emailed Fri 2026-11-13 asking for raw isolated-heart inhibitor titrations. Still no reply on Mon 2026-11-23. **Colin's call (2026-11-23): no follow-up yet.** First do everything possible with what we already have (scrutinise our own tests, analyse results, more iterations), then send one email with the findings and a specific ask. Not a search for more free data.
-- Test scrutiny done 2026-11-23 (`TEST_SCRUTINY.md`, run 3 after an independent review): with Kd free the test separates 2 of 32 model pairs; paired curves (respiration + the target's own activity per dose) would separate 26. Protocol amendments 7 (Kd window) and 9 (tails to 1e-10, complex III cliff levels) active; amendment 8 (paired curves) proposed, NOT active, pending Dr. Beard's view.
+- Test scrutiny done 2026-11-23 (`TEST_SCRUTINY.md`, run 3 after an independent review): with Kd free the test separates 2 of 44 model pairs; paired curves (respiration + the target's own activity per dose) would separate 34. Protocol amendments 7 (Kd window) and 9 (tails to 1e-10, complex III cliff levels) active; amendment 8 (paired curves) proposed, NOT active, pending Dr. Beard's view.

@@ -48,3 +48,7 @@ Reproduction (not a new candidate): the FIT_PLAN refit re-run on 2026-10-31; see
 - Independent read-only review of runs 1-2 found numerical limits behind some separations (Python tails unfinished at 1e-6, unprobed complex III cliff, capped K in the exploration). Deviation 2 logged and committed before run 3; protocol amendment 9 (tails to 1e-10 for Python engines, complex III levels 0.013/0.011 and check 0.012).
 - Run 3: 2 of 32 model pairs separate with Kd free; paired curves 26 of 32. D2-D4 not triggered.
 - New Beard-lab model complex III flagged for multistability (warm 0.646 vs cold 0.065 at a = 0.013). No model parameter touched.
+
+## 2026-11-24 — Cold re-solves finished; scrutiny final numbers (no scoring; count unchanged)
+- Collins F1 and ANT cold-only (usable); Collins C1, C3 and new Beard-lab C3 keep cold-timeout holes after one retry (CANNOT_VERIFY).
+- Scrutiny rerun with the same code, rules and seed, Collins F1/ANT added: 2 of 44 pairs separate with Kd free, 34 of 44 with paired curves; D2-D4 not triggered. No model parameter touched.

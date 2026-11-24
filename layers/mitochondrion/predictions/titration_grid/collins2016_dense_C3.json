@@ -50,7 +50,7 @@
  "0.07": {
   "jo2": null,
   "failed": "timeout 1800 s",
-  "seconds": 1800.0,
+  "seconds": 1800.1,
   "start": "cold"
  },
  "0.05": {
@@ -74,13 +74,13 @@
  "0.02": {
   "jo2": null,
   "failed": "timeout 1800 s",
-  "seconds": 1816.7,
+  "seconds": 1800.0,
   "start": "cold"
  },
  "0.014": {
   "jo2": null,
   "failed": "timeout 1800 s",
-  "seconds": 1816.7,
+  "seconds": 1800.2,
   "start": "cold"
  },
  "0.013": {
@@ -128,7 +128,7 @@
  "0.003": {
   "jo2": null,
   "failed": "timeout 1800 s",
-  "seconds": 1800.0,
+  "seconds": 1800.2,
   "start": "cold"
  },
  "0.002": {

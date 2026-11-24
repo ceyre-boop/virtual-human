@@ -1,0 +1,49 @@
+C1/L done 18.6 s
+C1/G done 20.0 s
+C3/L done 20.5 s
+C3/G done 21.3 s
+C4/L done 23.8 s
+C4/G done 27.0 s
+F1/L done 29.0 s
+F1/G done 32.3 s
+ANT/L done 34.4 s
+ANT/G done 36.1 s
+{
+ "D2_too_strict": [],
+ "D2_rule_triggered": false,
+ "D3_triggered_tight": [],
+ "D3_rule_triggered": false,
+ "D3_cyanide_triggered_at_1": [],
+ "D4_flagged": []
+}
+fitter check 0.0 seconds 36.2
+C1/L   paired a       sep 2, 1way 0, none 1 | null passes: []
+       known E r=10  sep 0, 1way 0, none 3 | null passes: ['B05', 'W07', 'BLm']
+       known E r=100 sep 0, 1way 1, none 2 | null passes: ['B05', 'W07']
+C1/G   paired a       sep 3, 1way 0, none 0 | null passes: []
+       known E r=10  sep 1, 1way 1, none 1 | null passes: ['BLm']
+       known E r=100 sep 0, 1way 2, none 1 | null passes: []
+C3/L   paired a       sep 0, 1way 1, none 0 | null passes: []
+       known E r=10  sep 0, 1way 0, none 1 | null passes: ['B05', 'W07']
+       known E r=100 sep 0, 1way 0, none 1 | null passes: ['B05', 'W07']
+C3/G   paired a       sep 1, 1way 0, none 0 | null passes: []
+       known E r=10  sep 0, 1way 0, none 1 | null passes: ['W07']
+       known E r=100 sep 0, 1way 0, none 1 | null passes: ['B05', 'W07']
+C4/L   paired a       sep 4, 1way 0, none 2 | null passes: ['BLm', 'C16']
+       known E r=10  sep 0, 1way 4, none 2 | null passes: ['B05', 'W07', 'BLm', 'C16']
+       known E r=100 sep 0, 1way 4, none 2 | null passes: ['B05', 'W07', 'BLm', 'C16']
+C4/G   paired a       sep 5, 1way 0, none 1 | null passes: ['BLm', 'C16']
+       known E r=10  sep 0, 1way 5, none 1 | null passes: ['B05', 'W07', 'BLm', 'C16']
+       known E r=100 sep 0, 1way 5, none 1 | null passes: ['B05', 'W07', 'BLm', 'C16']
+F1/L   paired a       sep 5, 1way 0, none 1 | null passes: []
+       known E r=10  sep 0, 1way 3, none 3 | null passes: ['B05', 'BLm', 'C16']
+       known E r=100 sep 0, 1way 3, none 3 | null passes: ['B05', 'BLm', 'C16']
+F1/G   paired a       sep 5, 1way 0, none 1 | null passes: []
+       known E r=10  sep 0, 1way 3, none 3 | null passes: ['B05', 'BLm', 'C16']
+       known E r=100 sep 0, 1way 3, none 3 | null passes: ['B05', 'BLm', 'C16']
+ANT/L  paired a       sep 3, 1way 3, none 0 | null passes: ['B05']
+       known E r=10  sep 2, 1way 3, none 1 | null passes: ['B05', 'W07', 'BLm', 'C16']
+       known E r=100 sep 3, 1way 2, none 1 | null passes: ['B05', 'W07', 'C16']
+ANT/G  paired a       sep 6, 1way 0, none 0 | null passes: ['B05']
+       known E r=10  sep 1, 1way 3, none 2 | null passes: ['B05', 'W07', 'BLm', 'C16']
+       known E r=100 sep 1, 1way 3, none 2 | null passes: ['B05', 'W07', 'C16']

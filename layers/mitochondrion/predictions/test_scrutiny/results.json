@@ -139,6 +139,24 @@
    "a_half": 0.40588415777185294,
    "a_half_drop": 0.40588415777185294,
    "tail_slope_last_decade": 1.1400550772570674e-05
+  },
+  "collins2016/F1": {
+   "provisional": false,
+   "check": 0.00022052935951194508,
+   "floor": 1e-06,
+   "y_at_floor": 0.0693478861213345,
+   "a_half": 0.04849214753972819,
+   "a_half_drop": 0.058842677098179724,
+   "tail_slope_last_decade": 0.0005747084405078873
+  },
+  "collins2016/ANT": {
+   "provisional": false,
+   "check": 0.0004004006151397399,
+   "floor": 1e-06,
+   "y_at_floor": 0.06679413017939473,
+   "a_half": 0.019013837040719815,
+   "a_half_drop": 0.021907112893093748,
+   "tail_slope_last_decade": 0.0003509339248237986
   }
  },
  "D1": {
@@ -762,19 +780,29 @@
      "beard2005": 3.6636852076699775e-09,
      "wu2007": 0.1573781443945786,
      "beardlab": 0.015487617196472745,
+     "collins2016": 0.01659034922552617,
      "proportional": 0.06925011141528963
     },
     "wu2007": {
      "beard2005": 0.062187482341782174,
      "wu2007": 3.6921258547996224e-10,
      "beardlab": 0.06841026061961179,
+     "collins2016": 0.07143497125081721,
      "proportional": 0.11951000880416081
     },
     "beardlab": {
      "beard2005": 0.019561789199986496,
      "wu2007": 0.21204027790211533,
      "beardlab": 1.5548167979657578e-09,
+     "collins2016": 0.0013822921663486365,
      "proportional": 0.04713827807144017
+    },
+    "collins2016": {
+     "beard2005": 0.016794175087666112,
+     "wu2007": 0.19742265404568662,
+     "beardlab": 0.0008748242407014634,
+     "collins2016": 5.6316111380907785e-09,
+     "proportional": 0.04978019792123628
     }
    },
    "noisy_pass_rate": {
@@ -783,18 +811,21 @@
       "beard2005": 1.0,
       "wu2007": 0.0,
       "beardlab": 1.0,
+      "collins2016": 1.0,
       "proportional": 1.0
      },
      "0.05": {
       "beard2005": 1.0,
       "wu2007": 0.0,
       "beardlab": 1.0,
+      "collins2016": 1.0,
       "proportional": 0.89
      },
      "0.1": {
       "beard2005": 0.75,
       "wu2007": 0.0,
       "beardlab": 0.74,
+      "collins2016": 0.745,
       "proportional": 0.365
      }
     },
@@ -803,18 +834,21 @@
       "beard2005": 1.0,
       "wu2007": 1.0,
       "beardlab": 1.0,
+      "collins2016": 1.0,
       "proportional": 0.0
      },
      "0.05": {
       "beard2005": 0.945,
       "wu2007": 1.0,
       "beardlab": 0.915,
+      "collins2016": 0.87,
       "proportional": 0.035
      },
      "0.1": {
       "beard2005": 0.42,
       "wu2007": 0.67,
       "beardlab": 0.345,
+      "collins2016": 0.31,
       "proportional": 0.025
      }
     },
@@ -823,36 +857,67 @@
       "beard2005": 1.0,
       "wu2007": 0.0,
       "beardlab": 1.0,
+      "collins2016": 1.0,
       "proportional": 1.0
      },
      "0.05": {
       "beard2005": 1.0,
       "wu2007": 0.0,
       "beardlab": 1.0,
+      "collins2016": 1.0,
       "proportional": 1.0
      },
      "0.1": {
       "beard2005": 0.665,
       "wu2007": 0.0,
       "beardlab": 0.745,
+      "collins2016": 0.75,
       "proportional": 0.57
+     }
+    },
+    "collins2016": {
+     "0.02": {
+      "beard2005": 1.0,
+      "wu2007": 0.0,
+      "beardlab": 1.0,
+      "collins2016": 1.0,
+      "proportional": 1.0
+     },
+     "0.05": {
+      "beard2005": 1.0,
+      "wu2007": 0.0,
+      "beardlab": 1.0,
+      "collins2016": 1.0,
+      "proportional": 0.995
+     },
+     "0.1": {
+      "beard2005": 0.67,
+      "wu2007": 0.0,
+      "beardlab": 0.75,
+      "collins2016": 0.745,
+      "proportional": 0.485
      }
     }
    },
    "below_floor": {
     "beard2005": [],
     "wu2007": [],
-    "beardlab": []
+    "beardlab": [],
+    "collins2016": []
    },
    "pairs": {
     "beard2005|wu2007": "one-way",
     "beard2005|beardlab": "inseparable",
-    "wu2007|beardlab": "one-way"
+    "beard2005|collins2016": "inseparable",
+    "wu2007|beardlab": "one-way",
+    "wu2007|collins2016": "one-way",
+    "beardlab|collins2016": "inseparable"
    },
    "proportional_passes": {
     "beard2005": true,
     "wu2007": false,
-    "beardlab": true
+    "beardlab": true,
+    "collins2016": true
    }
   },
   "F1/G": {
@@ -861,19 +926,29 @@
      "beard2005": 5.167241572372814e-09,
      "wu2007": 0.1180576231401726,
      "beardlab": 0.016554045783415874,
+     "collins2016": 0.01908941812143437,
      "proportional": 0.08877503938121752
     },
     "wu2007": {
      "beard2005": 0.08998128861206892,
      "wu2007": 3.6250045015730584e-09,
      "beardlab": 0.09654560745063706,
+     "collins2016": 0.09709388470843379,
      "proportional": 0.15476663485977346
     },
     "beardlab": {
      "beard2005": 0.019646141688737274,
      "wu2007": 0.14714288933947708,
      "beardlab": 9.76268093451325e-09,
+     "collins2016": 0.0036770565245731707,
      "proportional": 0.07656989809732812
+    },
+    "collins2016": {
+     "beard2005": 0.01999592888051251,
+     "wu2007": 0.13885180528573413,
+     "beardlab": 0.0038122238305667456,
+     "collins2016": 1.0917761016464523e-08,
+     "proportional": 0.07308067996026674
     }
    },
    "noisy_pass_rate": {
@@ -882,38 +957,44 @@
       "beard2005": 1.0,
       "wu2007": 0.0,
       "beardlab": 1.0,
-      "proportional": 0.94
+      "collins2016": 1.0,
+      "proportional": 0.945
      },
      "0.05": {
       "beard2005": 1.0,
-      "wu2007": 0.035,
+      "wu2007": 0.04,
       "beardlab": 1.0,
-      "proportional": 0.565
+      "collins2016": 1.0,
+      "proportional": 0.545
      },
      "0.1": {
-      "beard2005": 0.745,
-      "wu2007": 0.02,
-      "beardlab": 0.735,
-      "proportional": 0.21
+      "beard2005": 0.75,
+      "wu2007": 0.025,
+      "beardlab": 0.745,
+      "collins2016": 0.735,
+      "proportional": 0.205
      }
     },
     "wu2007": {
      "0.02": {
-      "beard2005": 0.92,
+      "beard2005": 0.915,
       "wu2007": 1.0,
-      "beardlab": 0.64,
+      "beardlab": 0.63,
+      "collins2016": 0.58,
       "proportional": 0.0
      },
      "0.05": {
-      "beard2005": 0.535,
+      "beard2005": 0.565,
       "wu2007": 1.0,
-      "beardlab": 0.4,
+      "beardlab": 0.37,
+      "collins2016": 0.365,
       "proportional": 0.0
      },
      "0.1": {
-      "beard2005": 0.215,
-      "wu2007": 0.755,
-      "beardlab": 0.175,
+      "beard2005": 0.155,
+      "wu2007": 0.765,
+      "beardlab": 0.12,
+      "collins2016": 0.12,
       "proportional": 0.0
      }
     },
@@ -922,36 +1003,67 @@
       "beard2005": 1.0,
       "wu2007": 0.0,
       "beardlab": 1.0,
+      "collins2016": 1.0,
       "proportional": 1.0
      },
      "0.05": {
       "beard2005": 1.0,
       "wu2007": 0.0,
       "beardlab": 1.0,
-      "proportional": 0.83
+      "collins2016": 1.0,
+      "proportional": 0.82
      },
      "0.1": {
-      "beard2005": 0.735,
+      "beard2005": 0.745,
+      "wu2007": 0.005,
+      "beardlab": 0.735,
+      "collins2016": 0.745,
+      "proportional": 0.24
+     }
+    },
+    "collins2016": {
+     "0.02": {
+      "beard2005": 1.0,
       "wu2007": 0.0,
-      "beardlab": 0.76,
-      "proportional": 0.26
+      "beardlab": 1.0,
+      "collins2016": 1.0,
+      "proportional": 1.0
+     },
+     "0.05": {
+      "beard2005": 1.0,
+      "wu2007": 0.0,
+      "beardlab": 1.0,
+      "collins2016": 1.0,
+      "proportional": 0.88
+     },
+     "0.1": {
+      "beard2005": 0.685,
+      "wu2007": 0.0,
+      "beardlab": 0.725,
+      "collins2016": 0.715,
+      "proportional": 0.325
      }
     }
    },
    "below_floor": {
     "beard2005": [],
     "wu2007": [],
-    "beardlab": []
+    "beardlab": [],
+    "collins2016": []
    },
    "pairs": {
     "beard2005|wu2007": "one-way",
     "beard2005|beardlab": "inseparable",
-    "wu2007|beardlab": "one-way"
+    "beard2005|collins2016": "inseparable",
+    "wu2007|beardlab": "one-way",
+    "wu2007|collins2016": "one-way",
+    "beardlab|collins2016": "inseparable"
    },
    "proportional_passes": {
     "beard2005": true,
     "wu2007": false,
-    "beardlab": true
+    "beardlab": true,
+    "collins2016": true
    }
   },
   "ANT/L": {
@@ -960,19 +1072,29 @@
      "beard2005": 3.229168049820841e-10,
      "wu2007": 0.13632875880319695,
      "beardlab": 0.0317976873499966,
+     "collins2016": 0.023713313565501326,
      "proportional": 0.04777401263274001
     },
     "wu2007": {
      "beard2005": 0.08011727580347744,
      "wu2007": 6.3459510249418375e-09,
      "beardlab": 0.09943332371926779,
+     "collins2016": 0.0896345637397887,
      "proportional": 0.10218364550597583
     },
     "beardlab": {
      "beard2005": 0.0345807103890939,
      "wu2007": 0.18794693090692038,
      "beardlab": 1.5455264745412875e-09,
+     "collins2016": 0.008645217075942912,
      "proportional": 0.02028814315373399
+    },
+    "collins2016": {
+     "beard2005": 0.025251659548270036,
+     "wu2007": 0.17357978292766574,
+     "beardlab": 0.008383334844876595,
+     "collins2016": 2.6234679232813544e-09,
+     "proportional": 0.02748649231593313
     }
    },
    "noisy_pass_rate": {
@@ -981,39 +1103,45 @@
       "beard2005": 1.0,
       "wu2007": 0.0,
       "beardlab": 1.0,
+      "collins2016": 1.0,
       "proportional": 1.0
      },
      "0.05": {
       "beard2005": 1.0,
       "wu2007": 0.0,
       "beardlab": 1.0,
-      "proportional": 1.0
+      "collins2016": 1.0,
+      "proportional": 0.99
      },
      "0.1": {
-      "beard2005": 0.75,
-      "wu2007": 0.015,
-      "beardlab": 0.655,
-      "proportional": 0.505
+      "beard2005": 0.685,
+      "wu2007": 0.01,
+      "beardlab": 0.625,
+      "collins2016": 0.665,
+      "proportional": 0.53
      }
     },
     "wu2007": {
      "0.02": {
-      "beard2005": 0.995,
+      "beard2005": 1.0,
       "wu2007": 1.0,
-      "beardlab": 0.475,
-      "proportional": 0.31
+      "beardlab": 0.46,
+      "collins2016": 0.935,
+      "proportional": 0.255
      },
      "0.05": {
-      "beard2005": 0.735,
+      "beard2005": 0.715,
       "wu2007": 1.0,
       "beardlab": 0.275,
-      "proportional": 0.21
+      "collins2016": 0.54,
+      "proportional": 0.215
      },
      "0.1": {
-      "beard2005": 0.25,
-      "wu2007": 0.755,
-      "beardlab": 0.09,
-      "proportional": 0.08
+      "beard2005": 0.29,
+      "wu2007": 0.785,
+      "beardlab": 0.165,
+      "collins2016": 0.195,
+      "proportional": 0.145
      }
     },
     "beardlab": {
@@ -1021,36 +1149,67 @@
       "beard2005": 1.0,
       "wu2007": 0.0,
       "beardlab": 1.0,
+      "collins2016": 1.0,
       "proportional": 1.0
      },
      "0.05": {
       "beard2005": 1.0,
       "wu2007": 0.0,
       "beardlab": 1.0,
+      "collins2016": 1.0,
       "proportional": 1.0
      },
      "0.1": {
-      "beard2005": 0.61,
+      "beard2005": 0.64,
       "wu2007": 0.0,
-      "beardlab": 0.685,
-      "proportional": 0.675
+      "beardlab": 0.76,
+      "collins2016": 0.75,
+      "proportional": 0.725
+     }
+    },
+    "collins2016": {
+     "0.02": {
+      "beard2005": 1.0,
+      "wu2007": 0.0,
+      "beardlab": 1.0,
+      "collins2016": 1.0,
+      "proportional": 1.0
+     },
+     "0.05": {
+      "beard2005": 1.0,
+      "wu2007": 0.0,
+      "beardlab": 1.0,
+      "collins2016": 1.0,
+      "proportional": 1.0
+     },
+     "0.1": {
+      "beard2005": 0.7,
+      "wu2007": 0.0,
+      "beardlab": 0.745,
+      "collins2016": 0.76,
+      "proportional": 0.7
      }
     }
    },
    "below_floor": {
     "beard2005": [],
     "wu2007": [],
-    "beardlab": []
+    "beardlab": [],
+    "collins2016": []
    },
    "pairs": {
     "beard2005|wu2007": "one-way",
     "beard2005|beardlab": "inseparable",
-    "wu2007|beardlab": "one-way"
+    "beard2005|collins2016": "inseparable",
+    "wu2007|beardlab": "one-way",
+    "wu2007|collins2016": "one-way",
+    "beardlab|collins2016": "inseparable"
    },
    "proportional_passes": {
     "beard2005": true,
     "wu2007": false,
-    "beardlab": true
+    "beardlab": true,
+    "collins2016": true
    }
   },
   "ANT/G": {
@@ -1059,60 +1218,76 @@
      "beard2005": 4.5719364671251797e-10,
      "wu2007": 0.09446757147875343,
      "beardlab": 0.025996421441404172,
+     "collins2016": 0.01833684987900548,
      "proportional": 0.03780907346004743
     },
     "wu2007": {
      "beard2005": 0.07244493238795563,
      "wu2007": 3.9048179267597105e-09,
      "beardlab": 0.09037162640951017,
+     "collins2016": 0.07817876863771238,
      "proportional": 0.09601994648664366
     },
     "beardlab": {
      "beard2005": 0.027139901482973128,
      "wu2007": 0.1245979676389669,
      "beardlab": 5.965813243335291e-09,
+     "collins2016": 0.015756633188696998,
      "proportional": 0.013792272355041286
+    },
+    "collins2016": {
+     "beard2005": 0.019102367119311316,
+     "wu2007": 0.1128595935024516,
+     "beardlab": 0.015757289090530778,
+     "collins2016": 1.0795592265508628e-08,
+     "proportional": 0.026681433419316003
     }
    },
    "noisy_pass_rate": {
     "beard2005": {
      "0.02": {
       "beard2005": 1.0,
-      "wu2007": 0.73,
+      "wu2007": 0.74,
       "beardlab": 1.0,
+      "collins2016": 1.0,
       "proportional": 1.0
      },
      "0.05": {
       "beard2005": 1.0,
-      "wu2007": 0.41,
+      "wu2007": 0.34,
       "beardlab": 1.0,
+      "collins2016": 1.0,
       "proportional": 1.0
      },
      "0.1": {
-      "beard2005": 0.765,
+      "beard2005": 0.725,
       "wu2007": 0.145,
-      "beardlab": 0.68,
-      "proportional": 0.605
+      "beardlab": 0.61,
+      "collins2016": 0.67,
+      "proportional": 0.56
      }
     },
     "wu2007": {
      "0.02": {
       "beard2005": 1.0,
       "wu2007": 1.0,
-      "beardlab": 0.915,
-      "proportional": 0.63
+      "beardlab": 0.94,
+      "collins2016": 1.0,
+      "proportional": 0.71
      },
      "0.05": {
-      "beard2005": 0.905,
+      "beard2005": 0.855,
       "wu2007": 1.0,
-      "beardlab": 0.57,
-      "proportional": 0.445
+      "beardlab": 0.52,
+      "collins2016": 0.76,
+      "proportional": 0.36
      },
      "0.1": {
-      "beard2005": 0.3,
-      "wu2007": 0.745,
-      "beardlab": 0.16,
-      "proportional": 0.12
+      "beard2005": 0.325,
+      "wu2007": 0.695,
+      "beardlab": 0.21,
+      "collins2016": 0.275,
+      "proportional": 0.15
      }
     },
     "beardlab": {
@@ -1120,36 +1295,67 @@
       "beard2005": 1.0,
       "wu2007": 0.0,
       "beardlab": 1.0,
+      "collins2016": 1.0,
       "proportional": 1.0
      },
      "0.05": {
       "beard2005": 1.0,
       "wu2007": 0.01,
       "beardlab": 1.0,
+      "collins2016": 1.0,
       "proportional": 1.0
      },
      "0.1": {
-      "beard2005": 0.675,
-      "wu2007": 0.04,
-      "beardlab": 0.75,
-      "proportional": 0.72
+      "beard2005": 0.68,
+      "wu2007": 0.005,
+      "beardlab": 0.765,
+      "collins2016": 0.75,
+      "proportional": 0.755
+     }
+    },
+    "collins2016": {
+     "0.02": {
+      "beard2005": 1.0,
+      "wu2007": 0.005,
+      "beardlab": 1.0,
+      "collins2016": 1.0,
+      "proportional": 1.0
+     },
+     "0.05": {
+      "beard2005": 1.0,
+      "wu2007": 0.06,
+      "beardlab": 1.0,
+      "collins2016": 1.0,
+      "proportional": 1.0
+     },
+     "0.1": {
+      "beard2005": 0.7,
+      "wu2007": 0.035,
+      "beardlab": 0.735,
+      "collins2016": 0.76,
+      "proportional": 0.715
      }
     }
    },
    "below_floor": {
     "beard2005": [],
     "wu2007": [],
-    "beardlab": []
+    "beardlab": [],
+    "collins2016": []
    },
    "pairs": {
     "beard2005|wu2007": "inseparable",
     "beard2005|beardlab": "inseparable",
-    "wu2007|beardlab": "one-way"
+    "beard2005|collins2016": "inseparable",
+    "wu2007|beardlab": "one-way",
+    "wu2007|collins2016": "one-way",
+    "beardlab|collins2016": "inseparable"
    },
    "proportional_passes": {
     "beard2005": true,
     "wu2007": true,
-    "beardlab": true
+    "beardlab": true,
+    "collins2016": true
    }
   }
  },
@@ -1271,57 +1477,77 @@
     "0.02": 1.0,
     "0.05": 1.0,
     "0.1": 0.745
+   },
+   "collins2016": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.745
    }
   },
   "F1/G": {
    "beard2005": {
     "0.02": 1.0,
     "0.05": 1.0,
-    "0.1": 0.745
+    "0.1": 0.75
    },
    "wu2007": {
     "0.02": 1.0,
     "0.05": 1.0,
-    "0.1": 0.755
+    "0.1": 0.765
    },
    "beardlab": {
     "0.02": 1.0,
     "0.05": 1.0,
-    "0.1": 0.76
+    "0.1": 0.735
+   },
+   "collins2016": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.715
    }
   },
   "ANT/L": {
    "beard2005": {
     "0.02": 1.0,
     "0.05": 1.0,
-    "0.1": 0.75
+    "0.1": 0.685
    },
    "wu2007": {
     "0.02": 1.0,
     "0.05": 1.0,
-    "0.1": 0.755
+    "0.1": 0.785
    },
    "beardlab": {
     "0.02": 1.0,
     "0.05": 1.0,
-    "0.1": 0.685
+    "0.1": 0.76
+   },
+   "collins2016": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.76
    }
   },
   "ANT/G": {
    "beard2005": {
     "0.02": 1.0,
     "0.05": 1.0,
-    "0.1": 0.765
+    "0.1": 0.725
    },
    "wu2007": {
     "0.02": 1.0,
     "0.05": 1.0,
-    "0.1": 0.745
+    "0.1": 0.695
    },
    "beardlab": {
     "0.02": 1.0,
     "0.05": 1.0,
-    "0.1": 0.75
+    "0.1": 0.765
+   },
+   "collins2016": {
+    "0.02": 1.0,
+    "0.05": 1.0,
+    "0.1": 0.76
    }
   }
  },
@@ -2764,6 +2990,11 @@
       "morrison_rmse": 0.015487284830335343,
       "morrison_E_over_K": 0.0
      },
+     "collins2016": {
+      "simple_rmse": 0.01659002205089092,
+      "morrison_rmse": 0.01659002205089088,
+      "morrison_E_over_K": 1.9359264319612914e-15
+     },
      "proportional": {
       "simple_rmse": 0.06924980967495914,
       "morrison_rmse": 0.06924980967495886,
@@ -2785,6 +3016,11 @@
       "simple_rmse": 0.06841024337705832,
       "morrison_rmse": 0.06841024337705678,
       "morrison_E_over_K": 1.37162163767558e-15
+     },
+     "collins2016": {
+      "simple_rmse": 0.07143495387166479,
+      "morrison_rmse": 0.07143495387166446,
+      "morrison_E_over_K": 2.2132449542066753e-15
      },
      "proportional": {
       "simple_rmse": 0.11950999065107938,
@@ -2808,10 +3044,42 @@
       "morrison_rmse": 9.490031386843761e-11,
       "morrison_E_over_K": 1.000000393368155
      },
+     "collins2016": {
+      "simple_rmse": 0.0014730142544312444,
+      "morrison_rmse": 0.0012312187468481361,
+      "morrison_E_over_K": 5.5555134361514575
+     },
      "proportional": {
       "simple_rmse": 0.04699564695492175,
       "morrison_rmse": 0.04699564695492053,
       "morrison_E_over_K": 1.3711351845213885e-15
+     }
+    },
+    "collins2016": {
+     "beard2005": {
+      "simple_rmse": 0.01697800714220244,
+      "morrison_rmse": 0.010374751102528763,
+      "morrison_E_over_K": 115360.91138821935
+     },
+     "wu2007": {
+      "simple_rmse": 0.1973190192403347,
+      "morrison_rmse": 0.1972735586308646,
+      "morrison_E_over_K": 113496433.06205837
+     },
+     "beardlab": {
+      "simple_rmse": 0.0009139864244114428,
+      "morrison_rmse": 0.0008774486047725997,
+      "morrison_E_over_K": 0.9076801709899339
+     },
+     "collins2016": {
+      "simple_rmse": 0.00022499134989500646,
+      "morrison_rmse": 7.416722154714992e-11,
+      "morrison_E_over_K": 0.999999701491474
+     },
+     "proportional": {
+      "simple_rmse": 0.04959462634794587,
+      "morrison_rmse": 0.049594626347944835,
+      "morrison_E_over_K": 5.282841714667622e-19
      }
     }
    },
@@ -2831,6 +3099,11 @@
       "simple_rmse": 0.015484293257110801,
       "morrison_rmse": 0.01548429325711017,
       "morrison_E_over_K": 2.3084221021598527e-14
+     },
+     "collins2016": {
+      "simple_rmse": 0.01658707718198011,
+      "morrison_rmse": 0.016587077181979958,
+      "morrison_E_over_K": 1.6145443211565577e-14
      },
      "proportional": {
       "simple_rmse": 0.06924709369208029,
@@ -2854,6 +3127,11 @@
       "morrison_rmse": 0.06841008819285264,
       "morrison_E_over_K": 9.803477302057588e-16
      },
+     "collins2016": {
+      "simple_rmse": 0.07143479745808635,
+      "morrison_rmse": 0.071434797458086,
+      "morrison_E_over_K": 9.58574431052603e-15
+     },
      "proportional": {
       "simple_rmse": 0.11950982727212305,
       "morrison_rmse": 0.11950982727212124,
@@ -2876,10 +3154,42 @@
       "morrison_rmse": 9.268307819033508e-11,
       "morrison_E_over_K": 9.999999922872195
      },
+     "collins2016": {
+      "simple_rmse": 0.0027946119288548795,
+      "morrison_rmse": 0.0012598725847291444,
+      "morrison_E_over_K": 16.062997965940212
+     },
      "proportional": {
       "simple_rmse": 0.04561754605089998,
       "morrison_rmse": 0.04561754605089861,
       "morrison_E_over_K": 2.3957178346523853e-17
+     }
+    },
+    "collins2016": {
+     "beard2005": {
+      "simple_rmse": 0.018822819109058676,
+      "morrison_rmse": 0.010630283624069443,
+      "morrison_E_over_K": 118862.18015368211
+     },
+     "wu2007": {
+      "simple_rmse": 0.19637580306801455,
+      "morrison_rmse": 0.19633209654371497,
+      "morrison_E_over_K": 113305886.07656252
+     },
+     "beardlab": {
+      "simple_rmse": 0.0027045074357720197,
+      "morrison_rmse": 0.0009033717764137099,
+      "morrison_E_over_K": 8.46369775201661
+     },
+     "collins2016": {
+      "simple_rmse": 0.0024138593528411924,
+      "morrison_rmse": 1.4377912143918565e-10,
+      "morrison_E_over_K": 10.000000578739572
+     },
+     "proportional": {
+      "simple_rmse": 0.04779953452227499,
+      "morrison_rmse": 0.04779953452227482,
+      "morrison_E_over_K": 5.1415188780426115e-17
      }
     }
    },
@@ -2899,6 +3209,11 @@
       "simple_rmse": 0.015454350003942565,
       "morrison_rmse": 0.015454350003942434,
       "morrison_E_over_K": 3.044180606116949e-15
+     },
+     "collins2016": {
+      "simple_rmse": 0.016557599063257742,
+      "morrison_rmse": 0.01655759906325495,
+      "morrison_E_over_K": 1.4378454571197467e-15
      },
      "proportional": {
       "simple_rmse": 0.06921990216271164,
@@ -2922,6 +3237,11 @@
       "morrison_rmse": 0.06840853623109597,
       "morrison_E_over_K": 1.1351210751002169e-15
      },
+     "collins2016": {
+      "simple_rmse": 0.07143323320270488,
+      "morrison_rmse": 0.07143323320270425,
+      "morrison_E_over_K": 4.568832682701286e-16
+     },
      "proportional": {
       "simple_rmse": 0.11950819336136491,
       "morrison_rmse": 0.11950819336136422,
@@ -2944,10 +3264,42 @@
       "morrison_rmse": 1.6093832971857405e-10,
       "morrison_E_over_K": 100.00000041202291
      },
+     "collins2016": {
+      "simple_rmse": 0.05609362905411559,
+      "morrison_rmse": 0.0015710606881770037,
+      "morrison_E_over_K": 122.02467713066687
+     },
      "proportional": {
       "simple_rmse": 0.028749814251042012,
       "morrison_rmse": 0.028418011349636223,
       "morrison_E_over_K": 0.26266876927918187
+     }
+    },
+    "collins2016": {
+     "beard2005": {
+      "simple_rmse": 0.08879493502363621,
+      "morrison_rmse": 0.015396757481801592,
+      "morrison_E_over_K": 134468.51209259868
+     },
+     "wu2007": {
+      "simple_rmse": 0.20118069179551826,
+      "morrison_rmse": 0.18840579530637036,
+      "morrison_E_over_K": 10012828915.089872
+     },
+     "beardlab": {
+      "simple_rmse": 0.07661931696038765,
+      "morrison_rmse": 0.0011598857247188364,
+      "morrison_E_over_K": 84.06816498760529
+     },
+     "collins2016": {
+      "simple_rmse": 0.07476490643324946,
+      "morrison_rmse": 2.073483375038117e-10,
+      "morrison_E_over_K": 99.99999982170223
+     },
+     "proportional": {
+      "simple_rmse": 0.04195341950798631,
+      "morrison_rmse": 0.03763336228812417,
+      "morrison_E_over_K": 1.0261043869833129
      }
     }
    },
@@ -2956,19 +3308,29 @@
      "beard2005": 4.734006883291518e-17,
      "wu2007": 0.15733708936459262,
      "beardlab": 0.015487617196469785,
+     "collins2016": 0.01659034922552605,
      "proportional": 0.06925011141528947
     },
     "wu2007": {
      "beard2005": 0.062187482341781466,
      "wu2007": 1.6737241846796126e-17,
      "beardlab": 0.06841026061961177,
+     "collins2016": 0.07143497125081674,
      "proportional": 0.11951000880415946
     },
     "beardlab": {
      "beard2005": 0.013459904936254482,
      "wu2007": 0.21199006388037805,
      "beardlab": 4.1608123431172983e-16,
+     "collins2016": 0.001227843016674844,
      "proportional": 0.047138278071439256
+    },
+    "collins2016": {
+     "beard2005": 0.010347817234768596,
+     "wu2007": 0.1973770123170392,
+     "beardlab": 0.000874602211006246,
+     "collins2016": 1.6737241846796126e-17,
+     "proportional": 0.049780197921235704
     }
    }
   },
@@ -2989,6 +3351,11 @@
       "simple_rmse": 0.016548621745613352,
       "morrison_rmse": 0.016548621745612942,
       "morrison_E_over_K": 3.0607219835900184e-16
+     },
+     "collins2016": {
+      "simple_rmse": 0.019088421508847823,
+      "morrison_rmse": 0.019088421508846976,
+      "morrison_E_over_K": 1.001643958616825e-15
      },
      "proportional": {
       "simple_rmse": 0.0887583141932355,
@@ -3012,6 +3379,11 @@
       "morrison_rmse": 0.09654466050039469,
       "morrison_E_over_K": 1.2456743907905197e-15
      },
+     "collins2016": {
+      "simple_rmse": 0.09709297061079199,
+      "morrison_rmse": 0.09709297061079131,
+      "morrison_E_over_K": 4.3255493867954397e-16
+     },
      "proportional": {
       "simple_rmse": 0.15476579182561778,
       "morrison_rmse": 0.15476579182561764,
@@ -3034,10 +3406,42 @@
       "morrison_rmse": 1.486137734918369e-10,
       "morrison_E_over_K": 0.9999999892701524
      },
+     "collins2016": {
+      "simple_rmse": 0.014614615629798124,
+      "morrison_rmse": 0.0031930295512361457,
+      "morrison_E_over_K": 1.247980004579899
+     },
      "proportional": {
       "simple_rmse": 0.06798998989118216,
       "morrison_rmse": 0.06798998989118216,
       "morrison_E_over_K": 0.0
+     }
+    },
+    "collins2016": {
+     "beard2005": {
+      "simple_rmse": 0.024907890319581728,
+      "morrison_rmse": 0.021939895831179338,
+      "morrison_E_over_K": 318.70037995850913
+     },
+     "wu2007": {
+      "simple_rmse": 0.1439293668691742,
+      "morrison_rmse": 0.12930103465069284,
+      "morrison_E_over_K": 379693.89347712236
+     },
+     "beardlab": {
+      "simple_rmse": 0.011782725042736123,
+      "morrison_rmse": 0.003241749541175652,
+      "morrison_E_over_K": 0.7923139518388015
+     },
+     "collins2016": {
+      "simple_rmse": 0.012333162838965647,
+      "morrison_rmse": 8.52200708823366e-11,
+      "morrison_E_over_K": 1.000000004503091
+     },
+     "proportional": {
+      "simple_rmse": 0.0652521788175409,
+      "morrison_rmse": 0.06525217881754085,
+      "morrison_E_over_K": 2.4007791861384254e-16
      }
     }
    },
@@ -3057,6 +3461,11 @@
       "simple_rmse": 0.016503676194552844,
       "morrison_rmse": 0.01650367619454671,
       "morrison_E_over_K": 2.8572854930844284e-16
+     },
+     "collins2016": {
+      "simple_rmse": 0.019082956256716604,
+      "morrison_rmse": 0.019082956256715775,
+      "morrison_E_over_K": 5.736692698287451e-15
      },
      "proportional": {
       "simple_rmse": 0.08860836139294964,
@@ -3080,6 +3489,11 @@
       "morrison_rmse": 0.09653613874376017,
       "morrison_E_over_K": 1.324031377993246e-15
      },
+     "collins2016": {
+      "simple_rmse": 0.09708474457817619,
+      "morrison_rmse": 0.09708474457817604,
+      "morrison_E_over_K": 6.030976661025521e-16
+     },
      "proportional": {
       "simple_rmse": 0.15475820491753578,
       "morrison_rmse": 0.15475820491753567,
@@ -3102,10 +3516,42 @@
       "morrison_rmse": 1.8294324731908524e-10,
       "morrison_E_over_K": 9.999999949105955
      },
+     "collins2016": {
+      "simple_rmse": 0.06621273948827837,
+      "morrison_rmse": 0.0016985025867367219,
+      "morrison_E_over_K": 11.67576634427739
+     },
      "proportional": {
       "simple_rmse": 0.04774845388354868,
       "morrison_rmse": 0.047748453883547745,
       "morrison_E_over_K": 5.265288320096271e-16
+     }
+    },
+    "collins2016": {
+     "beard2005": {
+      "simple_rmse": 0.06894057846251278,
+      "morrison_rmse": 0.029792775587947427,
+      "morrison_E_over_K": 5294.140534952254
+     },
+     "wu2007": {
+      "simple_rmse": 0.16844595516905062,
+      "morrison_rmse": 0.12426356181870378,
+      "morrison_E_over_K": 256508772.37299693
+     },
+     "beardlab": {
+      "simple_rmse": 0.06176112853360354,
+      "morrison_rmse": 0.0015402870046525617,
+      "morrison_E_over_K": 8.60122291355801
+     },
+     "collins2016": {
+      "simple_rmse": 0.06203716065996466,
+      "morrison_rmse": 8.431719931546866e-11,
+      "morrison_E_over_K": 10.000000016375761
+     },
+     "proportional": {
+      "simple_rmse": 0.045463668729970076,
+      "morrison_rmse": 0.04546366872996962,
+      "morrison_E_over_K": 3.988153903661972e-15
      }
     }
    },
@@ -3125,6 +3571,11 @@
       "simple_rmse": 0.016438638611560245,
       "morrison_rmse": 0.016438638611559715,
       "morrison_E_over_K": 2.9156306372899665e-15
+     },
+     "collins2016": {
+      "simple_rmse": 0.01936333198079655,
+      "morrison_rmse": 0.019346404713862658,
+      "morrison_E_over_K": 0.055060328485056674
      },
      "proportional": {
       "simple_rmse": 0.08717209344995815,
@@ -3148,6 +3599,11 @@
       "morrison_rmse": 0.09645100049713536,
       "morrison_E_over_K": 2.2546704968489167e-15
      },
+     "collins2016": {
+      "simple_rmse": 0.09700256858906561,
+      "morrison_rmse": 0.09700256858906559,
+      "morrison_E_over_K": 1.3639222672391307e-15
+     },
      "proportional": {
       "simple_rmse": 0.15468237566301613,
       "morrison_rmse": 0.15468237566301588,
@@ -3170,10 +3626,42 @@
       "morrison_rmse": 1.010092898644018e-10,
       "morrison_E_over_K": 99.99999986469601
      },
+     "collins2016": {
+      "simple_rmse": 0.12877124972861,
+      "morrison_rmse": 0.0037744575113169473,
+      "morrison_E_over_K": 114.82520076240061
+     },
      "proportional": {
       "simple_rmse": 0.08289267626497193,
       "morrison_rmse": 0.054653749563486544,
       "morrison_E_over_K": 5.916033712695271
+     }
+    },
+    "collins2016": {
+     "beard2005": {
+      "simple_rmse": 0.12937149185343638,
+      "morrison_rmse": 0.028120643107137813,
+      "morrison_E_over_K": 116921.72899097422
+     },
+     "wu2007": {
+      "simple_rmse": 0.19321760495707574,
+      "morrison_rmse": 0.1053136446203453,
+      "morrison_E_over_K": 8661618377.883108
+     },
+     "beardlab": {
+      "simple_rmse": 0.12508956859906914,
+      "morrison_rmse": 0.0029411944702310176,
+      "morrison_E_over_K": 85.76272349281668
+     },
+     "collins2016": {
+      "simple_rmse": 0.12480695610712289,
+      "morrison_rmse": 1.979757742794729e-10,
+      "morrison_E_over_K": 100.00000062505976
+     },
+     "proportional": {
+      "simple_rmse": 0.07984348780214633,
+      "morrison_rmse": 0.051313770934897654,
+      "morrison_E_over_K": 5.8839404120537075
      }
     }
    },
@@ -3182,19 +3670,29 @@
      "beard2005": 9.01328057618654e-17,
      "wu2007": 0.10637888924111041,
      "beardlab": 0.016554045783415343,
+     "collins2016": 0.019089418121434314,
      "proportional": 0.0887750393812164
     },
     "wu2007": {
      "beard2005": 0.08998128861206836,
      "wu2007": 3.347448369359225e-17,
      "beardlab": 0.09654560745063681,
+     "collins2016": 0.09709388470843379,
      "proportional": 0.15476663485977338
     },
     "beardlab": {
      "beard2005": 0.019328406872247836,
      "wu2007": 0.1382739133261671,
      "beardlab": 3.347448369359225e-17,
+     "collins2016": 0.003587692236571311,
      "proportional": 0.07656989809732809
+    },
+    "collins2016": {
+     "beard2005": 0.019983480569877844,
+     "wu2007": 0.1301399800441706,
+     "beardlab": 0.003812223830563259,
+     "collins2016": 5.797950651443767e-17,
+     "proportional": 0.07308067996026663
     }
    }
   },
@@ -3215,6 +3713,11 @@
       "simple_rmse": 0.021420423103002007,
       "morrison_rmse": 0.02142042310300199,
       "morrison_E_over_K": 1.0239835926645047e-14
+     },
+     "collins2016": {
+      "simple_rmse": 0.01396153427315007,
+      "morrison_rmse": 0.013961534273148826,
+      "morrison_E_over_K": 3.009435535365298e-14
      },
      "proportional": {
       "simple_rmse": 0.03633178844894022,
@@ -3238,6 +3741,11 @@
       "morrison_rmse": 0.09255864778593288,
       "morrison_E_over_K": 3.7938905198873985e-15
      },
+     "collins2016": {
+      "simple_rmse": 0.08285079557333473,
+      "morrison_rmse": 0.08285079557333473,
+      "morrison_E_over_K": 0.0
+     },
      "proportional": {
       "simple_rmse": 0.0952249149060201,
       "morrison_rmse": 0.0952249149060199,
@@ -3260,10 +3768,42 @@
       "morrison_rmse": 1.7747316622713926e-10,
       "morrison_E_over_K": 0.9999998573891072
      },
+     "collins2016": {
+      "simple_rmse": 0.009644845298939319,
+      "morrison_rmse": 0.004810443594298141,
+      "morrison_E_over_K": 21.57724674575766
+     },
      "proportional": {
       "simple_rmse": 0.01926284719590966,
       "morrison_rmse": 0.01926284719590847,
       "morrison_E_over_K": 6.759192175085022e-16
+     }
+    },
+    "collins2016": {
+     "beard2005": {
+      "simple_rmse": 0.02561042072721099,
+      "morrison_rmse": 0.014383080972695595,
+      "morrison_E_over_K": 3.629229323859579
+     },
+     "wu2007": {
+      "simple_rmse": 0.17355467024580404,
+      "morrison_rmse": 0.17267949762481238,
+      "morrison_E_over_K": 29827504869.30173
+     },
+     "beardlab": {
+      "simple_rmse": 0.007981376344021508,
+      "morrison_rmse": 0.00798137634402019,
+      "morrison_E_over_K": 1.5526574381046163e-15
+     },
+     "collins2016": {
+      "simple_rmse": 0.000460421380985061,
+      "morrison_rmse": 2.1337695062305705e-10,
+      "morrison_E_over_K": 0.9999995491108779
+     },
+     "proportional": {
+      "simple_rmse": 0.027063599309887006,
+      "morrison_rmse": 0.027063599309884456,
+      "morrison_E_over_K": 5.602482045715715e-17
      }
     }
    },
@@ -3283,6 +3823,11 @@
       "simple_rmse": 0.05185821117131352,
       "morrison_rmse": 0.019486400851004202,
       "morrison_E_over_K": 10.609535370947961
+     },
+     "collins2016": {
+      "simple_rmse": 0.0602270168361801,
+      "morrison_rmse": 0.023527800701465013,
+      "morrison_E_over_K": 30.088302170342352
      },
      "proportional": {
       "simple_rmse": 0.047223721511371886,
@@ -3306,6 +3851,11 @@
       "morrison_rmse": 0.04443735898700831,
       "morrison_E_over_K": 9.240757775418493e-16
      },
+     "collins2016": {
+      "simple_rmse": 0.04085919923274734,
+      "morrison_rmse": 0.04085919923274656,
+      "morrison_E_over_K": 4.619742928260586e-13
+     },
      "proportional": {
       "simple_rmse": 0.04615496404700073,
       "morrison_rmse": 0.04615496404700052,
@@ -3328,10 +3878,42 @@
       "morrison_rmse": 1.1063878241757362e-10,
       "morrison_E_over_K": 9.999999952195132
      },
+     "collins2016": {
+      "simple_rmse": 0.022123377971879337,
+      "morrison_rmse": 0.005430502161363121,
+      "morrison_E_over_K": 43.47201494608711
+     },
      "proportional": {
       "simple_rmse": 0.012981914015418069,
       "morrison_rmse": 0.012981914015412422,
       "morrison_E_over_K": 2.736942505642006e-15
+     }
+    },
+    "collins2016": {
+     "beard2005": {
+      "simple_rmse": 0.02920821669291868,
+      "morrison_rmse": 0.014419662411709595,
+      "morrison_E_over_K": 4.190306557296181
+     },
+     "wu2007": {
+      "simple_rmse": 0.17353655003365573,
+      "morrison_rmse": 0.1717836516087219,
+      "morrison_E_over_K": 19388293720.631454
+     },
+     "beardlab": {
+      "simple_rmse": 0.0048772711892142735,
+      "morrison_rmse": 0.0048772711892137955,
+      "morrison_E_over_K": 2.1588564389844895e-14
+     },
+     "collins2016": {
+      "simple_rmse": 0.004965389771365916,
+      "morrison_rmse": 1.604095770469292e-10,
+      "morrison_E_over_K": 9.999999836654489
+     },
+     "proportional": {
+      "simple_rmse": 0.023214153583418686,
+      "morrison_rmse": 0.02321415358341842,
+      "morrison_E_over_K": 1.6984400625282603e-16
      }
     }
    },
@@ -3351,6 +3933,11 @@
       "simple_rmse": 0.09595018561743612,
       "morrison_rmse": 0.05203072147693788,
       "morrison_E_over_K": 20.64382081089527
+     },
+     "collins2016": {
+      "simple_rmse": 0.10495815008709969,
+      "morrison_rmse": 0.058678071788054016,
+      "morrison_E_over_K": 48.65937667693565
      },
      "proportional": {
       "simple_rmse": 0.09459699819588797,
@@ -3374,6 +3961,11 @@
       "morrison_rmse": 0.020150280520726004,
       "morrison_E_over_K": 11.480378697318539
      },
+     "collins2016": {
+      "simple_rmse": 0.0744842388578722,
+      "morrison_rmse": 0.025969747364263787,
+      "morrison_E_over_K": 29.1291052550927
+     },
      "proportional": {
       "simple_rmse": 0.06364670639518301,
       "morrison_rmse": 0.022766906632567377,
@@ -3396,10 +3988,42 @@
       "morrison_rmse": 9.348988329391875e-11,
       "morrison_E_over_K": 99.99999997689416
      },
+     "collins2016": {
+      "simple_rmse": 0.16623394814978354,
+      "morrison_rmse": 0.014624207069825024,
+      "morrison_E_over_K": 242.84124490771848
+     },
      "proportional": {
       "simple_rmse": 0.15387839988229504,
       "morrison_rmse": 0.0846122513263656,
       "morrison_E_over_K": 20.44011031655433
+     }
+    },
+    "collins2016": {
+     "beard2005": {
+      "simple_rmse": 0.1211868680409471,
+      "morrison_rmse": 0.049715139492267586,
+      "morrison_E_over_K": 39.32793317871038
+     },
+     "wu2007": {
+      "simple_rmse": 0.2212734946431711,
+      "morrison_rmse": 0.1667047611568083,
+      "morrison_E_over_K": 1.216482041890769e+16
+     },
+     "beardlab": {
+      "simple_rmse": 0.09931351423254205,
+      "morrison_rmse": 0.01070546222255713,
+      "morrison_E_over_K": 38.0006048099978
+     },
+     "collins2016": {
+      "simple_rmse": 0.1063345254424886,
+      "morrison_rmse": 5.770564072269064e-10,
+      "morrison_E_over_K": 99.9999993941893
+     },
+     "proportional": {
+      "simple_rmse": 0.0943229696705278,
+      "morrison_rmse": 0.06337814898418935,
+      "morrison_E_over_K": 4.638417350718635
      }
     }
    },
@@ -3408,19 +4032,29 @@
      "beard2005": 2.510586277019419e-17,
      "wu2007": 0.13426189540992284,
      "beardlab": 0.03179768734999651,
+     "collins2016": 0.023713313565500764,
      "proportional": 0.047774012632739844
     },
     "wu2007": {
      "beard2005": 0.08011727580347688,
      "wu2007": 8.026899206217366e-17,
      "beardlab": 0.0994333237192653,
+     "collins2016": 0.08963456373978684,
      "proportional": 0.10218364550597313
     },
     "beardlab": {
      "beard2005": 0.02085374970514393,
      "wu2007": 0.18751009463902643,
      "beardlab": 0.0,
+     "collins2016": 0.0047413261893060115,
      "proportional": 0.020288143153732882
+    },
+    "collins2016": {
+     "beard2005": 0.01437026857282438,
+     "wu2007": 0.1727786865202696,
+     "beardlab": 0.008383334844869006,
+     "collins2016": 5.813029872362265e-17,
+     "proportional": 0.027486492315932507
     }
    }
   },
@@ -3441,6 +4075,11 @@
       "simple_rmse": 0.014671352786769785,
       "morrison_rmse": 0.013733164355448278,
       "morrison_E_over_K": 0.4535849654990724
+     },
+     "collins2016": {
+      "simple_rmse": 0.022290882198941268,
+      "morrison_rmse": 0.010784468431307913,
+      "morrison_E_over_K": 3.5658373409795128
      },
      "proportional": {
       "simple_rmse": 0.023212209422920335,
@@ -3464,6 +4103,11 @@
       "morrison_rmse": 0.07394647145449616,
       "morrison_E_over_K": 2.387028875718237e-15
      },
+     "collins2016": {
+      "simple_rmse": 0.06360553193137158,
+      "morrison_rmse": 0.06360553193137158,
+      "morrison_E_over_K": 0.0
+     },
      "proportional": {
       "simple_rmse": 0.0785427317304771,
       "morrison_rmse": 0.07854273173047673,
@@ -3486,10 +4130,42 @@
       "morrison_rmse": 6.85270495323751e-11,
       "morrison_E_over_K": 1.0000000073559348
      },
+     "collins2016": {
+      "simple_rmse": 0.025820983736896546,
+      "morrison_rmse": 0.007669394954928937,
+      "morrison_E_over_K": 4.905185282842615
+     },
      "proportional": {
       "simple_rmse": 0.013483453741781814,
       "morrison_rmse": 0.01348115157009489,
       "morrison_E_over_K": 0.007841165160366773
+     }
+    },
+    "collins2016": {
+     "beard2005": {
+      "simple_rmse": 0.018495451995938005,
+      "morrison_rmse": 0.0158372881485164,
+      "morrison_E_over_K": 0.4285188874541245
+     },
+     "wu2007": {
+      "simple_rmse": 0.1143489444513338,
+      "morrison_rmse": 0.10080194026624653,
+      "morrison_E_over_K": 12.581671756974812
+     },
+     "beardlab": {
+      "simple_rmse": 0.010509714808887906,
+      "morrison_rmse": 0.010509714808884508,
+      "morrison_E_over_K": 2.3169045266890058e-17
+     },
+     "collins2016": {
+      "simple_rmse": 0.007106644990430414,
+      "morrison_rmse": 7.807831380798846e-11,
+      "morrison_E_over_K": 1.0000000089110472
+     },
+     "proportional": {
+      "simple_rmse": 0.022322838841356607,
+      "morrison_rmse": 0.022322838841356572,
+      "morrison_E_over_K": 4.397199835299874e-18
      }
     }
    },
@@ -3509,6 +4185,11 @@
       "simple_rmse": 0.04295053223786383,
       "morrison_rmse": 0.020093149572175638,
       "morrison_E_over_K": 6.581975475722773
+     },
+     "collins2016": {
+      "simple_rmse": 0.05550931531818281,
+      "morrison_rmse": 0.025462046425990058,
+      "morrison_E_over_K": 18.43380645118315
      },
      "proportional": {
       "simple_rmse": 0.0403052803040867,
@@ -3532,6 +4213,11 @@
       "morrison_rmse": 0.030993487740794995,
       "morrison_E_over_K": 0.40622774308262627
      },
+     "collins2016": {
+      "simple_rmse": 0.0345734179473429,
+      "morrison_rmse": 0.029024559890705875,
+      "morrison_E_over_K": 3.3472333235775706
+     },
      "proportional": {
       "simple_rmse": 0.0319046200078335,
       "morrison_rmse": 0.031904620007831265,
@@ -3554,10 +4240,42 @@
       "morrison_rmse": 3.6640306212419364e-10,
       "morrison_E_over_K": 9.999999897797768
      },
+     "collins2016": {
+      "simple_rmse": 0.06899783788721256,
+      "morrison_rmse": 0.007853291417529638,
+      "morrison_E_over_K": 28.77812431284558
+     },
      "proportional": {
       "simple_rmse": 0.05126072007584627,
       "morrison_rmse": 0.03286623438083154,
       "morrison_E_over_K": 2.221789312886235
+     }
+    },
+    "collins2016": {
+     "beard2005": {
+      "simple_rmse": 0.04202074101761782,
+      "morrison_rmse": 0.0159467873837255,
+      "morrison_E_over_K": 2.8655143661563143
+     },
+     "wu2007": {
+      "simple_rmse": 0.12733034154697412,
+      "morrison_rmse": 0.09517023187245222,
+      "morrison_E_over_K": 75.38354711757754
+     },
+     "beardlab": {
+      "simple_rmse": 0.027318792522665503,
+      "morrison_rmse": 0.00753709044191018,
+      "morrison_E_over_K": 2.952699681424679
+     },
+     "collins2016": {
+      "simple_rmse": 0.041612499739818204,
+      "morrison_rmse": 7.734261752135112e-11,
+      "morrison_E_over_K": 9.999999974204682
+     },
+     "proportional": {
+      "simple_rmse": 0.027389019468439628,
+      "morrison_rmse": 0.025240945965121754,
+      "morrison_E_over_K": 0.37090212515145926
      }
     }
    },
@@ -3577,6 +4295,11 @@
       "simple_rmse": 0.06585016621671821,
       "morrison_rmse": 0.039037177416352986,
       "morrison_E_over_K": 13.3820284261547
+     },
+     "collins2016": {
+      "simple_rmse": 0.07592484000921436,
+      "morrison_rmse": 0.042982440610290516,
+      "morrison_E_over_K": 35.11600433433558
      },
      "proportional": {
       "simple_rmse": 0.06464455826493226,
@@ -3600,6 +4323,11 @@
       "morrison_rmse": 0.01403356744876242,
       "morrison_E_over_K": 8.274950484062101
      },
+     "collins2016": {
+      "simple_rmse": 0.051241398081336625,
+      "morrison_rmse": 0.018625790554773362,
+      "morrison_E_over_K": 19.86634860262885
+     },
      "proportional": {
       "simple_rmse": 0.03997556048996342,
       "morrison_rmse": 0.005642467578901551,
@@ -3622,10 +4350,42 @@
       "morrison_rmse": 1.7628100448848404e-10,
       "morrison_E_over_K": 100.00000048554851
      },
+     "collins2016": {
+      "simple_rmse": 0.13328693609916753,
+      "morrison_rmse": 0.0051859830445079415,
+      "morrison_E_over_K": 261.93021849745935
+     },
      "proportional": {
       "simple_rmse": 0.12112169650613704,
       "morrison_rmse": 0.06826673157167847,
       "morrison_E_over_K": 113.60378955046359
+     }
+    },
+    "collins2016": {
+     "beard2005": {
+      "simple_rmse": 0.11492150986267193,
+      "morrison_rmse": 0.0582898821924688,
+      "morrison_E_over_K": 79.28458137379921
+     },
+     "wu2007": {
+      "simple_rmse": 0.16492285378438157,
+      "morrison_rmse": 0.09342463311752958,
+      "morrison_E_over_K": 4.8587787379288936e+16
+     },
+     "beardlab": {
+      "simple_rmse": 0.10252195297548478,
+      "morrison_rmse": 0.007497272257040332,
+      "morrison_E_over_K": 42.81968170595014
+     },
+     "collins2016": {
+      "simple_rmse": 0.11478031959538587,
+      "morrison_rmse": 1.5032687669347737e-09,
+      "morrison_E_over_K": 100.00000187849837
+     },
+     "proportional": {
+      "simple_rmse": 0.10058607764955213,
+      "morrison_rmse": 0.06587647933200949,
+      "morrison_E_over_K": 9.734924249566403
      }
     }
    },
@@ -3634,19 +4394,29 @@
      "beard2005": 6.262502459028665e-17,
      "wu2007": 0.07955803728912424,
      "beardlab": 0.025996421441403215,
+     "collins2016": 0.017655677930926147,
      "proportional": 0.03780907346004729
     },
     "wu2007": {
      "beard2005": 0.07244493238795521,
      "wu2007": 5.797950651443767e-17,
      "beardlab": 0.09037162640950977,
+     "collins2016": 0.078178768637712,
      "proportional": 0.09601994648664289
     },
     "beardlab": {
      "beard2005": 0.01864467779445357,
      "wu2007": 0.10756555658929833,
      "beardlab": 5.35853194684978e-17,
+     "collins2016": 0.007730984152067094,
      "proportional": 0.013792272355041144
+    },
+    "collins2016": {
+     "beard2005": 0.018645677521293164,
+     "wu2007": 0.10208036051536125,
+     "beardlab": 0.015757289090528186,
+     "collins2016": 4.734006883291518e-17,
+     "proportional": 0.026681433419314726
     }
    }
   }
@@ -3728,48 +4498,56 @@
    "0.02": {
     "beard2005": 0.005559841229780454,
     "wu2007": 0.003991686217804147,
-    "beardlab": 0.0062724185279627925
+    "beardlab": 0.0062724185279627925,
+    "collins2016": 0.006630189833817509
    },
    "0.05": {
     "beard2005": 0.013757313366572115,
     "wu2007": 0.009434832038333453,
-    "beardlab": 0.015258731506168749
+    "beardlab": 0.015258731506168749,
+    "collins2016": 0.01606226396828323
    }
   },
   "F1/G": {
    "0.02": {
     "beard2005": 0.007339866765317868,
     "wu2007": 0.004954976526353974,
-    "beardlab": 0.008110672886707684
+    "beardlab": 0.008110672886707684,
+    "collins2016": 0.007519372771221413
    },
    "0.05": {
     "beard2005": 0.018066783973687002,
     "wu2007": 0.012146861110500952,
-    "beardlab": 0.01997926131949233
+    "beardlab": 0.01997926131949233,
+    "collins2016": 0.018514133306044924
    }
   },
   "ANT/L": {
    "0.02": {
     "beard2005": 0.008132841840937455,
     "wu2007": 0.006017230404924805,
-    "beardlab": 0.009086990566929604
+    "beardlab": 0.009086990566929604,
+    "collins2016": 0.008813284468021161
    },
    "0.05": {
     "beard2005": 0.019944350375841104,
     "wu2007": 0.014534074633034197,
-    "beardlab": 0.02217026496999456
+    "beardlab": 0.02217026496999456,
+    "collins2016": 0.021377651772406372
    }
   },
   "ANT/G": {
    "0.02": {
     "beard2005": 0.0062650963607889295,
     "wu2007": 0.004669863324955166,
-    "beardlab": 0.006753835628026608
+    "beardlab": 0.006753835628026608,
+    "collins2016": 0.006387026595620235
    },
    "0.05": {
     "beard2005": 0.015391858883345183,
     "wu2007": 0.011508022754959539,
-    "beardlab": 0.016591962741513977
+    "beardlab": 0.016591962741513977,
+    "collins2016": 0.015710893936580823
    }
   }
  },
@@ -3779,7 +4557,8 @@
   "ANT/L truth=wu2007 cand=proportional: 0.1022",
   "C4/G truth=wu2007 cand=beardlab: 0.0984",
   "C4/G truth=wu2007 cand=collins2016: 0.1010",
-  "F1/G truth=wu2007 cand=beardlab: 0.0965"
+  "F1/G truth=wu2007 cand=beardlab: 0.0965",
+  "F1/G truth=wu2007 cand=collins2016: 0.0971"
  ],
  "decisions": {
   "D2_too_strict": [],
@@ -3789,5 +4568,5 @@
   "D3_cyanide_triggered_at_1": [],
   "D4_flagged": []
  },
- "seconds": 798.3
+ "seconds": 36.2
 }

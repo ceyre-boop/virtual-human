@@ -29,3 +29,9 @@ collins2016 C3 0.0002 {'jo2': 5.861133403e-08, 'settled_rel_diff': 0.02287685295
 collins2016 C3 0.0001 {'jo2': 2.926086356e-08, 'settled_rel_diff': 0.025822275492678636, 'seconds': 97.0, 'start': 'cold'}
 collins2016 C3 1e-05 {'jo2': 2.913630775e-09, 'settled_rel_diff': 0.032617981597204894, 'seconds': 302.7, 'start': 'cold'}
 collins2016 C3 1e-06 {'jo2': 2.909676798e-10, 'settled_rel_diff': 0.034816830882946785, 'seconds': 85.2, 'start': 'cold'}
+collins2016 C3 0.5 {'jo2': None, 'failed': 'timeout 1800 s', 'seconds': 1800.0, 'start': 'cold'}
+collins2016 C3 0.14 {'jo2': None, 'failed': 'timeout 1800 s', 'seconds': 1800.0, 'start': 'cold'}
+collins2016 C3 0.07 {'jo2': None, 'failed': 'timeout 1800 s', 'seconds': 1800.1, 'start': 'cold'}
+collins2016 C3 0.02 {'jo2': None, 'failed': 'timeout 1800 s', 'seconds': 1800.0, 'start': 'cold'}
+collins2016 C3 0.014 {'jo2': None, 'failed': 'timeout 1800 s', 'seconds': 1800.2, 'start': 'cold'}
+collins2016 C3 0.003 {'jo2': None, 'failed': 'timeout 1800 s', 'seconds': 1800.2, 'start': 'cold'}

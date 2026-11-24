@@ -3,43 +3,6 @@
  "mode": "grid",
  "admitted_curves": 0,
  "models": {
-  "collins2016": {
-   "model_only_respiration_vs_activity_left": {
-    "complexI": "no curve: {'why': 'flagged, cold re-solve deferred'}",
-    "complexIII": "no curve: {'why': 'flagged, cold re-solve deferred'}",
-    "complexIV": {
-     "1.0": 1.0,
-     "0.5": 0.608,
-     "0.2": 0.2495,
-     "0.1": 0.1254,
-     "0.05": 0.0629,
-     "0.02": 0.0252
-    },
-    "atpsynthase": "no curve: {'why': 'flagged, cold re-solve deferred'}",
-    "ant": "no curve: {'why': 'flagged, cold re-solve deferred'}"
-   },
-   "grid_checks": {
-    "ANT|{}": {
-     "why": "flagged, cold re-solve deferred"
-    },
-    "C1|{}": {
-     "why": "flagged, cold re-solve deferred"
-    },
-    "C3|{}": {
-     "why": "flagged, cold re-solve deferred"
-    },
-    "C4|{}": {
-     "check_max_abs_err": 0.00018046232996599826,
-     "check_ok": true,
-     "floor": 1e-06
-    },
-    "F1|{}": {
-     "why": "flagged, cold re-solve deferred"
-    }
-   },
-   "curves": [],
-   "data_verdict": "CANNOT_VERIFY"
-  },
   "beard2005": {
    "model_only_respiration_vs_activity_left": {
     "complexI": {
@@ -186,6 +149,74 @@
    "curves": [],
    "data_verdict": "CANNOT_VERIFY"
   },
+  "collins2016": {
+   "model_only_respiration_vs_activity_left": {
+    "complexI": "no curve: {'missing': [0.07, 0.1, 0.14, 0.5, 0.7]}",
+    "complexIII": "no curve: {'missing': [0.003, 0.014, 0.02, 0.07, 0.14, 0.5]}",
+    "complexIV": {
+     "1.0": 1.0,
+     "0.5": 0.608,
+     "0.2": 0.2495,
+     "0.1": 0.1254,
+     "0.05": 0.0629,
+     "0.02": 0.0252
+    },
+    "atpsynthase": {
+     "1.0": 1.0,
+     "0.5": 0.9098,
+     "0.2": 0.7603,
+     "0.1": 0.6327,
+     "0.05": 0.5048,
+     "0.02": 0.3567
+    },
+    "ant": {
+     "1.0": 1.0,
+     "0.5": 0.9669,
+     "0.2": 0.8984,
+     "0.1": 0.8211,
+     "0.05": 0.7113,
+     "0.02": 0.5114
+    }
+   },
+   "grid_checks": {
+    "ANT|{}": {
+     "check_max_abs_err": 0.0004004006151397399,
+     "check_ok": true,
+     "floor": 1e-06
+    },
+    "C1|{}": {
+     "missing": [
+      0.07,
+      0.1,
+      0.14,
+      0.5,
+      0.7
+     ]
+    },
+    "C3|{}": {
+     "missing": [
+      0.003,
+      0.014,
+      0.02,
+      0.07,
+      0.14,
+      0.5
+     ]
+    },
+    "C4|{}": {
+     "check_max_abs_err": 0.00018046232996599826,
+     "check_ok": true,
+     "floor": 1e-06
+    },
+    "F1|{}": {
+     "check_max_abs_err": 0.00022052935951194508,
+     "check_ok": true,
+     "floor": 1e-06
+    }
+   },
+   "curves": [],
+   "data_verdict": "CANNOT_VERIFY"
+  },
   "beardlab": {
    "model_only_respiration_vs_activity_left": {
     "complexI": {
@@ -196,7 +227,7 @@
      "0.05": 0.3654,
      "0.02": 0.1943
     },
-    "complexIII": "no curve: {'why': 'flagged, cold re-solve deferred'}",
+    "complexIII": "no curve: {'missing': [0.5, 0.6]}",
     "complexIV": {
      "1.0": 1.0,
      "0.5": 0.6115,
@@ -234,7 +265,10 @@
      "floor": 1e-06
     },
     "C3|{}": {
-     "why": "flagged, cold re-solve deferred"
+     "missing": [
+      0.5,
+      0.6
+     ]
     },
     "C4|{}": {
      "check_max_abs_err": 0.00018559920731493762,
@@ -251,5 +285,5 @@
    "data_verdict": "CANNOT_VERIFY"
   }
  },
- "seconds": 0.1
+ "seconds": 0.0
 }

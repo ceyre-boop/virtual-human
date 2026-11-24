@@ -1,0 +1,33 @@
+beardlab C3 0.7 {'jo2': 0.001160535395, 'settled_rel_diff': 0.00013874199847216324, 'seconds': 118.3, 'start': 'cold'}
+beardlab C3 0.6 {'jo2': None, 'failed': 'timeout 1800 s', 'seconds': 1800.0, 'start': 'cold'}
+beardlab C3 0.5 {'jo2': None, 'failed': 'timeout 1800 s', 'seconds': 1800.0, 'start': 'cold'}
+beardlab C3 0.35 {'jo2': 0.001149477752, 'settled_rel_diff': 0.00013763467776985627, 'seconds': 128.9, 'start': 'cold'}
+beardlab C3 0.2 {'jo2': 0.001133584344, 'settled_rel_diff': 0.00013810176616204373, 'seconds': 114.5, 'start': 'cold'}
+beardlab C3 0.14 {'jo2': 0.001118428841, 'settled_rel_diff': 0.000138581905542948, 'seconds': 213.2, 'start': 'cold'}
+beardlab C3 0.1 {'jo2': 0.001099224566, 'settled_rel_diff': 0.00013877146191801422, 'seconds': 113.1, 'start': 'cold'}
+beardlab C3 0.07 {'jo2': 0.001072238078, 'settled_rel_diff': 0.00013811578140951559, 'seconds': 166.6, 'start': 'cold'}
+beardlab C3 0.05 {'jo2': 0.001038975292, 'settled_rel_diff': 0.00013608985804436895, 'seconds': 218.3, 'start': 'cold'}
+beardlab C3 0.035 {'jo2': 0.0009933107027, 'settled_rel_diff': 0.00014094311036749616, 'seconds': 128.6, 'start': 'cold'}
+beardlab C3 0.03 {'jo2': 0.0009695077885, 'settled_rel_diff': 0.00014041785080516232, 'seconds': 134.3, 'start': 'cold'}
+beardlab C3 0.02 {'jo2': 0.0008906146567, 'settled_rel_diff': 0.0008137775350401576, 'seconds': 215.6, 'start': 'cold'}
+beardlab C3 0.014 {'jo2': 8.645288491e-05, 'settled_rel_diff': 0.01775857325754108, 'seconds': 341.0, 'start': 'cold'}
+beardlab C3 0.013 {'jo2': 7.599047227e-05, 'settled_rel_diff': 0.016000816203375918, 'seconds': 166.0, 'start': 'cold'}
+beardlab C3 0.012 {'jo2': 6.686112418e-05, 'settled_rel_diff': 0.01473192041085436, 'seconds': 144.8, 'start': 'cold'}
+beardlab C3 0.011 {'jo2': 5.872519843e-05, 'settled_rel_diff': 0.013768565140972628, 'seconds': 322.8, 'start': 'cold'}
+beardlab C3 0.01 {'jo2': 5.136356816e-05, 'settled_rel_diff': 0.013010777559656225, 'seconds': 250.2, 'start': 'cold'}
+beardlab C3 0.007 {'jo2': 3.260922986e-05, 'settled_rel_diff': 0.011472774782053692, 'seconds': 189.4, 'start': 'cold'}
+beardlab C3 0.005 {'jo2': 2.207996433e-05, 'settled_rel_diff': 0.010808465830524383, 'seconds': 373.5, 'start': 'cold'}
+beardlab C3 0.0035 {'jo2': 1.492739914e-05, 'settled_rel_diff': 0.010421068569350303, 'seconds': 139.6, 'start': 'cold'}
+beardlab C3 0.003 {'jo2': 1.266073437e-05, 'settled_rel_diff': 0.010306363453070455, 'seconds': 142.5, 'start': 'cold'}
+beardlab C3 0.002 {'jo2': 8.280092684e-06, 'settled_rel_diff': 0.010088753011354604, 'seconds': 368.5, 'start': 'cold'}
+beardlab C3 0.0014 {'jo2': 5.738873625e-06, 'settled_rel_diff': 0.009956353238219215, 'seconds': 118.0, 'start': 'cold'}
+beardlab C3 0.001 {'jo2': 4.076332015e-06, 'settled_rel_diff': 0.009858539945255125, 'seconds': 157.2, 'start': 'cold'}
+beardlab C3 0.0007 {'jo2': 2.843898317e-06, 'settled_rel_diff': 0.00977096538012403, 'seconds': 167.4, 'start': 'cold'}
+beardlab C3 0.0005 {'jo2': 2.028157406e-06, 'settled_rel_diff': 0.009698947893199234, 'seconds': 135.7, 'start': 'cold'}
+beardlab C3 0.0003 {'jo2': 1.216109918e-06, 'settled_rel_diff': 0.009610476674033712, 'seconds': 197.3, 'start': 'cold'}
+beardlab C3 0.0002 {'jo2': 8.110016247e-07, 'settled_rel_diff': 0.009560742992183504, 'seconds': 283.2, 'start': 'cold'}
+beardlab C3 0.0001 {'jo2': 4.060144826e-07, 'settled_rel_diff': 0.009511391256958065, 'seconds': 362.8, 'start': 'cold'}
+beardlab C3 1e-05 {'jo2': 4.077209579e-08, 'settled_rel_diff': 0.009519107921236366, 'seconds': 110.1, 'start': 'cold'}
+beardlab C3 1e-06 {'jo2': 4.084835018e-09, 'settled_rel_diff': 0.009659546548668088, 'seconds': 637.4, 'start': 'cold'}
+beardlab C3 0.6 {'jo2': None, 'failed': 'timeout 1800 s', 'seconds': 1800.1, 'start': 'cold'}
+beardlab C3 0.5 {'jo2': None, 'failed': 'timeout 1800 s', 'seconds': 1800.1, 'start': 'cold'}
