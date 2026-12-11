@@ -150,6 +150,16 @@ class Cardiomyocyte:
         self._scale[parameter] = percent / 100.0
         self._apply(self._ports)
 
+    def states(self) -> np.ndarray:
+        """A copy of the current state vector, in the generated code's order."""
+        return np.asarray(self._states, dtype=float).copy()
+
+    def state_index(self, name: str) -> int:
+        """Index of a state by its published name, e.g. "nai", "cajsr", "v"."""
+        if name not in _STATE:
+            raise ValueError(f"unknown state {name}; have {sorted(_STATE)}")
+        return _STATE[name]
+
     def blocks(self) -> dict[str, float]:
         inverse = {v: k for k, v in BLOCK_TARGETS.items()}
         return {inverse[p]: round(1.0 - s, 12) for p, s in self._scale.items() if p in inverse}
@@ -319,12 +329,15 @@ class Cardiomyocyte:
         self._apply(ports)
         out = None
         remaining = dt
+        beats = 0
         while remaining > 0:
             cl = min(ports.cycle_length, remaining)
             out, _ = self.beat(replace(ports, cycle_length=max(cl, self._const[_CONST["duration"]] + 1.0)))
             remaining -= cl
-        assert out is not None
-        return out
+            beats += 1
+        if out is None:
+            raise ValueError("dt must be positive")
+        return replace(out, beats=beats)
 
 
 def _model_digest() -> str:

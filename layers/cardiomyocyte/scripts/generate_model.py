@@ -33,9 +33,12 @@ def generate(source: Path, out: Path | None) -> int:
     return 0
 
 
-def main() -> int:
-    return generate(MODEL_DIR / SOURCE, MODEL_DIR / "generated.py")
+def main(argv: list[str]) -> int:
+    """With no argument, rewrite model/generated.py in place. With one, write there instead,
+    which is how tests/test_conversion.py checks the committed file against a fresh conversion."""
+    out = Path(argv[1]) if len(argv) > 1 else MODEL_DIR / "generated.py"
+    return generate(MODEL_DIR / SOURCE, out)
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main(sys.argv))

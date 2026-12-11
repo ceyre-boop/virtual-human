@@ -17,6 +17,7 @@ from pathlib import Path
 
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from human.cardiomyocyte import Cardiomyocyte, Ports, load_cipa_drugs  # noqa: E402
@@ -88,7 +89,7 @@ def score(spec: dict, m: dict[str, dict]) -> dict:
     control = m.get("control_endo_1000")
 
     if gid == "t0_exposure_agreement":
-        from scripts.compare_exposures import compare  # type: ignore
+        from compare_exposures import compare  # type: ignore
         same, detail = compare()
         return {"result": "PASS" if same else "FAIL", "detail": detail}
 
