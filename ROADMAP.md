@@ -10,6 +10,7 @@ until it is passed; nothing is tuned to clear it.
 |---|---|---|---|---|---|
 | **M0** | mitochondrion, ported | Moving the code into this repo and behind the core contract changed no number | The engine outputs the old `Mitochondria-` harness produced, captured before any wrapper existed | Every wrapped engine reproduces its recorded phenotype exactly, under the engine's own protocol | **PASS** 2026-12-10 |
 | **C1** | cardiomyocyte (O'Hara-Rudy 2011) | Reproduces its own published action potentials, then re-derives known drug effects | ORd 2011's own reported values; Passini 2017 Tables S1/S2 human ranges; the CiPA 12-drug IC50 table | The 16 locked gates in `modules/cardiomyocyte/gates/gates.yaml` | **11 PASS, 5 FAIL** 2026-12-10 |
+| **C1d** | cardiomyocyte, dynamic hERG binding | Whether state-dependent IKr binding fixes what pore block cannot: ranking the CiPA drugs by torsade risk | The CiPA 12 training drugs again, plus the dynamic hERG rate constants published in Li Z et al., Circ Arrhythm Electrophysiol 2017;10:e004628 | Written before the model is built. It must separate the three risk categories where `t2_cipa_separation` and `t2_verapamil_paradox` could not, **and** leave every currently passing C1 gate passing | not started; this is what the two CiPA failures in C1 point at |
 | **C2** | mitochondrion inside the heart cell | The coupling is real, and the null case is exact | The cell's own outputs, with and without the mitochondrion attached | A coupling that should change nothing changes nothing, bit for bit; then ATP supply actually constrains the cell | coupling built and null-tested; **not yet load-bearing** |
 | **C3** | environment: oxygen, fuel, calcium | Ischemia, measured | Human or human-tissue ischemia data, admitted under `data/README.md` | Written when C2 is green | not started |
 | **T1** | tissue | Conduction and re-entry in a sheet of these cells | Published human conduction velocities and re-entry thresholds | Written when C3 is green | not started |
@@ -42,19 +43,20 @@ Two things did not port, both now recorded as tests rather than prose:
 every Tier 0 gate and 7 of 8 Tier 1 gates: the model reproduces its own published APD90 to 1.8%
 (268.0 ms against 273), its dV/dt max, the right rate dependence over five cycle lengths, the
 right ordering of the three cell types, and it produces an early afterdepolarization under 85%
-IKr block at slow pacing and not without it. The five failures:
+IKr block at slow pacing and not without it. The five failures, summarised here and written up in
+full in [`validation/C1_RESULTS.md`](validation/C1_RESULTS.md):
 
 | Gate | Why it failed | What it means |
 |---|---|---|
 | `t1_biomarkers_passini278` | Peak voltage 40.0 mV against that table's upper bound of 39.6 mV | Misses by 0.4 mV, on one of seven bounds, in the narrower of the two human tables. Reported, not tuned. |
 | `t2_iks_block` | 90% IKs block prolonged APD90 by 15.3 ms against a `< 15 ms` rule | Misses by 0.3 ms. The criterion was our guess at "small", locked before running, and it was very nearly right. |
-| `t2_ik1_block` | The AP prolonged as expected, but the resting potential went to **-89.1 mV, more negative** than the control's -88.0 | The prolongation is right and the direction of the resting-potential change is wrong: blocking IK1 depolarizes a real myocyte. Worth understanding before C3, which adds IKATP and lives or dies on resting potential. |
-| `t2_cipa_separation` | Sotalol (high risk) ranks below ranolazine (low risk) | **The expected failure.** Hill pore block cannot rank torsade risk. This is the finding that made CiPA adopt a state-dependent IKr binding model and qNet instead. Locked with that note in the gate file, before scoring. |
+| `t2_ik1_block` | The AP prolonged as expected, but the resting potential went to **-89.1 mV, more negative** than the control's -88.0 | **Diagnosed 2026-12-11: model property, not a protocol bug** (`modules/cardiomyocyte/DIAGNOSIS_ik1.md`). ORd rests ~0.17 mV negative of E_K, pumped there by the electrogenic Na/K pump, so IK1 is an *inward* current at rest and removing it hyperpolarizes. Same sign in a quiescent unpaced cell; E_K moves 0.002 mV. Matters for C3, which adds IKATP and lives or dies on resting potential. |
+| `t2_cipa_separation` | Sotalol (high risk) ranks below ranolazine (low risk) | **The expected failure.** Hill pore block cannot rank torsade risk. This is the finding that made CiPA adopt a state-dependent IKr binding model and qNet instead. Locked with that note in the gate file, before scoring. The fix is gate **C1d** above. |
 | `t2_verapamil_paradox` | Verapamil prolonged APD90 by 32.8 ms where the rule allowed 10 | Same cause: pore block gets verapamil's hERG block right (23%) and its clinical safety wrong. |
 
 Two of the five are near-misses against criteria we chose ourselves, two are the same known
-limitation of the drug model, and one is a real open question about the model's resting
-potential. None of them is a reason to change a published parameter.
+limitation of the drug model — now listed as gate **C1d** — and one is a diagnosed property of the
+published model. None of them is a reason to change a published parameter.
 
 ## What C2 and C3 need, concretely
 

@@ -26,6 +26,8 @@ earned a little trust for the effects nobody has measured yet. Nothing here cure
 |---|---|
 | `cases/*.yaml` | One case per file, in the schema below. Locked by commit. |
 | `cases/LOCKED.md` | The commit each case was locked in, so a later edit is visible. |
+| `cases/C2_LOCKED.md` | The Gate C2 specification: what crosses the mitochondrion/heart-cell boundary, and the five criteria it must meet. Locked 2026-12-11, **nothing scored against it yet**. |
+| `C1_RESULTS.md` | Gate C1 as scored: all 16 gates, and the plain-language reason for each of the 5 failures. |
 
 A layer may also keep its own gate file (`modules/cardiomyocyte/gates/gates.yaml` is the first
 one). Those are the same idea at layer scope: locked criteria, scored once, failures left
@@ -54,8 +56,11 @@ disclosure: >-
 
 ## Status
 
-Three cases are locked (see `cases/LOCKED.md`), all for the cardiomyocyte layer, all scored:
+Four things are locked. `cases/C2_LOCKED.md` is a specification with nothing scored against it:
+the Gate C2 criteria, written before the load-bearing coupling exists. The other three are cases
+(see `cases/LOCKED.md`), all for the cardiomyocyte layer, all scored:
 `ikr_block_prolongs_apd` PASS, `verapamil_is_safe_despite_herg_block` FAIL,
 `cipa_risk_separation` FAIL. The two failures are the known limitation of pore block as a drug
-model and are reported as results, not fixed. See `modules/cardiomyocyte/README.md` for the full
-scoreboard and `ROADMAP.md` for what the failures mean for the next gate.
+model and are reported as results, not fixed. See `C1_RESULTS.md` for all 16 gates with the reason
+for each failure, `modules/cardiomyocyte/README.md` for the layer's own scoreboard, and
+`ROADMAP.md` for what the failures mean for the next gate.
