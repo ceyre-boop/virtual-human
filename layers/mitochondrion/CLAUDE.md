@@ -1,4 +1,14 @@
-# Mitochondria- — session brief (auto-loaded)
+# Mitochondrion layer — session brief (auto-loaded)
+
+> **Scope.** This file governs work on the mitochondrion layer only. It came in with this layer's
+> 71 commits of history from the `Mitochondria-` repo, which is now `layers/mitochondrion/` of
+> `virtual-human`; see `../../README.md` and `../../ROADMAP.md`. The repo-wide rules are in
+> `../../CLAUDE.md` and the module contract in `../../CONTRACT.md`.
+>
+> The gate ladder and the "one gate at a time, no Gate 2+ work" rule below are about **this layer's**
+> own ladder towards a Complex I deficiency prediction. They do not stop work on the layers above it,
+> which have their own gates. What does stop a layer above is a FAIL here: `scripts/run_all.py` will
+> not grade the cardiomyocyte layer if these tests fail.
 
 ## Goal
 Take one mitochondrial disease (Complex I deficiency) from a validated model to a lab-tested **prediction**, up a gated ladder. Nothing from a later gate is built until the current gate passes on data the model never saw.
