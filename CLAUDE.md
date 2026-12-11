@@ -51,6 +51,9 @@ Public text may say only: "new Beard-lab model (code: github.com/beards-lab/mito
   not omitted from it.
 - **A layer that fails its gates blocks the layer above it.** `scripts/run_all.py` enforces this
   order.
+- **Each session ends at its stated scope. Extra ideas go in `NEXT.md`, not in code.** A session
+  that was asked for four things delivers four things; the fifth good idea is written down for the
+  next one. Time left over is not permission to widen the scope.
 
 ## Machine limit
 
