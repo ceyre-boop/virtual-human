@@ -32,6 +32,12 @@ block, which is the known weak point. No stretch, no ischemia, no remodeling, no
 ## Scoreboard
 
 Regenerate with `uv run python scripts/run_gates.py`; tests with `uv run pytest`.
+
+The O'Hara-Rudy CellML files and the CiPA CSVs are **not committed** — their licence terms do not
+clearly permit redistribution, so `uv run python scripts/fetch_sources.py` downloads them and
+verifies the MD5s recorded in `PROVENANCE.md`. `conftest.py` does this automatically for the tests
+and `scripts/run_gates.py`, so the usual commands need no extra step; the first run needs a network.
+`ATTRIBUTION.md` at the repo root has the detail.
 Criteria are in `gates/gates.yaml`, committed before they were scored. Tier 0 = the published file
 became working code unaltered. Tier 1 = reproduces its own paper's fits and validation. Tier 2 =
 re-derives drug effects it was never fitted to.

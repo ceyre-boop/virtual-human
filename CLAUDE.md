@@ -42,7 +42,8 @@ Public text may say only: "new Beard-lab model (code: github.com/beards-lab/mito
 - **No parameter is altered to make a test pass.** Drug block and genetic variants are scale factors
   on published parameters, applied through `set_activity`, never edits to the published values.
 - **Equations come from the published model file**, converted by a tool, with the source file
-  vendored and checksummed in the layer's `PROVENANCE.md`. Hand-typed equations are how typos get in.
+  checksummed in the layer's `PROVENANCE.md` — fetched by URL against that checksum where its
+  licence does not clearly permit redistribution, vendored where it does. Hand-typed equations are how typos get in.
 - **Never bypass CAPTCHAs, paywalls or bot checks.** Blocked source: log it (`PROVENANCE.md` or
   `BLOCKED.md`), skip it, continue. Never digitize a figure by eye and present it as data.
 - **Never say "cure".** The model re-derives, reproduces, or predicts. Nothing here has cured anyone.

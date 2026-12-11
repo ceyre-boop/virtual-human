@@ -1,4 +1,4 @@
-# Attribution and licence terms of the vendored material
+# Attribution and licence terms of the third-party material
 
 Every model and dataset in this repo came from someone else. This file records what each one is,
 where it came from, and what its terms actually say — checked on 2026-12-10, not assumed. Where a
@@ -10,8 +10,14 @@ nothing to keep, so this file is new.
 ## This repo has no licence of its own
 
 Deliberately: choosing one is the owner's decision, not an implementation detail. Until a LICENSE
-file is added, no permission is granted to anyone else to reuse this code, and the obligations
-below are unresolved. **Read the two warnings before making this repository public.**
+file is added, no permission is granted to anyone else to reuse this code.
+
+**No third-party file is redistributed by this repository.** Everything whose licence did not
+clearly permit it was removed from git on 2026-12-11 and is now downloaded on demand and checked
+against a recorded MD5 by `modules/cardiomyocyte/scripts/fetch_sources.py`, which that layer's
+`conftest.py` runs once per test session. From a bare checkout with none of those files present,
+the layer's 56 tests pass. What remains committed is this project's own code, its gate criteria,
+and numbers quoted from published papers with citations.
 
 ## Models
 
@@ -22,11 +28,38 @@ phosphorylation*, PLoS Comput Biol 2005;1(4):e36. The paper itself is open acces
 values used are the corrected Table 1 of Wu 2007 (below), as recorded in the layer's
 `PROVENANCE.md`.
 
+**Licensed CC BY 3.0 Unported, and so committed here.** Checked 2026-12-11: the file's own page in
+the Physiome Model Repository states *"This work is licensed under a Creative Commons Attribution
+3.0 Unported License."* This is the difference between these files and the O'Hara-Rudy ones below —
+here the licence is stated on the model, not left unspecified.
+
+* Exposure: https://models.physiomeproject.org/exposure/959a4da5d8a0638f4b36adf5800f4fc0/view
+* Committed copy md5 `168034028fa4747026020135e0cdc969`. The exposure's own changeset is
+  `8ec69b34c31cd1cbb53580d1853841bb333de78e`; this copy came in with the inherited history and its
+  bytes were not re-verified against that changeset.
+
+Attribution, as CC BY requires: the CellML encoding is the work of the Physiome Model Repository
+contributors, from the model of D.A. Beard. No copyright holder is named in the licence box.
+
 ### Wu, Yang, Vinnakota & Beard 2007 — `modules/mitochondria/.../model_wu2007/`
 
 Wu F, Yang F, Vinnakota KC, Beard DA, J Biol Chem 2007;282(34):24525-37. Two conversions are
-vendored: the file as published, and one with the ANT exponent defect patched. Which one ran is
+present: the file as published, and one with the ANT exponent defect patched. Which one ran is
 recorded on the object and in the layer's notes.
+
+**Licensed CC BY 3.0 Unported, and so committed here.** Checked 2026-12-11, same wording as above,
+on the file's own page.
+
+* Exposure: https://models.physiomeproject.org/exposure/357bde3407ba7c30baafce4903674d97/view
+* Committed copies: `wu_yang_vinnakota_beard_2007.orig.cellml` md5
+  `0481cd7eef773f996ab404be3175a4d5` (as published) and
+  `wu_yang_vinnakota_beard_2007.cellml` md5 `63af6132d4f93e11d6c8f374440addb9` (ANT exponent
+  patched — a modification by this project, not by the authors, and labelled as such in the code).
+  The exposure's changeset is `2c59abde505fb98db7fb7c8f4f6d53937abc7a7c`; these bytes came in with
+  the inherited history and were not re-verified against it.
+
+CC BY permits modification provided the change is indicated; the patched file is marked as modified
+here, in the layer's notes, and on the wrapper object (`patched=True`).
 
 ### Collins 2016 — Octave, in the layer's notes
 
@@ -41,7 +74,7 @@ name and that URL.
 ### O'Hara-Rudy 2011 — `modules/cardiomyocyte/.../model/ohara_rudy_2011*.cellml`
 
 O'Hara T, Virag L, Varro A, Rudy Y, PLoS Comput Biol 2011;7(5):e1002061. Two CellML exposures are
-vendored, with URLs, md5s and retrieval date in the layer's `PROVENANCE.md`:
+used but **not committed**; their URLs, md5s and retrieval date are in the layer's `PROVENANCE.md`:
 
 * https://models.physiomeproject.org/e/71/Ohara_Rudy_2011.cellml
 * https://models.physiomeproject.org/e/639/Ohara_Rudy_2011.cellml
@@ -50,7 +83,7 @@ The CellML 1.0 encoding was contributed by Steven Niederer, based on the Matlab 
 rudylab.wustl.edu. The `Copyright 2002-2011 Dr Alan Garny` line inside both files is the banner of
 COR, the tool that generated them, and is not a licence on the model.
 
-> **Warning, checked 2026-12-10.** Both exposure pages state, per model: *"The terms of use/license
+> **Resolved 2026-12-11: neither file is committed.** Both exposure pages state, per model: *"The terms of use/license
 > for this work is unspecified."* Separately, the repository's citation page carries a site-wide
 > statement that *"All publicly accessible content of the Physiome model repository is licensed to
 > the public under the Creative Commons Attribution 3.0 License"*
@@ -61,7 +94,7 @@ COR, the tool that generated them, and is not a licence on the model.
 > stop vendoring the files, and have `scripts/generate_model.py` download them by URL and check the
 > recorded md5s.
 
-If the CC BY 3.0 route is taken, that licence requires attribution, and the repository asks that
+Whoever downloads them takes the terms as the Physiome pages state them. The repository asks that
 citations give the model name, the exposure URL, the download date and time, and the CellML model
 authors, plus: Lloyd CM et al., *The CellML Model Repository*, Bioinformatics 2008;24(18):2122-3.
 
@@ -69,17 +102,18 @@ authors, plus: Lloyd CM et al., *The CellML Model Repository*, Bioinformatics 20
 
 ### CiPA 12 training drugs — `modules/cardiomyocyte/data/cipa/*.csv`
 
-Two CSVs from the FDA's CiPA repository, github.com/FDA/CiPA, commit
+Two CSVs from the FDA's CiPA repository, **not committed here**, fetched from
+github.com/FDA/CiPA, commit
 `539ff80d6616895de5d943e7bfb77b346d195db4`; both checksums are in the layer's `PROVENANCE.md`.
 Risk categories and the IC50/Hill table are from Li Z et al., Circ Arrhythm Electrophysiol
 2017;10:e004628.
 
-> **Warning, checked 2026-12-10.** That repository carries a **GNU GPL v3** LICENSE file
+> **Resolved 2026-12-11: neither CSV is committed.** That repository carries a **GNU GPL v3** LICENSE file
 > (github.com/FDA/CiPA/blob/master/LICENSE), standard unmodified text, with no project-specific
-> copyright line and no "or any later version" grant. Vendoring GPL-3.0 files into this repo and
-> publishing it brings GPL obligations with it, which is a question for whatever licence this repo
-> chooses. The same cheap fix applies: download the CSVs by URL at run time and check the recorded
-> md5s instead of committing them.
+> copyright line and no "or any later version" grant. Committing GPL-3.0 files here and publishing
+> the repo would have brought GPL obligations with it, entangled with whatever licence this repo
+> later chooses. Instead the CSVs are downloaded by URL at run time and checked against the
+> recorded md5s. This repo distributes no GPL-3.0 code and makes no claim about the GPL's reach.
 
 Its README adds a disclaimer worth repeating here: the software was developed by its authors as
 ORISE research fellows at the FDA, the FDA "assumes no responsibility whatsoever for use by other
@@ -90,7 +124,8 @@ FDA.
 ### Passini 2017 human biomarker ranges
 
 Numbers quoted from the published Tables S1 and S2, recorded in
-`modules/cardiomyocyte/gates/gates.yaml`. No file vendored.
+`modules/cardiomyocyte/gates/gates.yaml`. No file involved: quoting measured values from a paper
+with a citation is ordinary scholarly use.
 
 ### ORd 2011 Figures 6B, 7A, 8A
 

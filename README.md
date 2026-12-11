@@ -47,6 +47,10 @@ cd modules/mitochondria  && uv run pytest
 python3 scripts/run_all.py                         # both layers, tests then gates
 ```
 
+Some third-party source files are not committed, because their licence terms do not clearly permit
+redistribution; they are downloaded against recorded MD5s on first run, so the first run of the
+cardiomyocyte layer needs a network. [`ATTRIBUTION.md`](ATTRIBUTION.md) says which and why.
+
 Paced steady states are cached under each layer's `cache/` (not committed): the first full gate run
 takes roughly an hour on a laptop, later runs are seconds.
 
