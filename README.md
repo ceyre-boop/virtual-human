@@ -20,6 +20,7 @@ Detailed where it matters, coarse everywhere else. Nothing is modeled to every m
 | [`modules/cardiomyocyte`](modules/cardiomyocyte) | O'Hara T, Virag L, Varro A, Rudy Y, PLoS Comput Biol 2011;7(5):e1002061 |
 | [`validation/`](validation) | Re-derivation cases: a known intervention, the measured outcome, the source, locked before any run |
 | [`data/`](data) | The admission rule every dataset has to pass, and where each admitted dataset lives |
+| [`ATTRIBUTION.md`](ATTRIBUTION.md) | Every vendored model and dataset, with the licence terms each source actually states |
 | [`tests/`](tests) | The contract's own tests, and gate M0: the port changed no number |
 
 | Gate | Layer | Status |
