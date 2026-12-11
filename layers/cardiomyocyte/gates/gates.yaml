@@ -1,0 +1,137 @@
+# Gates for the cardiomyocyte layer. Every criterion in this file is committed BEFORE it is scored
+# (see ../../../CONTRACT.md, "Honest tests"). Disclosure flags say when that was not true.
+#
+# Tier 0 - conversion fidelity: the published file became working code without being altered.
+# Tier 1 - the layer reproduces the fits and validation its own source paper published.
+# Tier 2 - the layer re-derives drug effects that were never used to build it. These are the
+#          "medicine already knows how to treat this" tests. We say re-derive, never cure.
+#
+# Sources are cited in full. ORd = O'Hara T, Virag L, Varro A, Rudy Y, "Simulation of the undiseased
+# human cardiac ventricular action potential: model formulation and experimental validation",
+# PLoS Comput Biol 2011;7(5):e1002061.
+
+tier0:
+  - id: t0_exposure_agreement
+    what: Two independent Physiome Model Repository exposures of ORd 2011 give the same equations
+    source: models.physiomeproject.org exposures e/71 and e/639 (see PROVENANCE.md)
+    criterion: identical state count, identical state names, identical initial values, and identical
+      values for every shared constant (e/639 adds stimStart, which only delays the single stimulus)
+  - id: t0_state_count
+    what: libCellML analyses the file as a 41-state ODE system
+    source: ORd 2011, Methods (41 state variables)
+    criterion: STATE_COUNT == 41 and the analyser reports zero errors
+
+tier1:
+  - id: t1_biomarkers_passini668
+    what: All seven human ventricular AP biomarkers inside the published admissible ranges
+    source: Passini E et al., Front Physiol 2017;8:668, Supplementary DataSheet1.docx Table S1
+      ("Admissible ranges for the 7 AP biomarkers used to calibrate the initial population of human
+      ventricular AP models", from human AP recordings, 1 Hz)
+    protocol: endo, CL = 1000 ms, paced to steady state
+    criterion: apd40 in [85, 320] ms; apd50 in [110, 350] ms; apd90 in [180, 440] ms;
+      triangulation in [50, 150] ms; dvdt_max in [100, 1000] mV/ms; v_peak in [10, 55] mV;
+      v_rest in [-95, -80] mV
+    disclosure: control endo numbers were already known when this gate was written; the ranges
+      themselves are published and were not chosen by us.
+  - id: t1_biomarkers_passini278
+    what: The same cell against a second, narrower published range from 62 human ventricular recordings
+    source: Passini E et al., Front Physiol 2017;8:278, Supplementary DataSheet1.DOCX Table S2
+      ("Calibration ranges of AP biomarkers from human ventricular AP recordings (n=62)", 1 Hz control)
+    protocol: endo, CL = 1000 ms, paced to steady state
+    criterion: v_peak in [7.3, 39.6] mV; v_rest in [-94.4, -78.5] mV; apd90 in [178.1, 442.7] ms;
+      apd40 in [84.9, 323.6] ms; apd50 in [106.6, 349.4] ms; triangulation in [61.2, 153.0] ms;
+      time_to_peak in [3.1, 14.0] ms
+    disclosure: as above.
+  - id: t1_apd90_paper_value
+    what: Reproduce the APD90 the paper reports for this model at CL = 1000 ms
+    source: ORd 2011, Discussion - "APD was ~275 ms in our human endo preparations at CL = 1000 ms,
+      well matched by the model (273 ms)"
+    protocol: endo, CL = 1000 ms, paced to steady state
+    criterion: apd90 within 5% of 273 ms (259.4 to 286.7 ms)
+    disclosure: the +/-5% tolerance was chosen by us AFTER seeing our own value (268 ms). It is
+      reported, not treated as a blind test. The paper does not state its beat count, solver or
+      tolerances, so an exact match is not available.
+  - id: t1_dvdt_max
+    what: Maximum upstroke velocity inside the experimental range the paper validated against
+    source: ORd 2011, Methods - "Maximum dVm/dt was 254 mV/ms in single cells at 1 Hz pacing,
+      consistent with measurements from nonfailing human ventricular myocytes at 37 C
+      (234 +/- 28 mV/ms)", citing Drouin E et al., J Am Coll Cardiol 1995;26:185-192
+    protocol: endo, CL = 1000 ms, paced to steady state
+    criterion: dvdt_max in [206, 262] mV/ms (experimental mean +/- 1 SD)
+  - id: t1_rate_dependence
+    what: APD90 shortens as pacing gets faster, across the physiological range
+    source: ORd 2011, Figure 7A (steady state APD90 rate dependence, N = 140 hearts). The figure is
+      published as a graph only; no numeric values per cycle length are published anywhere we could
+      find, so only the published monotonic shape is testable.
+    protocol: endo, CL = 400, 600, 800, 1000, 2000 ms, each paced to steady state
+    criterion: apd90 strictly increases with cycle length at all five cycle lengths
+  - id: t1_celltype_order
+    what: Transmural heterogeneity in the published direction
+    source: ORd 2011, Figure 10E1 and Drouin E et al. 1995 (M cell APD longest, epi shortest)
+    protocol: endo, epi and M, CL = 1000 ms, each paced to steady state
+    criterion: apd90(M) > apd90(endo) > apd90(epi)
+
+tier2:
+  - id: t2_ikr_block
+    what: 70% IKr block (E-4031 1 uM) prolongs APD90, and is the most severe of the six blockers
+    source: ORd 2011, Methods and Figure 8A, N = 5 hearts; Discussion - "Block of IKr caused the most
+      severe changes to the human AP"
+    protocol: endo, CL = 1000 ms, IKr block 0.70, paced to steady state
+    criterion: apd90 longer than control, and the largest absolute change in apd90 of the five
+      blockers tested here
+  - id: t2_iks_block
+    what: 90% IKs block (HMR-1556 1 uM) prolongs APD90 only very modestly
+    source: ORd 2011, Discussion - "selective IKs block prolonged APD, but only very modestly under
+      basal conditions (no beta-adrenergic stimulation, <15 milliseconds in experiments and
+      simulations at CL = 1000 ms, Figure 8)"
+    protocol: endo, CL = 1000 ms, IKs block 0.90, paced to steady state
+    criterion: 0 < (apd90 - control apd90) < 15 ms
+  - id: t2_ical_block
+    what: 90% ICaL block (nisoldipine 1 uM) shortens APD90
+    source: ORd 2011, Methods and Figure 8A, N = 5 hearts
+    protocol: endo, CL = 1000 ms, ICaL block 0.90, paced to steady state
+    criterion: apd90 shorter than control
+  - id: t2_ik1_block
+    what: 90% IK1 block (BaCl2 100 uM) prolongs APD90 and depolarizes the resting potential
+    source: ORd 2011, Methods and Figure 8A, N = 5 hearts; Discussion on IK1 and resting voltage
+    protocol: endo, CL = 1000 ms, IK1 block 0.90, paced to steady state
+    criterion: apd90 longer than control, and v_rest depolarized (less negative) than control
+  - id: t2_inal_block
+    what: 90% late INa block (mexiletine 10 uM) shortens APD90 substantially
+    source: ORd 2011, Discussion - "experiments which consistently showed substantial APD90 shortening
+      following application of 10 uM mexiletine in undiseased human myocardium (90% late INa block in
+      simulations, Figure 8A)", N = 4 hearts
+    protocol: endo, CL = 1000 ms, INaL block 0.90, paced to steady state
+    criterion: apd90 at least 10 ms shorter than control
+    disclosure: the paper says "substantial" without a number. 10 ms is our reading of substantial,
+      chosen before running the test, and is the one place in Tier 2 where the threshold is ours.
+  - id: t2_ead_dofetilide
+    what: Slow pacing plus 85% IKr block produces an early afterdepolarization; slow pacing alone does not
+    source: ORd 2011, Results and Figure 11 - "Experiments from Guo et al. in isolated nonfailing human
+      ventricular endo myocytes showed EADs when paced very slowly (CL = 4000 ms) in the presence of the
+      IKr blocker dofetilide (0.1 uM dose, ~85% IKr block)... As in the experiment, the ORd model
+      produced an EAD when paced at slow rate (CL = 4000 ms) with block of IKr (85%)". Experimental
+      source: Guo D et al., J Cardiovasc Pharmacol 2011;57:79-85; 85% block figure from Thomsen MB
+      et al., J Pharmacol Exp Ther 2003;307:776-784.
+    protocol: endo, CL = 4000 ms, paced to steady state, with and without IKr block 0.85
+    criterion: ead is True with 85% IKr block and False without it
+  - id: t2_cipa_separation
+    what: Simple pore block of the measured channels separates high-risk from low-risk drugs
+    source: FDA CiPA repository github.com/FDA/CiPA commit 539ff80. IC50 and Hill coefficients:
+      Li Z et al., Circ Arrhythm Electrophysiol 2017;10:e004628 (data/cipa/Li2017_IC50.csv).
+      Free therapeutic Cmax and CiPA torsade risk category: data/cipa/CiPA_training_drugs.csv.
+      Neither file was used to build or tune this layer.
+    protocol: endo, CL = 2000 ms (the CiPA protocol cycle length), paced to steady state, with every
+      measured channel blocked by the Hill equation at 1x free therapeutic Cmax
+    criterion: every CiPA category 2 (high risk) drug prolongs apd90 more than every CiPA category 0
+      (low risk) drug - a strictly separating ranking, 4 drugs against 4
+    note: this is a hard test for simple pore block. Li et al. 2017 replaced pore block for IKr with
+      a state-dependent (trapping) model precisely because pore block was not good enough. A FAIL
+      here is informative, not a defect to be tuned away.
+  - id: t2_verapamil_paradox
+    what: Verapamil blocks hERG at therapeutic concentration yet is clinically low risk, because it
+      blocks ICaL at the same time. The layer must reproduce the clinical outcome, not the hERG signal.
+    source: as t2_cipa_separation. Verapamil CiPA category 0; hERG IC50 288 nM against a free
+      therapeutic Cmax of 81 nM, so hERG block is substantial at 1x Cmax.
+    protocol: endo, CL = 2000 ms, verapamil at 1x Cmax, paced to steady state
+    criterion: IKr block greater than 0.10, and apd90 change relative to control under 10 ms

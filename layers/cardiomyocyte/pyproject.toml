@@ -1,0 +1,30 @@
+[project]
+name = "cardiomyocyte"
+version = "0.1.0"
+description = "Human ventricular cardiomyocyte layer (O'Hara-Rudy 2011), graded against published data"
+authors = [{ name = "Colin Eyre" }]
+requires-python = ">=3.12"
+dependencies = [
+    "libcellml>=0.7.1",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.4",
+    "pyyaml>=6.0.3",
+    "scipy>=1.18.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.19,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = "src"
+module-name = "human"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "src"]
+testpaths = ["tests"]
