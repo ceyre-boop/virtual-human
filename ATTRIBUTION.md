@@ -16,8 +16,20 @@ file is added, no permission is granted to anyone else to reuse this code.
 clearly permit it was removed from git on 2026-12-11 and is now downloaded on demand and checked
 against a recorded MD5 by `modules/cardiomyocyte/scripts/fetch_sources.py`, which that layer's
 `conftest.py` runs once per test session. From a bare checkout with none of those files present,
-the layer's 56 tests pass. What remains committed is this project's own code, its gate criteria,
-and numbers quoted from published papers with citations.
+the layer's tests pass. What remains committed is this project's own code, its gate criteria,
+and numbers quoted from published papers with citations. Every URL, md5 and licence wording for
+the four downloaded files is in [`data/PROVENANCE.md`](data/PROVENANCE.md).
+
+### History was deliberately not rewritten
+
+The removal commit is `aa90861` (2026-12-11). **Commits before it still contain all four files**,
+so a clone still carries those bytes in its object store. Two reasons, both deliberate: `468b0a3`
+is cited in `validation/cases/LOCKED.md` as the proof that the gate criteria were committed before
+any gate was scored, and rewriting history would change that SHA and destroy the only evidence of
+the lock; and the same author emails are already public in the predecessor repo `Mitochondria-`,
+whose history this one inherited, so a rewrite here would not make them private. The current tree
+distributes none of these files; the past commits are not claimed to be clean of them. See
+[`data/PROVENANCE.md`](data/PROVENANCE.md) for the full note.
 
 ## Models
 

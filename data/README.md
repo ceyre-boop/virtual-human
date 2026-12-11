@@ -24,12 +24,14 @@ of **10 or better** (`modules/mitochondria/TITRATION_DATA.md`, amended 2026-11-1
 
 ## What is actually here
 
-**Nothing.** This directory holds the rule, not data. Both layers' datasets live with the layer
+**No data.** This directory holds the rule ([`README.md`](README.md), this file) and the repo-level
+provenance record for every file that is downloaded rather than shipped
+([`PROVENANCE.md`](PROVENANCE.md)). Both layers' datasets live with the layer
 that uses them, which is where their checksums and admission records already are:
 
 | Layer | Dataset | Where | Status |
 |---|---|---|---|
-| cardiomyocyte | CiPA 12 training drugs, IC50 and Hill table | vendored in the layer, FDA repo commit `539ff80d`, two CSV checksums in its `PROVENANCE.md` | admitted, used |
+| cardiomyocyte | CiPA 12 training drugs, IC50 and Hill table | **not committed**: downloaded on demand from FDA repo commit `539ff80d` against recorded md5s, see [`PROVENANCE.md`](PROVENANCE.md) | admitted, used |
 | cardiomyocyte | Passini 2017 Tables S1 and S2 (human biomarker ranges) | numbers quoted from the paper's tables, recorded in `gates/gates.yaml` | admitted, used |
 | cardiomyocyte | ORd 2011 Figures 6B, 7A, 8A | not admitted: graphs only, no table | **skipped, not digitized** |
 | mitochondria | raw inhibitor-titration data, RCR >= 10 | `modules/mitochondria/TITRATION_DATA.md` | **none admitted yet** |
