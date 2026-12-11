@@ -1,49 +1,97 @@
-# Roadmap
+# Roadmap — layers and gates
 
-One validated layer at a time. A layer that fails its gates blocks the layer above it.
+One layer at a time. Each gate says what is tested, against which data, and the pass rule, and
+all three are written before the layer is built. A gate that fails stays failed on the scoreboard
+until it is passed; nothing is tuned to clear it.
 
-| When | Layer | How it is proved |
-|---|---|---|
-| Months 0-1 | Repo, module contract, mitochondrion ported | Reproduces all of its own published fits (its existing scoreboard, unchanged by the port) |
-| Months 1-3 | Human heart cell (O'Hara-Rudy 2011) with the mitochondrion inside | Re-derives known drug effects. Regulators already use this model to judge whether drugs cause dangerous heart rhythms |
-| Months 3-6 | Low-oxygen, fuel and calcium environment | Matches measured ischemia (blocked blood flow) data |
-| Months 6-12 | Heart tissue, then whole heart, then a whole-body model (HumMod, ~5,000 variables, already exists) | Re-derives known heart-failure drug responses |
-| Year 2+ | Other cell types, then pathogens | One validated layer at a time |
+## The ladder
+
+| Gate | Layer | What is tested | Against which data | Pass rule | Status |
+|---|---|---|---|---|---|
+| **M0** | mitochondrion, ported | Moving the code into this repo and behind the core contract changed no number | The engine outputs the old `Mitochondria-` harness produced, captured before any wrapper existed | Every wrapped engine reproduces its recorded phenotype exactly, under the engine's own protocol | **PASS** 2026-12-10 |
+| **C1** | cardiomyocyte (O'Hara-Rudy 2011) | Reproduces its own published action potentials, then re-derives known drug effects | ORd 2011's own reported values; Passini 2017 Tables S1/S2 human ranges; the CiPA 12-drug IC50 table | The 16 locked gates in `modules/cardiomyocyte/gates/gates.yaml` | **11 PASS, 5 FAIL** 2026-12-10 |
+| **C2** | mitochondrion inside the heart cell | The coupling is real, and the null case is exact | The cell's own outputs, with and without the mitochondrion attached | A coupling that should change nothing changes nothing, bit for bit; then ATP supply actually constrains the cell | coupling built and null-tested; **not yet load-bearing** |
+| **C3** | environment: oxygen, fuel, calcium | Ischemia, measured | Human or human-tissue ischemia data, admitted under `data/README.md` | Written when C2 is green | not started |
+| **T1** | tissue | Conduction and re-entry in a sheet of these cells | Published human conduction velocities and re-entry thresholds | Written when C3 is green | not started |
+| **O1** | whole heart | Chamber mechanics and the ECG | Published human ECG and pressure-volume data | Written when T1 is green | not started |
+| **B1** | whole body, via HumMod | Circulation, kidney and endocrine coupling | HumMod's own published validation set (~5,000 variables) | Written when O1 is green | not started |
+| later | other cell types, then pathogens, then DNA variants as parameter changes | — | — | — | not started |
+
+Rough calendar, unchanged from the plan: M0 months 0-1, C1 months 1-3, C2-C3 months 3-6, T1
+through B1 months 6-12, the last row year 2 and beyond.
+
+**DNA comes after the normal cell, not before.** A variant matters only through what it changes
+in a working cell: an enzyme that runs slower, or less of it. That is already the shape of the
+Complex I deficiency work — a scale factor on a published activity, applied through
+`set_activity`, never an edit to a published value. A variant layer built before the cell works
+would have nothing to act on.
 
 ## Where things actually stand
 
-Months 0-1 and the first half of months 1-3 are done and on the board:
+**M0 passed.** Both Python engines reproduce their recorded numbers (`tests/
+test_engine_reproduction.py`), the mitochondrion layer's own suite is 82 passed / 2 skipped /
+4 xfailed, and the scoreboard it produces is identical to the one the standalone repo produced.
+Two things did not port, both now recorded as tests rather than prose:
 
-- The mitochondrion layer is in with its 71 commits of history, and its scoreboard reproduces
-  byte-identically from its new location.
-- The cardiomyocyte layer runs, is graded, and its results are in
-  [`layers/cardiomyocyte/README.md`](layers/cardiomyocyte/README.md).
-- The two layers are coupled under the contract, with a test that the coupling changes nothing it
-  should not.
+* **`collins2016` is Octave-only** and refuses to produce a phenotype, so it was never wrapped.
+  Its reality-check results stay where they were, in the layer's notes.
+* **The new Beard-lab model** is Octave too, and its Complex III is bistable near 1.3% activity,
+  so it is not scoreable on all five steps. Unchanged by the port.
 
-## The honest caveat on the mitochondrion layer
+**C1 is a mixed result, and the mix is the interesting part.** 11 of 16 gates pass, including
+every Tier 0 gate and 7 of 8 Tier 1 gates: the model reproduces its own published APD90 to 1.8%
+(268.0 ms against 273), its dV/dt max, the right rate dependence over five cycle lengths, the
+right ordering of the three cell types, and it produces an early afterdepolarization under 85%
+IKr block at slow pacing and not without it. The five failures:
 
-The mitochondrion layer has never been checked against raw inhibitor-titration data, because no
-admissible data set (isolated mitochondria, RCR >= 10) has been obtained. Its own test scrutiny found
-that with the binding constant free, the test separates only 2 of 44 model pairs. That is a known,
-documented hole, not a hidden one — see `layers/mitochondrion/TEST_SCRUTINY.md` and `NEXT.md`.
+| Gate | Why it failed | What it means |
+|---|---|---|
+| `t1_biomarkers_passini278` | Peak voltage 40.0 mV against that table's upper bound of 39.6 mV | Misses by 0.4 mV, on one of seven bounds, in the narrower of the two human tables. Reported, not tuned. |
+| `t2_iks_block` | 90% IKs block prolonged APD90 by 15.3 ms against a `< 15 ms` rule | Misses by 0.3 ms. The criterion was our guess at "small", locked before running, and it was very nearly right. |
+| `t2_ik1_block` | The AP prolonged as expected, but the resting potential went to **-89.1 mV, more negative** than the control's -88.0 | The prolongation is right and the direction of the resting-potential change is wrong: blocking IK1 depolarizes a real myocyte. Worth understanding before C3, which adds IKATP and lives or dies on resting potential. |
+| `t2_cipa_separation` | Sotalol (high risk) ranks below ranolazine (low risk) | **The expected failure.** Hill pore block cannot rank torsade risk. This is the finding that made CiPA adopt a state-dependent IKr binding model and qNet instead. Locked with that note in the gate file, before scoring. |
+| `t2_verapamil_paradox` | Verapamil prolonged APD90 by 32.8 ms where the rule allowed 10 | Same cause: pore block gets verapamil's hERG block right (23%) and its clinical safety wrong. |
 
-## Months 3-6, concretely
+Two of the five are near-misses against criteria we chose ourselves, two are the same known
+limitation of the drug model, and one is a real open question about the model's resting
+potential. None of them is a reason to change a published parameter.
 
-The coupling between the two layers is currently inert by design: the published O'Hara-Rudy equations
-have no ATP dependence, so attaching a mitochondrion must not change any result. Making it live means
-adding, from cited publications only:
+## What C2 and C3 need, concretely
 
-1. An ATP-sensitive potassium current (IKATP), which is what actually shortens the action potential in
-   ischemia.
-2. ATP/ADP dependence of the Na+/K+ pump and of SERCA.
-3. Cytosolic pH and its effect on the currents that are pH sensitive.
+The coupling exists and passes its null test: attach the mitochondrion, change nothing, and every
+one of the heart cell's outputs comes back bit-identical, under control conditions and under 70%
+IKr block. The membrane potential it reports, 176 mV, matches Beard's published value, and its
+ATP export works out to 2.56 mM/s of cytosol, a heart-like turnover.
 
-Each one is a published equation with a citation, added as a separate commit, and each must leave every
-Tier 0 and Tier 1 gate passing under normal conditions before any ischemia test is scored.
+It is **not load-bearing**: nothing in the heart cell yet depends on the ATP arriving, because the
+published ORd equations have no ATP dependence. The honest version is that C2 is half built.
+Making it load-bearing means three specific things, each a published mechanism with a citation,
+none of them a free parameter:
 
-## DNA
+1. **IKATP** — the ATP-sensitive potassium current, absent from ORd 2011. This is what opens when
+   ATP falls and shortens the action potential in ischemia.
+2. **ATP and ADP dependence of the two pumps**, the Na/K pump and SERCA. ORd runs them at a fixed
+   rate; in a cell that can run out of fuel they cannot be fixed.
+3. **Cytosolic pH.** The mitochondrion already produces and consumes protons; the heart cell has
+   no pH at all.
 
-After the normal cell, not before. A variant matters only through what it changes in the cell — a
-slower enzyme, or less of one — so it enters as a change to the normal cell's numbers, through
-`set_activity`. The mitochondrion layer's complex I deficiency work is already exactly that.
+Each is a separate commit, and each must leave every Tier 0 and Tier 1 gate passing under normal
+conditions before any ischemia result is scored.
+
+Also open before C3: Beard's cytosolic ATP boundary condition is 0.0 molar, which is his state-3
+experimental condition and not a cytosolic ATP concentration (human ventricle is roughly 6-8 mM).
+It is deliberately left at the published value, flagged in `coupling.py`, because nothing depends
+on it yet and an uncited number must not quietly enter the model. It has to be settled when
+item 2 is built.
+
+## The caveat that matters most
+
+The mitochondrion layer **has never been tested against raw inhibitor-titration data**, because
+no dataset meeting its admission rule (isolated mitochondria, RCR >= 10) has been obtained. Its
+Gate 1 is blocked, not passed, and every mitochondrial result is stamped `UNCALIBRATED`. Worse,
+its own test scrutiny found that with the binding constant left free, that test separates only
+2 of 44 model pairs, so even with data in hand it would discriminate weakly. See
+`modules/mitochondria/TEST_SCRUTINY.md` and `NEXT.md`.
+
+M0 proves the port was clean. It does not move the mitochondrion model one step closer to being
+right about a mitochondrion.

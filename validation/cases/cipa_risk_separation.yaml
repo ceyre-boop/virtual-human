@@ -1,0 +1,28 @@
+id: cipa_risk_separation
+layer: cardiomyocyte
+tier: 2
+intervention: >-
+  All 12 CiPA training drugs, one at a time, at 1x free therapeutic plasma concentration, as
+  simultaneous Hill pore block of every current each drug blocks.
+outcome: >-
+  The 12 drugs are placed by regulators in three torsade risk categories from clinical
+  evidence: high (2), intermediate (1) and low (0). A model useful for safety screening should
+  rank the high-risk drugs above the low-risk ones.
+source: >-
+  Li Z et al., Circ Arrhythm Electrophysiol 2017;10:e004628, and the FDA CiPA repository,
+  commit 539ff80d6616895de5d943e7bfb77b346d195db4 (both CSV checksums in the layer's
+  PROVENANCE.md).
+pass_rule: >-
+  Strict separation at CL = 2000 ms, endocardial: every risk-2 drug's change in APD90 must
+  exceed every risk-0 drug's.
+note: >-
+  A FAIL here is informative rather than disappointing. Li 2017 found the same thing with pore
+  block and that is why CiPA uses a state-dependent IKr binding model and qNet rather than
+  APD90. The gate was locked with this note in it, before scoring.
+result: FAIL
+measured: >-
+  Ranked by APD90 change: quinidine (2) +287.9, bepridil (2) +98.2, dofetilide (2) +68.7,
+  cisapride (1) +60.6, terfenadine (1) +51.2, ranolazine (0) +40.5, sotalol (2) +36.4,
+  verapamil (0) +32.8, ondansetron (1) +21.3, mexiletine (0) +15.5, chlorpromazine (1) +11.5,
+  diltiazem (0) -34.9. Sotalol, a risk-2 drug, falls below ranolazine, a risk-0 drug, so the
+  separation fails. Scored 2026-12-10.

@@ -1,0 +1,24 @@
+id: verapamil_is_safe_despite_herg_block
+layer: cardiomyocyte
+tier: 2
+intervention: >-
+  Verapamil at 1x its free therapeutic plasma concentration (81 nM), applied as simultaneous
+  Hill pore block of every current it is known to block, from the CiPA IC50 and Hill
+  coefficient table.
+outcome: >-
+  Verapamil blocks hERG substantially at therapeutic concentrations and is nevertheless not
+  torsadogenic: decades of clinical use place it in the lowest CiPA risk category. The
+  accepted explanation is that its concurrent L-type calcium block offsets the repolarization
+  delay, so the net effect on the action potential duration is small.
+source: >-
+  Risk category and the IC50/Hill values: Li Z et al., Circ Arrhythm Electrophysiol
+  2017;10:e004628 (CiPA in silico assay) and the FDA CiPA repository, commit
+  539ff80d6616895de5d943e7bfb77b346d195db4. The ORd model was not fitted to any of it.
+pass_rule: >-
+  With verapamil at 1x Cmax the model must show appreciable IKr block (> 10%) and still change
+  APD90 by less than 10 ms in absolute value, at CL = 2000 ms, endocardial.
+result: FAIL
+measured: >-
+  IKr block 23% and ICaL block 27% as expected, but APD90 changed by +32.8 ms, three times the
+  allowed 10 ms. Scored 2026-12-10. Not fixed: pore block cannot produce this result, which is
+  why Li 2017 replaced pore block for IKr with a state-dependent binding model. See ROADMAP.md.

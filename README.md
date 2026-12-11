@@ -11,12 +11,24 @@ making a new claim. We say re-derive, never cure.
 
 Detailed where it matters, coarse everywhere else. Nothing is modeled to every molecule.
 
-## Layers
+## Layout
 
-| Layer | Source model | Status |
+| Directory | What is in it |
+|---|---|
+| [`core/`](core) | The module contract every layer implements, units, the solver wrapper, coupling |
+| [`modules/mitochondria`](modules/mitochondria) | Beard DA, PLoS Comput Biol 2005;1(4):e36, corrected parameters. Ported with its full 71-commit history |
+| [`modules/cardiomyocyte`](modules/cardiomyocyte) | O'Hara T, Virag L, Varro A, Rudy Y, PLoS Comput Biol 2011;7(5):e1002061 |
+| [`validation/`](validation) | Re-derivation cases: a known intervention, the measured outcome, the source, locked before any run |
+| [`data/`](data) | The admission rule every dataset has to pass, and where each admitted dataset lives |
+| [`tests/`](tests) | The contract's own tests, and gate M0: the port changed no number |
+
+| Gate | Layer | Status |
 |---|---|---|
-| [`layers/mitochondrion`](layers/mitochondrion) | Beard DA, PLoS Comput Biol 2005;1(4):e36, corrected parameters (2006, e8) | Ported with full history. Graded; one Tier 1 FAIL and one prediction FAIL on the board. |
-| [`layers/cardiomyocyte`](layers/cardiomyocyte) | O'Hara T, Virag L, Varro A, Rudy Y, PLoS Comput Biol 2011;7(5):e1002061 | Built. Graded against published human data and the CiPA drug set. |
+| M0 | mitochondrion ported behind the contract | **PASS** |
+| C1 | cardiomyocyte against published human data and the CiPA drug set | **11 PASS, 5 FAIL** |
+| C2 | mitochondrion inside the heart cell | coupling built, null-tested, not yet load-bearing |
+
+Full ladder and every failure explained: [ROADMAP.md](ROADMAP.md).
 
 The heart cell model here is the one regulators use. The FDA's CiPA initiative uses an O'Hara-Rudy
 variant to judge whether a new drug is likely to cause dangerous heart rhythms, which is why its drug
@@ -27,9 +39,10 @@ data make a fair held-out test.
 Each layer is a self-contained [uv](https://docs.astral.sh/uv/) project.
 
 ```sh
-cd layers/cardiomyocyte && uv run pytest          # tests
-cd layers/cardiomyocyte && uv run python scripts/run_gates.py    # score the gates, write the scoreboard
-cd layers/mitochondrion  && uv run pytest
+uv run pytest                                      # the contract, and gate M0
+cd modules/cardiomyocyte && uv run pytest          # tests
+cd modules/cardiomyocyte && uv run python scripts/run_gates.py    # score the gates, write the scoreboard
+cd modules/mitochondria  && uv run pytest
 python3 scripts/run_all.py                         # both layers, tests then gates
 ```
 
@@ -40,8 +53,8 @@ takes roughly an hour on a laptop, later runs are seconds.
 
 Per-layer scoreboards, with every number and every failure, are in each layer's README:
 
-- [mitochondrion scoreboard](layers/mitochondrion/README.md#scoreboard)
-- [cardiomyocyte scoreboard](layers/cardiomyocyte/README.md#scoreboard)
+- [mitochondrion scoreboard](modules/mitochondria/README.md#scoreboard)
+- [cardiomyocyte scoreboard](modules/cardiomyocyte/README.md#scoreboard)
 
 ## Plan
 

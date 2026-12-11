@@ -4,9 +4,26 @@ A human body model built one layer at a time. Each layer is a published, machine
 imported rather than hand-typed, wrapped in the same contract ([CONTRACT.md](CONTRACT.md)), and
 graded PASS/FAIL against published data. Read [ROADMAP.md](ROADMAP.md) for where the work is.
 
-Each layer under `layers/` is a self-contained uv project with its own `README.md` scoreboard,
-`PROVENANCE.md`, tests and gates. `layers/mitochondrion/CLAUDE.md` is that layer's own brief and
-still governs work inside it.
+Each layer under `modules/` is a self-contained uv project with its own `README.md` scoreboard,
+`PROVENANCE.md`, tests and gates. `modules/mitochondria/CLAUDE.md` is that layer's own brief and
+still governs work inside it. `core/` holds the contract, units, the solver wrapper and coupling;
+`validation/` holds locked re-derivation cases; `data/` holds the admission rule.
+
+## Gate status
+
+| Gate | What | Status |
+|---|---|---|
+| M0 | mitochondrion ported behind the contract, no number changed | **PASS** 2026-12-10 |
+| C1 | cardiomyocyte, 16 locked gates | **11 PASS, 5 FAIL** 2026-12-10 |
+| C2 | mitochondrion inside the heart cell | coupling built and null-tested, **not load-bearing** |
+
+**Gate 1 of the mitochondrion layer is blocked, not passed**, and that is the most important fact
+in this repo. The raw inhibitor-titration test has never run on real data, because no dataset
+meeting its admission rule (isolated mitochondria, RCR >= 10) has been obtained; wanted papers
+are listed in `modules/mitochondria/PAPERS_NEEDED.md`. Every mitochondrial result is stamped
+`UNCALIBRATED`. The layer's own `TEST_SCRUTINY.md` adds that with the binding constant free, the
+test separates only 2 of 44 model pairs. Dr. Beard was followed up with about data; nothing
+admissible has arrived. Do not describe the mitochondrion model as validated.
 
 ## CONFIDENTIAL — applies to this whole repository
 
@@ -37,7 +54,7 @@ Public text may say only: "new Beard-lab model (code: github.com/beards-lab/mito
 ## Machine limit
 
 **Max 2 parallel Octave/Python solver workers.** The Mac overheats above that (2026-11-13).
-`layers/cardiomyocyte/scripts/run_gates.py` sets `WORKERS = 2` for this reason. Pause long jobs
+`modules/cardiomyocyte/scripts/run_gates.py` sets `WORKERS = 2` for this reason. Pause long jobs
 (SIGSTOP) rather than kill them, and state an ETA before starting one.
 
 Rough costs: one cardiomyocyte steady state is 200-600 paced beats, about 80 s at CL = 1000 ms and

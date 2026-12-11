@@ -1,0 +1,24 @@
+id: ikr_block_prolongs_apd
+layer: cardiomyocyte
+tier: 2
+intervention: >-
+  Block the rapid delayed-rectifier potassium current IKr by 70%, as a dofetilide-class drug
+  does, by scaling the published conductance GKr_b to 30% of its value. No other parameter
+  is touched.
+outcome: >-
+  In people, hERG/IKr blockade lengthens the ventricular action potential and the QT interval;
+  it is the single best established drug effect in cardiac electrophysiology, and the reason
+  every new drug is screened against hERG. Of the five currents blocked one at a time here,
+  IKr blockade produces the largest prolongation.
+source: >-
+  The mechanism and its clinical consequence: Sanguinetti and Tristani-Firouzi, Nature
+  2006;440:463-9 (hERG and cardiac arrhythmia). The regulatory use: ICH E14/S7B, and FDA CiPA.
+  The ORd paper did not fit the model to these block experiments.
+pass_rule: >-
+  70% IKr block must increase APD90 relative to control, and that increase must be the largest
+  in absolute milliseconds of the five single-current blocks scored (IKr 70%, IKs 90%,
+  ICaL 90%, IK1 90%, INaL 90%) at CL = 1000 ms, endocardial.
+result: PASS
+measured: >-
+  APD90 474.2 ms against a control of 268.0 ms, +206.2 ms; the largest absolute change of the
+  five, the next being ICaL at -66.7 ms. Scored 2026-12-10.
