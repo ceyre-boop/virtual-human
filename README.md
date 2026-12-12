@@ -54,6 +54,17 @@ cardiomyocyte layer needs a network. [`ATTRIBUTION.md`](ATTRIBUTION.md) says whi
 Paced steady states are cached under each layer's `cache/` (not committed): the first full gate run
 takes roughly an hour on a laptop, later runs are seconds.
 
+## Licence
+
+This project's own work — `core/`, each layer's wrapper code, scripts, tests, gate criteria and
+documentation — is under the [MIT License](LICENSE).
+
+That grant covers nothing this project does not own. Three CellML files committed here
+(`beard_2005.cellml` and the two Wu 2007 files) are **CC BY 3.0 Unported** and stay that way, so
+reusing them carries CC BY's attribution and indicate-changes conditions.
+[`ATTRIBUTION.md`](ATTRIBUTION.md) records the terms each source actually states, checked on the
+date given rather than assumed.
+
 ## Scoreboard
 
 Per-layer scoreboards, with every number and every failure, are in each layer's README:

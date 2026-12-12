@@ -7,18 +7,31 @@ source states no licence, this file says so rather than guessing.
 The original `Mitochondria-` repo had no LICENSE or attribution file to carry over; there was
 nothing to keep, so this file is new.
 
-## This repo has no licence of its own
+## This repo's own licence: MIT, and what it does not cover
 
-Deliberately: choosing one is the owner's decision, not an implementation detail. Until a LICENSE
-file is added, no permission is granted to anyone else to reuse this code.
+[`LICENSE`](LICENSE) is the MIT License, added 2026-12-12, copyright Colin Eyre. **It covers this
+project's own work and nothing else**: the module contract and `core/`, each layer's wrapper code,
+scripts, tests, gate criteria and documentation. It is not a licence on anybody else's model or
+data, and it cannot be — this project does not hold the rights to grant one.
 
-**No third-party file is redistributed by this repository.** Everything whose licence did not
-clearly permit it was removed from git on 2026-12-11 and is now downloaded on demand and checked
-against a recorded MD5 by `modules/cardiomyocyte/scripts/fetch_sources.py`, which that layer's
-`conftest.py` runs once per test session. From a bare checkout with none of those files present,
-the layer's tests pass. What remains committed is this project's own code, its gate criteria,
-and numbers quoted from published papers with citations. Every URL, md5 and licence wording for
-the four downloaded files is in [`data/PROVENANCE.md`](data/PROVENANCE.md).
+Three third-party files **are** redistributed here, all three **CC BY 3.0 Unported** and committed
+on that basis: `beard_2005.cellml`, `wu_yang_vinnakota_beard_2007.orig.cellml` and the ANT-patched
+`wu_yang_vinnakota_beard_2007.cellml` (see the Models section below for the licence wording checked
+on each file's own page, and for the attribution CC BY requires). Those three stay under CC BY 3.0;
+the MIT grant does not reach them. Anyone reusing them carries the attribution and
+indicate-changes conditions with them.
+
+Everything else whose licence did not clearly permit redistribution was removed from git on
+2026-12-11 and is now downloaded on demand and checked against a recorded MD5 by
+`modules/cardiomyocyte/scripts/fetch_sources.py`, which that layer's `conftest.py` runs once per
+test session. From a bare checkout with none of those files present, the layer's tests pass. **No
+GPL-3.0 file and neither O'Hara-Rudy CellML file is distributed by this repository**, so the MIT
+grant is not entangled with the FDA CiPA repo's GPL or with the Physiome pages' unspecified terms.
+Every URL, md5 and licence wording for the four downloaded files is in
+[`data/PROVENANCE.md`](data/PROVENANCE.md).
+
+Numbers quoted from published papers with citations, in `gates.yaml` and in the write-ups, are
+quotation of measured values, not redistribution of a dataset.
 
 ### History was deliberately not rewritten
 
@@ -133,11 +146,23 @@ parties", and *"the use of this code in no way implies endorsement by the FDA or
 advantage in regulatory decisions."* Nothing in this repo is endorsed by, or affiliated with, the
 FDA.
 
-### Passini 2017 human biomarker ranges
+### Human AP biomarker ranges — Britton 2017, not Passini
 
-Numbers quoted from the published Tables S1 and S2, recorded in
-`modules/cardiomyocyte/gates/gates.yaml`. No file involved: quoting measured values from a paper
-with a citation is ordinary scholarly use.
+**Corrected 2026-12-12.** These ranges were credited here and in `gates.yaml` to Passini et al.
+They are Britton OJ, Bueno-Orovio A, Virag L, Varro A, Rodriguez B, *Early afterdepolarisations and
+the proarrhythmic risk of human ventricular models*, Front Physiol 2017;8:278. Passini et al.,
+Front Physiol 2017;8:668, uses the same ranges and says so in its Methods: the models selected were
+those agreeing with "human experimental data from undiseased hearts (Britton et al., 2017)". Both
+gate ids keep their original spelling because that is the key the scored results are filed under;
+the `source:` and `disclosure:` fields carry the correction (commit `830382e`).
+
+Britton's 62 recordings are **small tissue preparations, not isolated cells** — which is a
+limitation of three gates here, recorded in `modules/cardiomyocyte/DIAGNOSIS_near_misses.md`.
+
+Numbers quoted from the published text, recorded in `modules/cardiomyocyte/gates/gates.yaml`. No
+file involved: quoting measured values from a paper with a citation is ordinary scholarly use.
+Neither paper's supplementary file was reachable, so only the 39.6 mV ceiling is confirmed against
+published text; the gate's `disclosure:` field says which bounds were never re-verified.
 
 ### ORd 2011 Figures 6B, 7A, 8A
 
