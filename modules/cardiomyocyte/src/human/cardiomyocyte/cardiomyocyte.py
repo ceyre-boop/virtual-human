@@ -48,8 +48,15 @@ BLOCK_TARGETS: dict[str, str] = {
     "ICab": "PCab",      # background Ca2+
 }
 
-#: Currents summed for qNet (Dutta et al. 2017 / CiPA): net charge carried over one beat.
-QNET_CURRENTS = ("INaL", "ICaL", "IKr", "IKs", "IK1", "INaCa_i", "INaCa_ss", "INaK")
+#: Currents summed for qNet, the CiPA risk metric: net charge carried over one beat.
+#: This list is CiPA's own, copied from the FDA reference implementation rather than from memory:
+#: github.com/FDA/CiPA at commit 539ff80, AP_simulation/models/newordherg_qNet.c, which integrates
+#:     ydot[49] = INaL+ICaL+Ito+IKr+IKs+IK1;
+#: Corrected 2026-12-12. It previously omitted Ito and added INaCa_i, INaCa_ss and INaK, so the
+#: field named qnet was not the published quantity it claimed to be. No gate criterion scores qnet
+#: (see gates/gates.yaml), so no PASS/FAIL moved; the stored qnet values in gates/results.json
+#: predate this fix and are the old definition. See tests/test_qnet_matches_cipa.py.
+QNET_CURRENTS = ("INaL", "ICaL", "Ito", "IKr", "IKs", "IK1")
 
 CELLTYPE = {"endo": 0.0, "epi": 1.0, "M": 2.0}
 
