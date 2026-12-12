@@ -37,32 +37,73 @@ Every number below is copied from that file, not retyped from anywhere else. Rep
 
 ## The five failures, in plain language
 
-### 1. `t1_biomarkers_passini278` — peak voltage 0.4 mV outside a range we chose
+### 1. `t1_biomarkers_passini278` — one cell scored against a tissue measurement
 
-The same action potential that passes all seven biomarker ranges from Passini 2017 (Front Physiol
-8:668, Table S1) fails one of seven against the *narrower* ranges in Passini 2017 (Front Physiol
-8:278, Table S2, n = 62 human recordings): peak voltage is **+40.0 mV against an upper bound of
-+39.6 mV**. Six of seven are inside.
+**Diagnosed 2026-12-12. Full working in
+[`../modules/cardiomyocyte/DIAGNOSIS_near_misses.md`](../modules/cardiomyocyte/DIAGNOSIS_near_misses.md).
+Verdict: not decidable at this layer. The gate stays FAIL.** The write-up below replaces an earlier
+one that called this "0.4 mV outside a range we chose". Two things about that were wrong.
 
-In plain language: the model's action potential overshoots by four tenths of a millivolt more than
-the narrower of two published human calibration ranges allows. Nothing physiological turns on
-0.4 mV of overshoot. It is a failure because we committed to both ranges before looking, and the
-narrower one says no. We chose to score against two independent ranges rather than one, knowing a
-model can sit inside one and outside the other, and this is what that looks like. The useful fact
-is not "the model is wrong" but "published human calibration ranges for peak voltage disagree with
-each other by more than this model's distance from either".
+Peak voltage is **+40.015 mV against an upper bound of +39.6 mV**. Six of seven biomarkers are
+inside.
 
-### 2. `t2_iks_block` — "very modestly" missed by 0.3 ms
+**The range is not one we chose, and it is not Passini's.** Front Physiol 2017;8:278 is **Britton
+et al.**, not Passini et al.; the gate's citation was corrected in commit `830382e` with the
+criteria left byte-identical. The bounds are Britton's published ones.
+
+**The comparison is between unlike things.** Britton's Methods say outright: *"Small tissue
+preparations, rather than isolated cells, were used"* — 62 experiments, 37 hearts, endocardial right
+ventricle. A myocyte inside a multicellular preparation is electrically loaded by its neighbours,
+which blunts the upstroke; an isolated cell has no such load and peaks higher. **The direction we
+fail in is the direction that mismatch predicts**, so the 0.4 mV says nothing about the model.
+
+Two facts settle how little it says:
+
+* Britton ran baseline ORd themselves and report it *"has a slightly higher peak membrane potential
+  (45.6 mV) than the highest values seen in our data (39.6 mV)"*. **The authors who set this ceiling
+  published this model exceeding it by 6.0 mV.** Our conversion exceeds it by 0.4 mV, so it sits
+  closer to their data than their own report of the same model.
+* Britton's stimulus is in a supplement that could not be retrieved, and peak voltage depends
+  strongly on it. Across stimuli that all fire a normal action potential, this cell spans
+  36.7 mV (−60 µA/µF for 0.5 ms) to 46.5 mV (−80 for 1.0 ms) — a 9.8 mV spread. **The 0.415 mV miss
+  is 4% of the spread caused by a parameter the source paper does not report.**
+
+A weaker stimulus would pass this gate. It is not being used: ORd's own published stimulus is −80
+for 0.5 ms, picking −60 after seeing which way the gate failed is designing a fix from a test item,
+and it would break `t1_dvdt_max` (256.3 → 70.0 mV/ms).
+
+Also recorded on the gate: 13 of its 14 bounds, the 7.3 mV floor included, are as first transcribed
+and have **not** been re-verified against Britton's table, which is in the unretrievable supplement.
+Only the 39.6 mV is confirmed, from the Results text.
+
+### 2. `t2_iks_block` — a bound its own source never states as a number
+
+**Diagnosed 2026-12-12, same document. Verdict: not decidable as written. The gate stays FAIL.**
 
 ORd's Discussion says selective IKs block prolongs APD *"only very modestly under basal conditions
-... <15 milliseconds in experiments and simulations at CL = 1000 ms"*. We turned that into a
-criterion of **< 15 ms** and measured **+15.3 ms**.
+... <15 milliseconds in experiments and simulations at CL = 1000 ms"*. The gate turned that into
+**< 15 ms** and measured **+15.302 ms** (endo, 268.014 → 283.315 ms at 90% block).
 
-In plain language: the model does exactly what the paper describes — IKs block barely matters
-without beta-adrenergic stimulation — and misses the threshold by 0.3 ms, about 2% of it. The
-criterion took a "<15" from prose and treated it as a hard bound, which is a choice we made, and
-the result is 0.3 ms the wrong side of it. Relaxing it now, having seen +15.3, would be exactly the
-move `CLAUDE.md` forbids. It stays a failure.
+This gate shares failure 1's single-cell-versus-tissue problem — ORd's sentence is explicitly about
+*"small tissue preparations"* — but that is **not** the whole answer here, and the diagnosis says so
+rather than leaning on it. The sentence claims under 15 ms *"in experiments **and simulations**"*,
+and ORd's simulations are of this same model. If theirs came in under 15 ms and ours is 15.302, a
+protocol difference has to explain the gap, not the preparation.
+
+Three candidates, none settleable from what is published:
+
+1. **Their simulated number is never printed.** It is in Figure 8, and nowhere in ORd's text or
+   tables. So there is no published value to compare against — only an inequality given to one
+   significant figure, and +15.302 is inside the resolution of the sentence it came from. Reading
+   the figure by eye is forbidden (`CLAUDE.md`), so this stays unresolved rather than guessed.
+2. **Stimulus**, as in failure 1. ORd states it only in supplementary equations, not fetched; the
+   published constants give −80 µA/µF for 0.5 ms, which is what is used.
+3. **The block fraction.** 90% was *our* stand-in for 1 µM HMR-1556. ORd never states what fraction
+   it simulated, and a smaller one would give a smaller ΔAPD90 — so choosing one now is the same
+   forbidden move.
+
+For scale, not as a menu: epi gives +11.003 ms and M +25.473 ms. The gate scores endo and stays
+endo, because ORd's context for that sentence is endocardial.
 
 ### 3. `t2_ik1_block` — right about APD, wrong about the resting potential, and diagnosed
 
@@ -124,18 +165,52 @@ beat. Simple pore block overstates verapamil's effective hERG block because vera
 strongly state-dependent. Same missing physics as failure 4, isolated as a single case because it
 is the clearest example of why the CiPA risk ranking needs it.
 
-## Two of the five are near-misses against thresholds we chose, and they still count
+## Two of the five are near-misses, and they still count — but not for the reason first written
 
-`t1_biomarkers_passini278` (0.4 mV) and `t2_iks_block` (0.3 ms) are failures against bounds this
-project wrote down, not against measurements that contradict the model. It would be easy, and
-wrong, to call them passes "within tolerance". They are counted as failures for one reason: the
-tolerance was fixed before the number was seen, and a tolerance that moves once you have seen the
-number measures nothing at all. If either bound is ever changed, the change gets its own commit, a
-`disclosure:` field on the gate, and a rescore — and the old number stays in the history.
+`t1_biomarkers_passini278` (0.4 mV) and `t2_iks_block` (0.3 ms) stay failures. They are counted as
+failures for one reason that has not changed: the tolerance was fixed before the number was seen,
+and a tolerance that moves once you have seen the number measures nothing at all. If either bound is
+ever changed, the change gets its own commit, a `disclosure:` field on the gate, and a rescore — and
+the old number stays in the history.
 
-The three real failures are `t2_ik1_block` (a model property, diagnosed, with the gate's own
+What *has* changed is the reason they are not interesting as near-misses. This section used to say
+they were "failures against bounds this project wrote down". That was wrong on both counts: the
+39.6 mV is Britton's published bound, and the 15 ms is ORd's own prose. Diagnosed 2026-12-12
+(`e97fad2`), the honest verdict on each is **not decidable at this layer** — see failures 1 and 2
+above and
+[`../modules/cardiomyocyte/DIAGNOSIS_near_misses.md`](../modules/cardiomyocyte/DIAGNOSIS_near_misses.md).
+
+### The finding that matters more than either gate
+
+**Three** of the sixteen C1 gates score **one isolated myocyte** against data recorded in
+**multicellular tissue preparations**:
+
+| Gate | Result | Source of its numbers |
+|---|---|---|
+| `t1_biomarkers_passini668` | **PASS** | Passini 8:668 Table S1, whose Methods say its ranges come from Britton et al. 2017 |
+| `t1_biomarkers_passini278` | **FAIL** | Britton 8:278 Table S2 — *"Small tissue preparations, rather than isolated cells, were used"* |
+| `t2_iks_block` | **FAIL** | ORd's Discussion, explicitly about *"small tissue preparations"* |
+
+That is not bad luck. Human ventricular AP data is overwhelmingly tissue data, because isolated
+undiseased human myocytes are close to unobtainable; ORd itself was validated that way. Two
+consequences this document has to state plainly, because both cut against the scoreboard above:
+
+1. **The two biomarker gates are not independent.** Passini 8:668's ranges and Britton 8:278's
+   ranges come from the same 62 recordings — a wide and a narrow reading of one data set, not two
+   checks.
+2. **The PASS is weakened by exactly the same fact as the two FAILs.** `t1_biomarkers_passini668` is
+   not a clean pass that two unlucky gates are spoiling. **11 of 16 is a count of gates, not a
+   measure of agreement**, and three of those gates are measuring something other than what they
+   claim to.
+
+The consequence is a priority, not a repair: **gate T1 (tissue) is what makes these three gates mean
+anything**, and it is worth more than a fourth cell-level drug gate. Recorded in `NEXT.md` and
+`ROADMAP.md`; not acted on, per the scope rule in `CLAUDE.md`.
+
+The other three failures are `t2_ik1_block` (a model property, diagnosed, with the gate's own
 citation disclosed as not supporting its criterion) and `t2_cipa_separation` /
-`t2_verapamil_paradox` (one missing published mechanism, dynamic hERG binding, showing up twice).
+`t2_verapamil_paradox` (one missing published mechanism, dynamic hERG binding, showing up twice —
+now specified and locked as gate [C1d](cases/C1d_LOCKED.md)).
 
 ## What this does and does not license
 

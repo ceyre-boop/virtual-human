@@ -9,11 +9,11 @@ until it is passed; nothing is tuned to clear it.
 | Gate | Layer | What is tested | Against which data | Pass rule | Status |
 |---|---|---|---|---|---|
 | **M0** | mitochondrion, ported | Moving the code into this repo and behind the core contract changed no number | The engine outputs the old `Mitochondria-` harness produced, captured before any wrapper existed | Every wrapped engine reproduces its recorded phenotype exactly, under the engine's own protocol | **PASS** 2026-12-10 |
-| **C1** | cardiomyocyte (O'Hara-Rudy 2011) | Reproduces its own published action potentials, then re-derives known drug effects | ORd 2011's own reported values; Passini 2017 Tables S1/S2 human ranges; the CiPA 12-drug IC50 table | The 16 locked gates in `modules/cardiomyocyte/gates/gates.yaml` | **11 PASS, 5 FAIL** 2026-12-10 |
-| **C1d** | cardiomyocyte, dynamic hERG binding | Whether state-dependent IKr binding fixes what pore block cannot: ranking the CiPA drugs by torsade risk | The CiPA 12 training drugs again, plus the dynamic hERG rate constants published in Li Z et al., Circ Arrhythm Electrophysiol 2017;10:e004628 | Written before the model is built. It must separate the three risk categories where `t2_cipa_separation` and `t2_verapamil_paradox` could not, **and** leave every currently passing C1 gate passing | not started; this is what the two CiPA failures in C1 point at |
+| **C1** | cardiomyocyte (O'Hara-Rudy 2011) | Reproduces its own published action potentials, then re-derives known drug effects | ORd 2011's own reported values; human AP biomarker ranges from Britton 2017 (Front Physiol 8:278) and Passini 2017 (8:668, whose ranges come from the same Britton data) **recorded in tissue preparations, not isolated cells**; the CiPA 12-drug IC50 table | The 16 locked gates in `modules/cardiomyocyte/gates/gates.yaml` | **11 PASS, 5 FAIL** 2026-12-10 |
+| **C1d** | cardiomyocyte, dynamic hERG binding | Whether state-dependent IKr binding fixes what pore block cannot: ranking the CiPA drugs by torsade risk | The CiPA 12 training drugs again, plus the dynamic hERG rate constants published in Li Z et al., Circ Arrhythm Electrophysiol 2017;10:e004628 | **Locked 2026-12-12 in [`validation/cases/C1d_LOCKED.md`](validation/cases/C1d_LOCKED.md)** (`5081e61`), before anything is built. Five criteria: conversion fidelity against FDA's own state file; the 4 high-risk vs 4 low-risk qNet separation; verapamil out of the four lowest; **a negative control in which the same model with pore block substituted must FAIL**, or the result belongs to Dutta's rescaling rather than to binding kinetics; and no silent retraction of C1's 11/5 | not started; spec locked. Decided there: CiPA's is a **different model** (FDA's README: "the optimized IKr-dynamic ORd model (Dutta et al. 2017)"), so it gets ported as one, not grafted into our ORd 2011 |
 | **C2** | mitochondrion inside the heart cell | The coupling is real, and the null case is exact | The cell's own outputs, with and without the mitochondrion attached | A coupling that should change nothing changes nothing, bit for bit; then ATP supply actually constrains the cell | coupling built and null-tested; **not yet load-bearing** |
 | **C3** | environment: oxygen, fuel, calcium | Ischemia, measured | Human or human-tissue ischemia data, admitted under `data/README.md` | Written when C2 is green | not started |
-| **T1** | tissue | Conduction and re-entry in a sheet of these cells | Published human conduction velocities and re-entry thresholds | Written when C3 is green | not started |
+| **T1** | tissue | Conduction and re-entry in a sheet of these cells — **and the honest version of three C1 gates** | Published human conduction velocities and re-entry thresholds; the Britton/ORd tissue-preparation AP data that three C1 gates currently score a single cell against | Written when C3 is green | not started. **Priority raised 2026-12-12:** `t1_biomarkers_passini668` (PASS), `t1_biomarkers_passini278` (FAIL) and `t2_iks_block` (FAIL) all compare one isolated myocyte with multicellular tissue measurements, so none of the three means what it claims until this layer exists |
 | **O1** | whole heart | Chamber mechanics and the ECG | Published human ECG and pressure-volume data | Written when T1 is green | not started |
 | **B1** | whole body, via HumMod | Circulation, kidney and endocrine coupling | HumMod's own published validation set (~5,000 variables) | Written when O1 is green | not started |
 | later | other cell types, then pathogens, then DNA variants as parameter changes | — | — | — | not started |
@@ -48,15 +48,25 @@ full in [`validation/C1_RESULTS.md`](validation/C1_RESULTS.md):
 
 | Gate | Why it failed | What it means |
 |---|---|---|
-| `t1_biomarkers_passini278` | Peak voltage 40.0 mV against that table's upper bound of 39.6 mV | Misses by 0.4 mV, on one of seven bounds, in the narrower of the two human tables. Reported, not tuned. |
-| `t2_iks_block` | 90% IKs block prolonged APD90 by 15.3 ms against a `< 15 ms` rule | Misses by 0.3 ms. The criterion was our guess at "small", locked before running, and it was very nearly right. |
+| `t1_biomarkers_passini278` | Peak voltage 40.015 mV against that table's upper bound of 39.6 mV | **Diagnosed 2026-12-12: not decidable at this layer** (`modules/cardiomyocyte/DIAGNOSIS_near_misses.md`). The table is Britton's, not Passini's (citation fixed in `830382e`, criteria untouched), and its 62 recordings are *tissue preparations*, not isolated cells — so a single cell, unloaded by neighbours, is expected to overshoot. Britton themselves report baseline ORd at 45.6 mV against their own 39.6 ceiling. Peak voltage also spans 36.7–46.5 mV across stimuli that all fire normally, and Britton's stimulus is unpublished, so the 0.415 mV miss is 4% of the spread from an unreported parameter. Needs **T1**. Reported, not tuned. |
+| `t2_iks_block` | 90% IKs block prolonged APD90 by 15.302 ms against a `< 15 ms` rule | **Diagnosed 2026-12-12: not decidable as written** (same document). ORd's bound is prose about its Figure 8 — the simulated value is printed nowhere, so there is no number to compare against, only an inequality to one significant figure. ORd's sentence is about *tissue* preparations, but it also says "and simulations", which weakens that excuse; and the 90% block fraction was ours, not ORd's. Reading the figure by eye is forbidden, so it stays unresolved. epi +11.003, M +25.473; the gate scores endo and stays endo. |
 | `t2_ik1_block` | The AP prolonged as expected, but the resting potential went to **-89.1 mV, more negative** than the control's -88.0 | **Diagnosed 2026-12-11: model property, not a protocol bug** (`modules/cardiomyocyte/DIAGNOSIS_ik1.md`). ORd rests ~0.17 mV negative of E_K, pumped there by the electrogenic Na/K pump, so IK1 is an *inward* current at rest and removing it hyperpolarizes. Same sign in a quiescent unpaced cell; E_K moves 0.002 mV. Matters for C3, which adds IKATP and lives or dies on resting potential. |
 | `t2_cipa_separation` | Sotalol (high risk) ranks below ranolazine (low risk) | **The expected failure.** Hill pore block cannot rank torsade risk. This is the finding that made CiPA adopt a state-dependent IKr binding model and qNet instead. Locked with that note in the gate file, before scoring. The fix is gate **C1d** above. |
 | `t2_verapamil_paradox` | Verapamil prolonged APD90 by 32.8 ms where the rule allowed 10 | Same cause: pore block gets verapamil's hERG block right (23%) and its clinical safety wrong. |
 
-Two of the five are near-misses against criteria we chose ourselves, two are the same known
-limitation of the drug model — now listed as gate **C1d** — and one is a diagnosed property of the
-published model. None of them is a reason to change a published parameter.
+All five are now diagnosed. Two are the same known limitation of the drug model, specified and
+locked as gate **C1d**; one is a property of the published model (`t2_ik1_block`); and two are
+**gates that cannot be decided at the single-cell layer at all**, because they score one isolated
+myocyte against measurements made in multicellular tissue. None of them is a reason to change a
+published parameter.
+
+That last point is the one worth carrying forward, and it cuts against the 11/16 above. **Three**
+gates rest on tissue data, and the third is a PASS: `t1_biomarkers_passini668`. Passini 8:668's own
+Methods say its ranges come from the same Britton recordings, so the two biomarker gates are a wide
+and a narrow reading of one data set rather than two independent checks, and the PASS is weakened by
+exactly the fact that makes the FAIL uninformative. 11 of 16 is a count of gates, not a measure of
+agreement. Raising **T1** from "later" to the thing that makes these three gates mean anything is
+the real consequence.
 
 ## What C2 and C3 need, concretely
 

@@ -27,6 +27,7 @@ earned a little trust for the effects nobody has measured yet. Nothing here cure
 | `cases/*.yaml` | One case per file, in the schema below. Locked by commit. |
 | `cases/LOCKED.md` | The commit each case was locked in, so a later edit is visible. |
 | `cases/C2_LOCKED.md` | The Gate C2 specification: what crosses the mitochondrion/heart-cell boundary, and the five criteria it must meet. Locked 2026-12-11, **nothing scored against it yet**. |
+| `cases/C1d_LOCKED.md` | The Gate C1d specification: porting CiPA's IKr-dynamic ORd (Dutta 2017) as its own model and scoring qNet risk separation, with a negative control that must fail. Locked 2026-12-12, **nothing scored against it yet**. |
 | `C1_RESULTS.md` | Gate C1 as scored: all 16 gates, and the plain-language reason for each of the 5 failures. |
 
 A layer may also keep its own gate file (`modules/cardiomyocyte/gates/gates.yaml` is the first
@@ -56,8 +57,9 @@ disclosure: >-
 
 ## Status
 
-Four things are locked. `cases/C2_LOCKED.md` is a specification with nothing scored against it:
-the Gate C2 criteria, written before the load-bearing coupling exists. The other three are cases
+Five things are locked. Two are specifications with nothing scored against them:
+`cases/C2_LOCKED.md`, the Gate C2 criteria, written before the load-bearing coupling exists, and
+`cases/C1d_LOCKED.md`, the Gate C1d criteria, written before the CiPA model is ported. The other three are cases
 (see `cases/LOCKED.md`), all for the cardiomyocyte layer, all scored:
 `ikr_block_prolongs_apd` PASS, `verapamil_is_safe_despite_herg_block` FAIL,
 `cipa_risk_separation` FAIL. The two failures are the known limitation of pore block as a drug

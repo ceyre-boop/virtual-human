@@ -29,6 +29,17 @@ deliberately inert; see `../../ROADMAP.md`). No IKATP, no pH effects, no beta-ad
 mechanics, no tissue coupling, no state-dependent (trapped) drug binding — the gates use simple pore
 block, which is the known weak point. No stretch, no ischemia, no remodeling, no mutations yet.
 
+**And no tissue — which limits three of the gates below, including one that passes.**
+`t1_biomarkers_passini668` (PASS), `t1_biomarkers_passini278` (FAIL) and `t2_iks_block` (FAIL) all
+score this single isolated myocyte against human data recorded in *multicellular tissue
+preparations* — Britton 2017's Methods say so outright ("Small tissue preparations, rather than
+isolated cells, were used"), and Passini 8:668's ranges come from the same recordings. Human
+ventricular AP data is nearly all tissue data, because isolated undiseased human myocytes are close
+to unobtainable; ORd itself was validated that way. A cell in tissue is electrically loaded by its
+neighbours and peaks lower, so a near-miss against these bounds is uninformative in either
+direction. **The PASS is weakened by the same fact as the two FAILs.** Diagnosed in
+`DIAGNOSIS_near_misses.md`; the fix is gate T1 (tissue), not a different number here.
+
 ## Scoreboard
 
 Regenerate with `uv run python scripts/run_gates.py`; tests with `uv run pytest`.
