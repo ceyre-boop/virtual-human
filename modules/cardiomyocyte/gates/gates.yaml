@@ -44,12 +44,23 @@ tier1:
     disclosure: >-
       control endo numbers were already known when this gate was written; the ranges
       themselves are published and were not chosen by us.
+      CORRECTED 2026-12-12 (citation only, no criterion changed): this paper's Methods say its
+      calibration ranges come from Britton et al. 2017 (the paper cited by the gate below), whose
+      recordings are MULTICELLULAR TISSUE PREPARATIONS, not isolated myocytes. This gate scores a
+      single isolated cell against them. See DIAGNOSIS_near_misses.md. Also: this paper's own
+      "Table S2" is conductance scaling factors, not biomarker ranges, and its title reads
+      "Pro-Arrhythmic", which an earlier version of this file wrote as "Pharmacodynamic".
   - id: t1_biomarkers_passini278
     what: >-
       The same cell against a second, narrower published range from 62 human ventricular recordings
     source: >-
-      Passini E et al., Front Physiol 2017;8:278, Supplementary DataSheet1.DOCX Table S2
-      ("Calibration ranges of AP biomarkers from human ventricular AP recordings (n=62)", 1 Hz control)
+      Britton OJ, Bueno-Orovio A, Virag L, Varro A, Rodriguez B, "The Electrogenic Na+/K+ Pump Is a
+      Key Determinant of Repolarization Abnormality Susceptibility in Human Ventricular
+      Cardiomyocytes: A Population-Based Simulation Study", Front Physiol 2017;8:278, Supplementary
+      Table S2 (biomarker ranges from 62 experiments on tissue preparations from 37 hearts, 1 Hz
+      control). The gate id says "passini278" and is WRONG about the authors; the id is kept
+      because it is the key the scored result in results.json is filed under, and renaming it would
+      break the link to a result that has already been published.
     protocol: >-
       endo, CL = 1000 ms, paced to steady state
     criterion: >-
@@ -57,7 +68,25 @@ tier1:
       apd40 in [84.9, 323.6] ms; apd50 in [106.6, 349.4] ms; triangulation in [61.2, 153.0] ms;
       time_to_peak in [3.1, 14.0] ms
     disclosure: >-
-      as above.
+      control endo numbers were already known when this gate was written; the ranges themselves are
+      published and were not chosen by us.
+      CORRECTED 2026-12-12 (citation only, no criterion changed): the source was recorded as
+      "Passini E et al., Front Physiol 2017;8:278 ... Table S2". Front Physiol 2017;8:278 is
+      BRITTON et al., not Passini; the bounds themselves are Britton's and are unchanged.
+      Two further limits, both recorded rather than fixed, because fixing either by editing the
+      bounds would be designing a fix from a test item:
+      (1) PROTOCOL MISMATCH. Britton's Methods say "Small tissue preparations, rather than isolated
+      cells, were used", 62 experiments from 37 hearts, endocardial right ventricle. This gate
+      scores ONE ISOLATED MYOCYTE against a range measured in multicellular tissue, where
+      electrotonic load from neighbouring cells blunts the upstroke. The 0.4 mV v_peak overshoot
+      that fails this gate is the expected direction for that mismatch. Settling it needs gate T1
+      (tissue), not a different number here. See DIAGNOSIS_near_misses.md.
+      (2) UNVERIFIED BOUNDS. Britton's Table S2 is in a supplement that could not be retrieved
+      (checked 2026-12-12; the article page carries no file URL and no CAPTCHA was bypassed). Only
+      the 39.6 mV figure is confirmed, from the Results text: baseline ORd "has a slightly higher
+      peak membrane potential (45.6 mV) than the highest values seen in our data (39.6 mV)". The
+      other thirteen bounds in the criterion above, including the 7.3 mV lower bound on v_peak, are
+      as transcribed when the gate was written and have NOT been re-verified against the table.
   - id: t1_apd90_paper_value
     what: >-
       Reproduce the APD90 the paper reports for this model at CL = 1000 ms
